@@ -22,7 +22,14 @@ class ChatModel:
   headers={'Content-Type':'application/json'}
   if self.key:headers['Authorization']='Bearer '+self.key
   req=urllib.request.Request(self.endpoint,data=body,headers=headers,method='POST')
-  with urllib.request.urlopen(req,timeout=120) as r:result=json.load(r)
+  try:
+    with urllib.request.urlopen(req, timeout=120) as r:
+        result = json.load(r)
+    except urllib.error.HTTPError as e:
+    error_body = e.read().decode("utf-8", errors="replace")
+    raise RuntimeError(
+        f"Gemini API error {e.code}: {error_body[:1500]}"
+    ) from None
   text=result['choices'][0]['message']['content'];text=re.sub(r'^```(?:json)?\s*|\s*```$','',text.strip())
   value=json.loads(text)
   if not isinstance(value,dict):raise ValueError(role+' returned non-object JSON')
