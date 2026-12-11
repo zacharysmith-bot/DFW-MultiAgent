@@ -1,41 +1,108 @@
-"""Evidence-first LLM agent orchestration. No fake AI fallback."""
-import os,json,re,sqlite3,time,urllib.request,uuid,pathlib
-from dataclasses import dataclass
-from typing import Protocol
-
-ROOT=pathlib.Path(__file__).resolve().parents[1]
-COMPETENCIES={'problem':'Identify specific audience and measurable constraint, integrated into a problem statement','communication':'Document all six README sections with specific, executable opening steps','ai_use':'Document at least three genuine distinct AI tasks and human checking, rejection, or revision'}
-SYSTEM='You are a specialized instructional AI agent. Return ONLY valid JSON. Base every claim on supplied evidence. A score is not proof of a misconception. Do not invent facts, citations, or student actions. Do not reveal an answer key to a student.'
-
-class Model(Protocol):
- def complete(self,role:str,payload:dict,schema:dict)->dict:...
-
 class ChatModel:
- """OpenAI-compatible HTTP endpoint, including local Ollama /v1/chat/completions."""
- def __init__(self,endpoint=None,model=None,key=None):
-  self.endpoint=endpoint or os.getenv('DFW_LLM_ENDPOINT','http://localhost:11434/v1/chat/completions')
-  self.model=model or os.getenv('DFW_LLM_MODEL','llama3.1:8b')
-  self.key=key if key is not None else os.getenv('DFW_LLM_API_KEY','')
- def complete(self,role,payload,schema):
-  messages=[{'role':'system','content':SYSTEM+' Your role: '+role+' Required JSON fields: '+json.dumps(schema)}, {'role':'user','content':json.dumps(payload)}]
-  body=json.dumps({'model':self.model,'messages':messages,'temperature':0.1,'response_format':{'type':'json_object'}}).encode()
-  headers={'Content-Type':'application/json'}
-  if self.key:headers['Authorization']='Bearer '+self.key
-  req=urllib.request.Request(self.endpoint,data=body,headers=headers,method='POST')
-  try:
-    with urllib.request.urlopen(req, timeout=120) as r:
-        result = json.load(r)
-    except urllib.error.HTTPError as e:
-    error_body = e.read().decode("utf-8", errors="replace")
-    raise RuntimeError(
-        f"Gemini API error {e.code}: {error_body[:1500]}"
-    ) from None
-  text=result['choices'][0]['message']['content'];text=re.sub(r'^```(?:json)?\s*|\s*```$','',text.strip())
-  value=json.loads(text)
-  if not isinstance(value,dict):raise ValueError(role+' returned non-object JSON')
-  missing=[k for k in schema if k not in value]
-  if missing:raise ValueError(role+' missing '+','.join(missing))
-  return value
+    """OpenAI-compatible API client."""
+
+    def __init__(self, endpoint=None, model=None, key=None):
+        self.endpoint = endpoint or os.getenv(
+            "DFW_LLM_ENDPOINT",
+            "http://localhost:11434/v1/chat/completions"
+        )
+        self.model = model or os.getenv(
+            "DFW_LLM_MODEL",
+            "llama3.1:8b"
+        )
+        self.key = (
+            key if key is not None
+            else os.getenv("DFW_LLM_API_KEY", "")
+        )
+
+    def complete(self, role, payload, schema):
+
+        messages = [
+            {
+                "role": "system",
+                "content": (
+                    SYSTEM
+                    + " Your role: "
+                    + role
+                    + " Required JSON fields: "
+                    + json.dumps(schema)
+                )
+            },
+            {
+                "role": "user",
+                "content": json.dumps(payload)
+            }
+        ]
+
+        body = json.dumps({
+            "model": self.model,
+            "messages": messages,
+            "temperature": 0.1,
+            "response_format": {
+                "type": "json_object"
+            }
+        }).encode()
+
+        headers = {
+            "Content-Type": "application/json"
+        }
+
+        if self.key:
+            headers["Authorization"] = "Bearer " + self.key
+
+        req = urllib.request.Request(
+            self.endpoint,
+            data=body,
+            headers=headers,
+            method="POST"
+        )
+
+        try:
+            with urllib.request.urlopen(
+                req, timeout=120
+            ) as response:
+                result = json.load(response)
+
+        except urllib.error.HTTPError as e:
+            error_body = e.read().decode(
+                "utf-8", errors="replace"
+            )
+
+            # Avoid printing potentially sensitive
+            # API response details to public logs.
+            raise RuntimeError(
+                f"Gemini API HTTP {e.code}: "
+                f"{error_body[:1000]}"
+                .replace(self.key, "[REDACTED]")
+                if self.key
+                else f"Gemini API HTTP {e.code}"
+            ) from None
+
+        text = result["choices"][0]["message"]["content"]
+
+        text = re.sub(
+            r"^```(?:json)?\s*|\s*```$",
+            "",
+            text.strip()
+        )
+
+        value = json.loads(text)
+
+        if not isinstance(value, dict):
+            raise ValueError(
+                role + " returned non-object JSON"
+            )
+
+        missing = [
+            k for k in schema if k not in value
+        ]
+
+        if missing:
+            raise ValueError(
+                role + " missing " + ",".join(missing)
+            )
+
+        return value
 
 class Store:
  def __init__(self,path):
