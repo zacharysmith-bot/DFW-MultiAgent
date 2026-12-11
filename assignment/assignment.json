@@ -1,0 +1,50 @@
+{
+  "title": "Checkpoint 1: Problem-to-Prototype Project Brief",
+  "version": "1.0",
+  "points": 6,
+  "deliverables": [
+    "spec.json",
+    "README.md",
+    "ai_log.jsonl"
+  ],
+  "required_readme_headings": [
+    "Purpose",
+    "How to open or run",
+    "Data",
+    "Claims",
+    "AI use",
+    "Limits"
+  ],
+  "rubric": {
+    "problem": {
+      "description": "Specific person/group and concrete measurable constraint",
+      "levels": [
+        0,
+        2,
+        4
+      ]
+    },
+    "communication": {
+      "description": "All README sections substantive and opening instructions actionable",
+      "levels": [
+        0,
+        2,
+        4
+      ]
+    },
+    "ai_use": {
+      "description": "Distinct genuine AI tasks with kept/changed/rejected/checked decisions",
+      "levels": [
+        0,
+        2,
+        4
+      ]
+    }
+  },
+  "automatic": {
+    "spec": 2,
+    "readme": 2,
+    "ai_log": 2
+  },
+  "provisional_grade": "automatic_total/2 + qualitative_total/4"
+}
