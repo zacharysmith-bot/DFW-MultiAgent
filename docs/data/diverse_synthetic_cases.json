@@ -1,0 +1,182 @@
+[
+  {
+    "student_id": "S01",
+    "audience": "first-year commuter students",
+    "constraint_reference": "a $45 weekly bus budget",
+    "project": "a travel-planning tool",
+    "problem_statement": "A travel-planning tool will help first-year commuter students.",
+    "designed_gap": "Missing measurable constraint",
+    "synthetic": true
+  },
+  {
+    "student_id": "S02",
+    "audience": "student club treasurers",
+    "constraint_reference": "a $250 event budget",
+    "project": "a budget tracker",
+    "problem_statement": "This project helps people manage a $250 event budget.",
+    "designed_gap": "Audience too broad",
+    "synthetic": true
+  },
+  {
+    "student_id": "S03",
+    "audience": "working nursing students",
+    "constraint_reference": "six available study hours per week",
+    "project": "a study planner",
+    "problem_statement": "Working nursing students need a study planner to manage six available study hours per week.",
+    "designed_gap": "No observed problem-framing gap",
+    "synthetic": true
+  },
+  {
+    "student_id": "S04",
+    "audience": "community food pantry coordinators",
+    "constraint_reference": "18 volunteer shifts per week",
+    "project": "a shift scheduler",
+    "problem_statement": "We will build a shift scheduler to improve everything.",
+    "designed_gap": "Audience and measurable constraint missing",
+    "synthetic": true
+  },
+  {
+    "student_id": "S05",
+    "audience": "adult learners with evening classes",
+    "constraint_reference": "a 90-minute commute",
+    "project": "a course planner",
+    "problem_statement": "A course planner will help adult learners with evening classes.",
+    "designed_gap": "Missing measurable constraint",
+    "synthetic": true
+  },
+  {
+    "student_id": "S06",
+    "audience": "student athletes",
+    "constraint_reference": "12 practice hours each week",
+    "project": "a time-management tool",
+    "problem_statement": "This project helps people manage 12 practice hours each week.",
+    "designed_gap": "Audience too broad",
+    "synthetic": true
+  },
+  {
+    "student_id": "S07",
+    "audience": "campus tutors",
+    "constraint_reference": "eight appointment slots per week",
+    "project": "a booking tool",
+    "problem_statement": "Campus tutors need a booking tool to manage eight appointment slots per week.",
+    "designed_gap": "No observed problem-framing gap",
+    "synthetic": true
+  },
+  {
+    "student_id": "S08",
+    "audience": "library student workers",
+    "constraint_reference": "a 30-minute shift handoff",
+    "project": "a handoff checklist",
+    "problem_statement": "We will build a handoff checklist to improve everything.",
+    "designed_gap": "Audience and measurable constraint missing",
+    "synthetic": true
+  },
+  {
+    "student_id": "S09",
+    "audience": "local nonprofit volunteers",
+    "constraint_reference": "a $400 fundraising budget",
+    "project": "an event dashboard",
+    "problem_statement": "An event dashboard will help local nonprofit volunteers.",
+    "designed_gap": "Missing measurable constraint",
+    "synthetic": true
+  },
+  {
+    "student_id": "S10",
+    "audience": "internship applicants",
+    "constraint_reference": "five applications due Friday",
+    "project": "an application tracker",
+    "problem_statement": "This project helps people manage five applications due Friday.",
+    "designed_gap": "Audience too broad",
+    "synthetic": true
+  },
+  {
+    "student_id": "S11",
+    "audience": "first-year commuter students",
+    "constraint_reference": "a $45 weekly bus budget",
+    "project": "a travel-planning tool",
+    "problem_statement": "First-year commuter students could use a travel-planning tool to manage a $45 weekly bus budget.",
+    "designed_gap": "No observed problem-framing gap",
+    "synthetic": true
+  },
+  {
+    "student_id": "S12",
+    "audience": "student club treasurers",
+    "constraint_reference": "a $250 event budget",
+    "project": "a budget tracker",
+    "problem_statement": "We will build a budget tracker to improve everything.",
+    "designed_gap": "Audience and measurable constraint missing",
+    "synthetic": true
+  },
+  {
+    "student_id": "S13",
+    "audience": "working nursing students",
+    "constraint_reference": "six available study hours per week",
+    "project": "a study planner",
+    "problem_statement": "A study planner is intended for working nursing students.",
+    "designed_gap": "Missing measurable constraint",
+    "synthetic": true
+  },
+  {
+    "student_id": "S14",
+    "audience": "community food pantry coordinators",
+    "constraint_reference": "18 volunteer shifts per week",
+    "project": "a shift scheduler",
+    "problem_statement": "This project helps people manage 18 volunteer shifts per week.",
+    "designed_gap": "Audience too broad",
+    "synthetic": true
+  },
+  {
+    "student_id": "S15",
+    "audience": "adult learners with evening classes",
+    "constraint_reference": "a 90-minute commute",
+    "project": "a course planner",
+    "problem_statement": "Adult learners with evening classes could use a course planner to manage a 90-minute commute.",
+    "designed_gap": "No observed problem-framing gap",
+    "synthetic": true
+  },
+  {
+    "student_id": "S16",
+    "audience": "student athletes",
+    "constraint_reference": "12 practice hours each week",
+    "project": "a time-management tool",
+    "problem_statement": "We will build a time-management tool to improve everything.",
+    "designed_gap": "Audience and measurable constraint missing",
+    "synthetic": true
+  },
+  {
+    "student_id": "S17",
+    "audience": "campus tutors",
+    "constraint_reference": "eight appointment slots per week",
+    "project": "a booking tool",
+    "problem_statement": "A booking tool is intended for campus tutors.",
+    "designed_gap": "Missing measurable constraint",
+    "synthetic": true
+  },
+  {
+    "student_id": "S18",
+    "audience": "library student workers",
+    "constraint_reference": "a 30-minute shift handoff",
+    "project": "a handoff checklist",
+    "problem_statement": "This project helps people manage a 30-minute shift handoff.",
+    "designed_gap": "Audience too broad",
+    "synthetic": true
+  },
+  {
+    "student_id": "S19",
+    "audience": "local nonprofit volunteers",
+    "constraint_reference": "a $400 fundraising budget",
+    "project": "an event dashboard",
+    "problem_statement": "Local nonprofit volunteers could use an event dashboard to manage a $400 fundraising budget.",
+    "designed_gap": "No observed problem-framing gap",
+    "synthetic": true
+  },
+  {
+    "student_id": "S20",
+    "audience": "internship applicants",
+    "constraint_reference": "five applications due Friday",
+    "project": "an application tracker",
+    "problem_statement": "We will build an application tracker to improve everything.",
+    "designed_gap": "Audience and measurable constraint missing",
+    "synthetic": true
+  }
+]
