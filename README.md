@@ -1,26 +1,27 @@
-# DFW closed-loop pilot (add-on to existing GitHub repository)
+# DFW V7: Adaptive Intervention Validation
 
-This adds a **persistent exportable learning record** for 20 fictional students, linking initial evidence, reassessment, corrective instruction, a second hypothetical response, and a review decision. It preserves your existing `dfw_agents/core.py`, `cli.py`, `reassessment.py`, `hypothetical_responses.csv`, and earlier workflows.
+**Add-on to the existing `DFW-MultiAgent` GitHub repository.** This release tests three previously missing capabilities: routing only from actual initial assignment gaps, a genuinely different second transfer scenario, and optional independent Qwen evaluation compared with deterministic checks.
 
 ## Install
-Copy these new files into your existing `DFW-MultiAgent` repository, preserving paths:
-- `closed_loop.py` at the root
-- `tests/test_closed_loop.py`
-- `.github/workflows/closed-loop.yml`
+Copy only:
+- `v7_adaptive.py` into the repository root
+- `tests/test_v7.py` into `tests/`
+- `.github/workflows/v7-adaptive.yml` into `.github/workflows/`
 
-Do **not** overwrite your existing v5 core, assignment files, or synthetic submissions. This add-on imports the existing `reassessment.py` and optionally `dfw_agents.core.LocalModel`.
+Keep the existing `dfw_agents/core.py` (v5), `reassessment.py`, `hypothetical_responses.csv`, `submissions/`, and `requirements.txt`. Do not replace existing working files. Commit to `main`.
 
 ## Run
-1. Commit to `main`.
-2. Open **Actions > DFW Closed-Loop Pilot > Run workflow**.
-3. Leave **ai_review = false** for a fast deterministic test of 20 trajectories. Set true to ask the local Qwen model for an **additional** evidence-based review of the latest answer for each fictional student; this is CPU-heavy and may take considerable time or fail due to model output limits.
-4. Download artifact `dfw-closed-loop-results`.
-5. Inspect `learning_records.json`, `learning_records.csv`, and `summary.json`.
+1. GitHub **Actions → DFW V7 Adaptive Validation → Run workflow**.
+2. First leave `ai_review = false`. This validates all 20 fictional records quickly, with no model download.
+3. Download `dfw-v7-results`: `adaptive_records.json`, `adaptive_records.csv`, and `summary.json`.
+4. If successful, rerun with `ai_review = true` to ask local Qwen to independently evaluate eligible responses. This is CPU-heavy and may take a long time. Model failures are recorded for instructor review, not silently converted into agreement.
 
-## What it proves and does not prove
-- It demonstrates linkage across stages and reproducible state transitions, including targeted corrective instruction and a second response.
-- The second responses are **fabricated**, deliberately designed to exercise the system. Improvement statistics are synthetic, not a measured instructional effect.
-- Provisional 4/4 means only that deterministic practice checks found required signals; every record requires instructor review.
-- Initial assignment evidence is read from `submissions/Sxx` using the existing v5 audit when available. A missing file is recorded as unavailable rather than invented.
-- This workflow stores records in downloadable GitHub Actions artifacts, **not** a live database or authenticated student portal. An actual student-facing system needs institution-approved private storage, authentication, and multiple equivalent transfer items.
-- Optional Qwen review is supplementary, not a replacement for the deterministic scoring guide, and has not been live-tested in this package.
+## Educational controls
+- If the original assignment shows **no deficiency** in the proposed competency, the system routes to another documented deficiency or skips intervention. It does not manufacture a learning gap.
+- The second transfer question uses a different context and different answer criteria from the first.
+- The first and second deterministic evaluations use scenario-specific checks. Optional Qwen evaluation uses the approved scoring guide and student answer.
+- AI/deterministic disagreements become `instructor_review_score_disagreement`.
+- No score is an official grade, and no single response proves durable mastery.
+
+## Synthetic data limitation
+The responses are fabricated, including the second attempts. Improvements are **simulation outputs, not observed learning effects**. The pilot uses public fictional data and GitHub Actions artifacts, not an authenticated student service. Optional Qwen review is implemented but has not been validated live in this package.
