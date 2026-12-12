@@ -1,27 +1,31 @@
-# DFW V7: Adaptive Intervention Validation
+# DFW V8: AI Instructional Feedback Validation
 
-**Add-on to the existing `DFW-MultiAgent` GitHub repository.** This release tests three previously missing capabilities: routing only from actual initial assignment gaps, a genuinely different second transfer scenario, and optional independent Qwen evaluation compared with deterministic checks.
+**Add-on to the existing `DFW-MultiAgent` GitHub repository.** This release shifts the local Qwen model from unreliable independent grading to its intended role: **explaining a verified learning gap and offering targeted corrective instruction**.
 
-## Install
-Copy only:
-- `v7_adaptive.py` into the repository root
-- `tests/test_v7.py` into `tests/`
-- `.github/workflows/v7-adaptive.yml` into `.github/workflows/`
+## Install (do not overwrite existing files)
+Add these files to the same relative paths in your existing repository:
+- `v8_feedback.py` at repository root
+- `v8_cases.csv` at repository root
+- `tests/test_v8.py`
+- `.github/workflows/v8-feedback.yml`
 
-Keep the existing `dfw_agents/core.py` (v5), `reassessment.py`, `hypothetical_responses.csv`, `submissions/`, and `requirements.txt`. Do not replace existing working files. Commit to `main`.
+Keep your existing `dfw_agents/core.py`, `requirements.txt`, `v7_adaptive.py`, `submissions/`, and earlier workflows. Commit directly to `main`.
 
 ## Run
-1. GitHub **Actions → DFW V7 Adaptive Validation → Run workflow**.
-2. First leave `ai_review = false`. This validates all 20 fictional records quickly, with no model download.
-3. Download `dfw-v7-results`: `adaptive_records.json`, `adaptive_records.csv`, and `summary.json`.
-4. If successful, rerun with `ai_review = true` to ask local Qwen to independently evaluate eligible responses. This is CPU-heavy and may take a long time. Model failures are recorded for instructor review, not silently converted into agreement.
+1. Open GitHub **Actions → DFW V8 Instructional Feedback Validation → Run workflow**.
+2. Set `ai_enabled=true`, `cases=3` for the first genuine Qwen run. The model runs directly on the GitHub CPU runner without keys or external inference APIs.
+3. Download the `dfw-v8-feedback-results` artifact.
+4. Review `feedback_records.json` and `summary.json`, especially `ai_status`, `raw_ai_feedback`, `ai_quality`, and `feedback`.
+5. Increase to 5 or 10 cases only after reviewing the three initial results.
 
-## Educational controls
-- If the original assignment shows **no deficiency** in the proposed competency, the system routes to another documented deficiency or skips intervention. It does not manufacture a learning gap.
-- The second transfer question uses a different context and different answer criteria from the first.
-- The first and second deterministic evaluations use scenario-specific checks. Optional Qwen evaluation uses the approved scoring guide and student answer.
-- AI/deterministic disagreements become `instructor_review_score_disagreement`.
-- No score is an official grade, and no single response proves durable mastery.
+## Quality controls
+- Student evidence and verified gap are supplied to the model; the model does not invent a diagnosis or assign grades.
+- The feedback quality gate checks basic specificity, actionable language, obvious rubric-design drift, and unsupported mastery claims.
+- If feedback fails, the record retains the raw model response, flags `quality_rejected`, and presents an **approved deterministic fallback**. Exceptions record a bounded error message and a fallback.
+- Every output requires instructor review. Passing the automatic gate is not proof of pedagogical validity.
 
-## Synthetic data limitation
-The responses are fabricated, including the second attempts. Improvements are **simulation outputs, not observed learning effects**. The pilot uses public fictional data and GitHub Actions artifacts, not an authenticated student service. Optional Qwen review is implemented but has not been validated live in this package.
+## Scope and limitations
+- `v8_cases.csv` contains 20 fictional examples across problem framing, README communication, and responsible AI use. They are representative testing inputs, not real student records.
+- The experiment evaluates the quality and reliability of **generated instructional feedback**, not student improvement or AI grading agreement.
+- The first run uses 3 cases to control CPU time. Live Qwen inference has not been executed in this packaging environment; unit tests use fake models.
+- The workflow is batch-based, not an authenticated student portal. Do not place identifiable student records in a public GitHub repository.
