@@ -1,0 +1,48 @@
+name: DFW V8 Instructional Feedback Validation
+on:
+  workflow_dispatch:
+    inputs:
+      ai_enabled:
+        description: Run actual Qwen instructional feedback
+        type: boolean
+        required: true
+        default: true
+      cases:
+        description: Number of fictional cases for AI mode (start with 3)
+        type: choice
+        options: ['1', '3', '5', '10', '20']
+        default: '3'
+permissions:
+  contents: read
+jobs:
+  feedback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test evidence and feedback gates
+        run: python -m unittest discover -s tests -p 'test_v8.py' -v
+      - name: Install local model dependencies
+        if: ${{ inputs.ai_enabled }}
+        run: pip install -r requirements.txt
+      - name: Run feedback experiment
+        env:
+          AI_ENABLED: ${{ inputs.ai_enabled }}
+          CASES: ${{ inputs.cases }}
+        run: |
+          if [ "$AI_ENABLED" = "true" ]; then
+            python v8_feedback.py --ai --limit "$CASES" --out v8_output
+          else
+            python v8_feedback.py --out v8_output
+          fi
+      - name: Upload evidence and feedback
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dfw-v8-feedback-results
+          path: v8_output/
+          if-no-files-found: warn
+          retention-days: 7
