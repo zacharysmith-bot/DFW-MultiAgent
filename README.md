@@ -1,21 +1,25 @@
-# DFW v4: Evidence-first agent patch
+# DFW Reassessment Pilot: Student answers + 20 synthetic tests
 
-This is a patch for the existing GitHub repository `DFW-MultiAgent`. Replace **only** `dfw_agents/core.py` and add `tests/test_v4.py`. Keep your current `cli.py`, `requirements.txt`, `assignment/`, `submissions/`, and `.github/workflows/run-local-model.yml` unchanged.
+A small **add-on** to the existing `DFW-MultiAgent` GitHub repository. It does not replace the working v5 agents or modify `dfw_agents/core.py`.
 
-## What changed
-- Deterministic Python evidence audit is the authoritative source of **observable** missing elements. It does not infer cognitive causes.
-- The failed `assessment_agent` LLM stage is removed. Diagnosis, instruction, reassessment authoring, response evaluation, and cohort synthesis still call the downloaded local model.
-- AI receives a single, evidence-grounded competency and generates a hypothesis, tailored instruction, and a novel transfer question.
-- Quality gates reject short lessons and generic transfer questions. Failure returns `instructor_review_quality_failure`, preserving the diagnostic record.
-- Existing `cli.py start --student S01` and GitHub Actions remain compatible.
+## Student experience
+The static page at `docs/index.html` lets a fictional student choose an ID and competency, read an approved transfer question, write an answer, and **download an answer JSON file**. It is not an authenticated online submission and does not store or transmit the answer. For a real course, use an institution-approved LMS submission system instead.
 
-## Install and run
-1. Replace `dfw_agents/core.py` with the new file.
-2. Add `tests/test_v4.py`.
-3. Remove the old `tests/test_agents.py` if it asserts the obsolete v2/v3 assessment-agent call sequence, or replace it with tests aligned to v4.
-4. Commit to `main`.
-5. GitHub Actions > **DFW AI - No API Key** > Run workflow > S01.
-6. Download the `dfw-feedback-S01` artifact and inspect `agent_results.json`.
+## Instructor's simple GitHub test
+1. Add `reassessment.py`, `hypothetical_responses.csv`, `tests/test_reassessment.py`, `docs/index.html`, and `.github/workflows/reassess.yml` to the existing repo, preserving their paths. Do not delete existing code or submissions.
+2. Commit to `main`.
+3. Open **Actions > DFW Reassessment - No API Key > Run workflow**.
+4. Select `synthetic_20` to evaluate all 20 fictional answers. Or select `student_S01` and paste a fictional answer into the input field.
+5. Open the completed run and download `dfw-reassessment-results` under **Artifacts**. Review `reassessment_results.csv`, `reassessment_results.json`, and `summary.json`.
+6. Optional: publish `/docs` with GitHub Pages to display the practice answer form. This does not create an authenticated submission service.
 
-## Limits
-This patch was tested using a fake model for orchestration and quality gates; **live Qwen generation is not yet verified**. The small model can still generate weak but structurally valid instructional content. Do not infer student mastery from one response. GitHub Actions does not retain the SQLite session between runs, so interactive reassessment requires persistent hosting or a later workflow design. Synthetic data only.
+## Design decisions
+- No API key, paid model, persistent server, or GitHub secret required.
+- The 20 fictional answers include strong, partial, and weak demonstrations across three competencies.
+- Deterministic provisional 0/2/4 practice scoring gives reproducible evidence for pipeline testing. **This is not AI-generated scoring**. It intentionally separates testing the submission workflow from validating model-based evaluation.
+- The existing v5 Qwen agent can still be used for independent feedback and instructor review in a persistent environment. This add-on does not claim to invoke it in GitHub Actions.
+- `hypothetical_responses.csv` is synthetic. It does not establish that any student learned after feedback, nor is it a pre/post experiment.
+- The approved question bank has one transfer item per competency. Real mastery assessment requires additional unseen equivalent questions and validation against human scoring.
+
+## File locations
+`reassessment.py`: Python scoring and result export. `hypothetical_responses.csv`: 20 fabricated student responses. `docs/index.html`: static response form. `.github/workflows/reassess.yml`: GitHub cloud execution. `tests/test_reassessment.py`: unit tests.

@@ -1,0 +1,21 @@
+student_id,competency,answer
+S01,problem,Clinic receptionists need to schedule 20 patient appointments per day within the available capacity.
+S02,problem,Help patients get appointments.
+S03,problem,Build a better clinic app.
+S04,problem,Nurses at the clinic must coordinate 12 patient visits each morning.
+S05,problem,Patients need a better scheduling system.
+S06,problem,Clinic assistants need to book 30 appointments per day without double booking.
+S07,problem,Make medical appointments easier.
+S08,communication,Open shifts.xlsx in Excel. First select the Schedule sheet and enter the shift date.
+S09,communication,Open the spreadsheet.
+S10,communication,Open shifts.xlsx.
+S11,communication,"Use Excel to open shifts.xlsx, then select the Schedule tab and enter a date."
+S12,communication,It is uploaded to the course.
+S13,communication,Open shifts.xlsx in Excel. First choose the Inputs sheet and enter the shift start time.
+S14,communication,Use Excel and review the schedule.
+S15,ai_use,Asked AI to suggest a budget chart; checked its totals against spreadsheet data and corrected the labels.
+S16,ai_use,Asked AI to create a chart.
+S17,ai_use,Used AI.
+S18,ai_use,"Requested a budget graph from AI, compared its axis labels against source data, and rejected a misleading version."
+S19,ai_use,AI suggested a chart for my report; I kept it.
+S20,ai_use,"Asked AI for a budget visualization, verified all figures against the spreadsheet and changed the axis labels."
