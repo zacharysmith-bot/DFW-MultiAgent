@@ -1,0 +1,48 @@
+name: DFW Reassessment - No API Key
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Which data to evaluate?
+        required: true
+        type: choice
+        options: [synthetic_20, student_S01]
+        default: synthetic_20
+      answer:
+        description: For student_S01 only - paste a fictional reassessment answer
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  reassess:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run tests
+        run: python -m unittest discover -s tests -p 'test_reassessment.py' -v
+      - name: Evaluate hypothetical responses
+        env:
+          MODE: ${{ inputs.mode }}
+          STUDENT_ANSWER: ${{ inputs.answer }}
+        run: |
+          if [ "$MODE" = "synthetic_20" ]; then
+            python reassessment.py --batch hypothetical_responses.csv --out reassessment_output
+          else
+            python - <<'PY'
+          import os,subprocess,sys
+          answer=os.environ.get('STUDENT_ANSWER','')
+          if len(answer.strip())<20:
+              sys.exit('Please provide a fictional answer of at least 20 characters')
+          subprocess.run([sys.executable,'reassessment.py','--student','S01','--competency','problem','--answer',answer,'--out','reassessment_output'],check=True)
+          PY
+          fi
+      - name: Upload assessment results
+        uses: actions/upload-artifact@v4
+        with:
+          name: dfw-reassessment-results
+          path: reassessment_output/
+          retention-days: 7
