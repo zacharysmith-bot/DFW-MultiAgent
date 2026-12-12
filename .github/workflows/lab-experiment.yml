@@ -1,0 +1,48 @@
+name: Learning Lab - Run AI Experiment
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: Synthetic cases to process
+        required: true
+        type: choice
+        options: ['3', '10', '20']
+        default: '3'
+      ai_enabled:
+        description: Run actual local Qwen inference
+        required: true
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test experiment packaging
+        run: python -m unittest discover -s tests -p 'test_experiment.py' -v
+      - name: Install model dependencies
+        if: ${{ inputs.ai_enabled }}
+        run: pip install -r requirements.txt
+      - name: Run experiment
+        env:
+          CASES: ${{ inputs.cases }}
+          AI_ENABLED: ${{ inputs.ai_enabled }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ "$AI_ENABLED" = "true" ]; then
+            python experiment_runner.py --cases "$CASES" --ai --run-id "$RUN_ID" --out experiment_output
+          else
+            python experiment_runner.py --cases "$CASES" --run-id "$RUN_ID" --out experiment_output
+          fi
+      - name: Upload results for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: learning-lab-experiment
+          path: experiment_output/
+          retention-days: 14
