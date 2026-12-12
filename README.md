@@ -1,33 +1,24 @@
-# DFW No-API Multi-Agent Pilot
+# DFW evidence-grounded multi-agent quality update (v3)
 
-This is a **drop-in repository replacement** for the existing DFW-MultiAgent GitHub project. It keeps the same `dfw_agents/core.py`, `cli.py`, `assignment/`, `submissions/`, and `tests/` layout, and adds `.github/workflows/run-local-model.yml`.
+This is a **patch** for the existing `DFW-MultiAgent` GitHub repository, not a replacement of the entire repository. Preserve your `cli.py`, `assignment/`, `submissions/`, `requirements.txt`, and existing tests.
+
+## Install
+1. Replace `dfw_agents/core.py` with the included file.
+2. Add `tests/test_quality_gates.py` to your existing tests folder.
+3. Keep your current `.github/workflows/run-local-model.yml` (the update includes a copy for convenience, with the 1.5B model).
+4. Commit to `main`. In Actions, select **DFW AI - No API Key**, choose `S01`, run, then download `dfw-feedback-S01`.
 
 ## What changes
-- No Gemini, API keys, secrets, Azure, Ollama, or external inference endpoint.
-- GitHub Actions installs Transformers and downloads the **public Qwen2.5-0.5B-Instruct model** directly into its runner, then executes real inference for four sequential agents.
-- The model is downloaded each new run; first startup can be slow. CPU inference on a 0.5B model can be slow and quality may be limited.
-- SQLite stores a full event trace during execution; GitHub runner storage is temporary. The workflow exports only the student-facing JSON for the initial assessment, intervention, and reassessment question.
+- Deterministic preflight audit identifies observable gaps in problem framing, README opening instructions, and documented human checking of AI work.
+- The LLM must provide **nonempty evidence for all three criteria**. An empty evidence object now triggers an instructor-review status, not downstream hallucination.
+- Gap selection is restricted to objectively flagged criteria; the LLM explains a *hypothesis* rather than declaring a student's misconception.
+- Instruction is explicitly targeted to the selected competency and a different worked example.
+- Reassessment rejects obvious generic questions and very short prompts.
+- Failed quality gates return a structured `instructor_review_*` result, so the workflow can complete and export diagnostics instead of presenting fabricated learning progress.
+- Existing model JSON validation and retries are preserved.
 
-## Install in the EXISTING GitHub repository
-1. Extract this ZIP.
-2. In your existing `DFW-MultiAgent` repository, **replace** `dfw_agents/core.py` and `cli.py`; upload `requirements.txt`, the new `.github/workflows/run-local-model.yml`, and the provided `tests/`, `assignment/`, and `submissions/` as needed. The package includes all 20 fictional student folders and can be uploaded as a complete repository if simpler.
-3. Go to **Actions → DFW AI - No API Key → Run workflow** and select `S01`.
-4. When the job completes, download the `dfw-feedback-S01` artifact and open `agent_results.json`.
-5. Do not use the old `Run DFW AI Agents` Gemini workflow; it still expects an API key. You may remove that workflow to prevent confusion.
+## Important boundaries
+The audit is a heuristic, not an authoritative rubric grader. The content gates check structure and minimal detail, not pedagogical validity. A weak 1.5B model may still produce misleading but formally valid text. Review the generated evidence and instruction manually before student use. No student mastery or learning improvement is claimed. The GitHub Actions runner is temporary; reassessment responses require a persistent stateful environment. Use only fictional student data in a public repository.
 
-## Local usage
-```bash
-python -m pip install -r requirements.txt
-python cli.py start --student S01 > result.json
-```
-Use the `session` from the JSON for a later local reassessment:
-```bash
-python cli.py respond --student S01 --session SESSION_ID --answer "My answer to the new question"
-```
-
-## Validation and limitations
-- Automated unit tests use a **mock** model to verify orchestration. They do not test the downloaded model's grading quality.
-- This package has **not been tested end-to-end with a live downloaded model** in this environment. The first GitHub Actions run is the integration test. If the model returns invalid JSON, the job fails visibly rather than inventing feedback.
-- A small CPU model may be unreliable for rubric reasoning. Do not use its scores for actual grading without calibration and human review.
-- The workflow tests a **single student** and generates a reassessment question. To evaluate an answer, run `respond` in a persistent environment; GitHub Actions does not retain SQLite state between runs.
-- All data is synthetic. Never upload actual student records to a public repository.
+## Expected output
+Successful generation: `status: awaiting_response`. If a quality gate rejects the content: `status: instructor_review_assessment_quality_failure`, `instructor_review_diagnosis_quality_failure`, `instructor_review_instruction_quality_failure`, or `instructor_review_reassessment_quality_failure`.
