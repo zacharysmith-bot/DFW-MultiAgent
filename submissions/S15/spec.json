@@ -1,7 +1,7 @@
 {
-  "title": "Peer mentors Project",
-  "problem": "This project helps peer mentors organize their tasks.",
-  "audience": "Peer mentors",
+  "title": "Project S15",
+  "problem": "campus tutors must manage a $125 weekly budget while planning activities.",
+  "audience": "campus tutors",
   "path": "index.html",
   "version": "0.1"
 }

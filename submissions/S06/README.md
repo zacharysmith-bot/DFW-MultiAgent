@@ -1,19 +1,19 @@
-# Evening MBA students Project
+# Project S06
 
 ## Purpose
-This project helps evening mba students organize their tasks.
+working nursing students must manage a $80 weekly budget while planning activities.
 
 ## How to open or run
-Open the spreadsheet.
+Open the file.
 
 ## Data
-The starter project uses a small example dataset relevant to evening mba students.
+Example activity data.
 
 ## Claims
-This is a prototype; no real-world effectiveness has been established.
+Not validated.
 
 ## AI use
-AI helped brainstorm and organize the initial project materials.
+AI assisted with planning.
 
 ## Limits
-The project is a starter and has not been tested with actual users.
+This is a prototype.

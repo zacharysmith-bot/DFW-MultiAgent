@@ -1,19 +1,19 @@
-# Campus tutors Project
+# Project S08
 
 ## Purpose
-Campus tutors need a simple tracking tool because they face 12 tutoring slots weekly.
+This tool helps people be more productive.
 
 ## How to open or run
-Open index.html in a browser. First, choose a project scenario; then review the results.
+Open index.html in a browser. First choose an activity.
 
 ## Data
-The starter project uses a small example dataset relevant to campus tutors.
+Example activity data.
 
 ## Claims
-This is a prototype; no real-world effectiveness has been established.
+Not validated.
 
 ## AI use
-AI helped brainstorm and organize the initial project materials.
+AI assisted with planning.
 
-## Future work
-The project is a starter and has not been tested with actual users.
+## Limits
+This is a prototype.

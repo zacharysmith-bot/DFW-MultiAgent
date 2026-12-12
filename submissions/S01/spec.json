@@ -1,6 +1,7 @@
 {
-  "title": "First-year commuter students Project",
-  "problem": "This project will help people improve their lives with technology.",
-  "audience": "everyone",
-  "path": "index.html"
+  "title": "Project S01",
+  "problem": "This tool helps student club treasurers organize activities.",
+  "audience": "student club treasurers",
+  "path": "index.html",
+  "version": "0.1"
 }

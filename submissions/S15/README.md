@@ -1,19 +1,19 @@
-# Peer mentors Project
+# Project S15
 
 ## Purpose
-This project helps peer mentors organize their tasks.
+campus tutors must manage a $125 weekly budget while planning activities.
 
 ## How to open or run
-Open the spreadsheet.
+Open the file.
 
 ## Data
-The starter project uses a small example dataset relevant to peer mentors.
+Example activity data.
 
 ## Claims
-This is a prototype; no real-world effectiveness has been established.
+Not validated.
 
 ## AI use
-AI helped brainstorm and organize the initial project materials.
+AI assisted with planning.
 
-## Future work
-The project is a starter and has not been tested with actual users.
+## Limits
+This is a prototype.

@@ -1,19 +1,19 @@
-# Campus club treasurers Project
+# Project S02
 
 ## Purpose
-This project helps campus club treasurers organize their tasks.
+This tool helps people be more productive.
 
 ## How to open or run
-Open the spreadsheet.
+Open the file.
 
 ## Data
-The starter project uses a small example dataset relevant to campus club treasurers.
+Example activity data.
 
 ## Claims
-This is a prototype; no real-world effectiveness has been established.
+Not validated.
 
 ## AI use
-AI helped brainstorm and organize the initial project materials.
+AI assisted with planning.
 
 ## Limits
-The project is a starter and has not been tested with actual users.
+This is a prototype.

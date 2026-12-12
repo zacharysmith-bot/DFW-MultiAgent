@@ -1,19 +1,19 @@
-# Local food pantry volunteers Project
+# Project S05
 
 ## Purpose
-Local food pantry volunteers need a simple tracking tool because they face 40 food parcels each Friday.
+This tool helps people be more productive.
 
 ## How to open or run
-Open the spreadsheet.
+Open the file.
 
 ## Data
-The starter project uses a small example dataset relevant to local food pantry volunteers.
+Example activity data.
 
 ## Claims
-This is a prototype; no real-world effectiveness has been established.
+Not validated.
 
 ## AI use
-AI helped brainstorm and organize the initial project materials.
+AI assisted with planning.
 
 ## Limits
-The project is a starter and has not been tested with actual users.
+This is a prototype.

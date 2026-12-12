@@ -1,19 +1,19 @@
-# First-year commuter students Project
+# Project S01
 
 ## Purpose
-This project will help people improve their lives with technology.
+This tool helps student club treasurers organize activities.
 
 ## How to open or run
-Open the spreadsheet.
+Open the file.
 
 ## Data
-The starter project uses a small example dataset relevant to first-year commuter students.
+Example activity data.
 
 ## Claims
-This is a prototype; no real-world effectiveness has been established.
+Not validated.
 
 ## AI use
-AI helped brainstorm and organize the initial project materials.
+AI assisted with planning.
 
-## Future work
-The project is a starter and has not been tested with actual users.
+## Limits
+This is a prototype.

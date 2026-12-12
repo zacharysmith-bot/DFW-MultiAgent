@@ -1,7 +1,7 @@
 {
-  "title": "International students Project",
-  "problem": "This project helps international students organize their tasks.",
-  "audience": "International students",
+  "title": "Project S12",
+  "problem": "first-year commuter students must manage a $110 weekly budget while planning activities.",
+  "audience": "first-year commuter students",
   "path": "index.html",
   "version": "0.1"
 }

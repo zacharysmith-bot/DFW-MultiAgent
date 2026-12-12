@@ -1,7 +1,7 @@
 {
-  "title": "Local food pantry volunteers Project",
-  "problem": "Local food pantry volunteers need a simple tracking tool because they face 40 food parcels each Friday.",
-  "audience": "Local food pantry volunteers",
+  "title": "Project S05",
+  "problem": "This tool helps people be more productive.",
+  "audience": "people",
   "path": "index.html",
   "version": "0.1"
 }

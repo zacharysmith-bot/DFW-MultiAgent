@@ -1,45 +1,33 @@
-# DFW Multi-Agent Learning Intervention System
+# DFW No-API Multi-Agent Pilot
 
-**This is a real LLM-orchestrated Python workflow, not a scripted feedback dashboard.** It implements six distinct LLM roles with structured handoffs: assessment, diagnosis, instructional design, reassessment authoring, independent response evaluation, and cohort-level course improvement. A Python orchestrator validates outputs, controls transitions, persists events to SQLite, and requires instructor review. There is no fabricated model-output fallback.
+This is a **drop-in repository replacement** for the existing DFW-MultiAgent GitHub project. It keeps the same `dfw_agents/core.py`, `cli.py`, `assignment/`, `submissions/`, and `tests/` layout, and adds `.github/workflows/run-local-model.yml`.
 
-## What is included
-- Actual Checkpoint 1 assignment instructions and rubric (`assignment/`)
-- 20 **synthetic** student submission folders, each containing `spec.json`, `README.md`, and `ai_log.jsonl`
-- `dfw_agents/core.py`: model adapter, evidence-aware agents, orchestration, SQLite event log
-- `cli.py`: run assessment/intervention, submit reassessment answers, inspect history, aggregate cohort
-- Unit tests with a **clearly labeled fake model** to test orchestration without calling a provider
-- GitHub Actions workflow that runs tests in the cloud without exposing student data
+## What changes
+- No Gemini, API keys, secrets, Azure, Ollama, or external inference endpoint.
+- GitHub Actions installs Transformers and downloads the **public Qwen2.5-0.5B-Instruct model** directly into its runner, then executes real inference for four sequential agents.
+- The model is downloaded each new run; first startup can be slow. CPU inference on a 0.5B model can be slow and quality may be limited.
+- SQLite stores a full event trace during execution; GitHub runner storage is temporary. The workflow exports only the student-facing JSON for the initial assessment, intervention, and reassessment question.
 
-## Run genuine AI locally at no inference API cost
-1. Install [Ollama](https://ollama.com/) on your machine and start it.
-2. Download a suitable instruction model, e.g. `ollama pull llama3.1:8b`. Requires adequate local RAM and compute; model quality and JSON compliance vary.
-3. From this project directory, run:
+## Install in the EXISTING GitHub repository
+1. Extract this ZIP.
+2. In your existing `DFW-MultiAgent` repository, **replace** `dfw_agents/core.py` and `cli.py`; upload `requirements.txt`, the new `.github/workflows/run-local-model.yml`, and the provided `tests/`, `assignment/`, and `submissions/` as needed. The package includes all 20 fictional student folders and can be uploaded as a complete repository if simpler.
+3. Go to **Actions → DFW AI - No API Key → Run workflow** and select `S01`.
+4. When the job completes, download the `dfw-feedback-S01` artifact and open `agent_results.json`.
+5. Do not use the old `Run DFW AI Agents` Gemini workflow; it still expects an API key. You may remove that workflow to prevent confusion.
 
+## Local usage
 ```bash
-export DFW_LLM_ENDPOINT=http://localhost:11434/v1/chat/completions
-export DFW_LLM_MODEL=llama3.1:8b
-python cli.py start --student S01
+python -m pip install -r requirements.txt
+python cli.py start --student S01 > result.json
+```
+Use the `session` from the JSON for a later local reassessment:
+```bash
+python cli.py respond --student S01 --session SESSION_ID --answer "My answer to the new question"
 ```
 
-4. Copy the `session` identifier from the output, then submit an independently written answer to the generated reassessment question:
-
-```bash
-python cli.py respond --student S01 --session YOUR_SESSION_ID --answer "My response to the new scenario..."
-python cli.py history --student S01
-python cli.py cohort
-```
-
-Windows PowerShell uses `$env:DFW_LLM_ENDPOINT="http://localhost:11434/v1/chat/completions"` and `$env:DFW_LLM_MODEL="llama3.1:8b"` instead of `export`.
-
-## Use a cloud AI provider
-Set `DFW_LLM_ENDPOINT` to an OpenAI-compatible `/chat/completions` endpoint, `DFW_LLM_MODEL` to its model ID, and `DFW_LLM_API_KEY` to its secret. **No particular cloud provider is assumed free**. The provider must support JSON-object response format; some endpoints may require an adapter change. Run the CLI in an authenticated private service or on a secured runner. Do not expose secrets or student data in GitHub Pages or public repositories.
-
-## Why this is agentic
-Each role receives the previous agent's structured output and generates new decisions: the diagnostic agent chooses a priority and probe; the instructional agent selects a strategy and develops new content; the author creates an unseen transfer item; the evaluator independently grades the student's actual response; and the cohort agent proposes course changes. The orchestrator enforces rubric score validity, stores every stage, and blocks reassessment until a question exists.
-
-## Honest limits
-- The unit tests use a **fake model**, not a live inference call. Live AI requires an accessible model endpoint. No claims of measured learning gains are made.
-- The assessment agent's evidence and scores still need validation against human ratings. Prompted JSON is not guaranteed to be reliable, and the evaluator may make errors.
-- One transfer item cannot establish durable mastery. The review queue is mandatory, and a production system should add multiple equivalent items and calibration.
-- This is a **CLI prototype**, not a real-time student web app or a fully deployed cloud service. GitHub Actions can run tests, but cannot host an always-on model. A secure API and approved data store are necessary for real students.
-- Do not commit real student data or SQLite state. Use only fictional data until privacy and institutional controls are approved.
+## Validation and limitations
+- Automated unit tests use a **mock** model to verify orchestration. They do not test the downloaded model's grading quality.
+- This package has **not been tested end-to-end with a live downloaded model** in this environment. The first GitHub Actions run is the integration test. If the model returns invalid JSON, the job fails visibly rather than inventing feedback.
+- A small CPU model may be unreliable for rubric reasoning. Do not use its scores for actual grading without calibration and human review.
+- The workflow tests a **single student** and generates a reassessment question. To evaluate an answer, run `respond` in a persistent environment; GitHub Actions does not retain SQLite state between runs.
+- All data is synthetic. Never upload actual student records to a public repository.

@@ -1,7 +1,7 @@
 {
-  "title": "Student athletes Project",
-  "problem": "Student athletes need a simple tracking tool because they face a 15-hour practice schedule.",
-  "audience": "Student athletes",
+  "title": "Project S14",
+  "problem": "This tool helps people be more productive.",
+  "audience": "people",
   "path": "index.html",
   "version": "0.1"
 }

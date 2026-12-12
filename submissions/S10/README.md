@@ -1,19 +1,19 @@
-# First-generation students Project
+# Project S10
 
 ## Purpose
-This project will help people improve their lives with technology.
+This tool helps working nursing students organize activities.
 
 ## How to open or run
-Open the spreadsheet.
+Open the file.
 
 ## Data
-The starter project uses a small example dataset relevant to first-generation students.
+Example activity data.
 
 ## Claims
-This is a prototype; no real-world effectiveness has been established.
+Not validated.
 
 ## AI use
-AI helped brainstorm and organize the initial project materials.
+AI assisted with planning.
 
 ## Limits
-The project is a starter and has not been tested with actual users.
+This is a prototype.

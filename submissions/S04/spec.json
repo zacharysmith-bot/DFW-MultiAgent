@@ -1,7 +1,7 @@
 {
-  "title": "Student entrepreneurs Project",
-  "problem": "This project helps student entrepreneurs organize their tasks.",
-  "audience": "Student entrepreneurs",
+  "title": "Project S04",
+  "problem": "This tool helps first-year commuter students organize activities.",
+  "audience": "first-year commuter students",
   "path": "index.html",
   "version": "0.1"
 }

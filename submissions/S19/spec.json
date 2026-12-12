@@ -1,6 +1,7 @@
 {
-  "title": "Financial literacy volunteers Project",
-  "problem": "Financial literacy volunteers need a simple tracking tool because they face a $100 workshop budget.",
-  "audience": "Financial literacy volunteers",
-  "path": "index.html"
+  "title": "Project S19",
+  "problem": "This tool helps campus tutors organize activities.",
+  "audience": "campus tutors",
+  "path": "index.html",
+  "version": "0.1"
 }

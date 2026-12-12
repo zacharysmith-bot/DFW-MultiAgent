@@ -1,19 +1,19 @@
-# Working nursing students Project
+# Project S03
 
 ## Purpose
-This project will help people improve their lives with technology.
+campus tutors must manage a $65 weekly budget while planning activities.
 
 ## How to open or run
-TBD
+Open the file.
 
 ## Data
-TBD
+Example activity data.
 
 ## Claims
-TBD
+Not validated.
 
 ## AI use
-TBD
+AI assisted with planning.
 
 ## Limits
-TBD
+This is a prototype.

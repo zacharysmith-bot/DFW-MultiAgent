@@ -1,19 +1,19 @@
-# Library student workers Project
+# Project S18
 
 ## Purpose
-This project helps library student workers organize their tasks.
+working nursing students must manage a $140 weekly budget while planning activities.
 
 ## How to open or run
-TBD
+Open the file.
 
 ## Data
-TBD
+Example activity data.
 
 ## Claims
-TBD
+Not validated.
 
 ## AI use
-TBD
+AI assisted with planning.
 
 ## Limits
-TBD
+This is a prototype.

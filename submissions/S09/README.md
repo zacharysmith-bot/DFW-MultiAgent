@@ -1,19 +1,19 @@
-# Part-time retail workers Project
+# Project S09
 
 ## Purpose
-This project helps part-time retail workers organize their tasks.
+student club treasurers must manage a $95 weekly budget while planning activities.
 
 ## How to open or run
-TBD
+Open the file.
 
 ## Data
-TBD
+Example activity data.
 
 ## Claims
-TBD
+Not validated.
 
 ## AI use
-TBD
+AI assisted with planning.
 
 ## Limits
-TBD
+This is a prototype.

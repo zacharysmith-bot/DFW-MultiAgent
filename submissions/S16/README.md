@@ -1,19 +1,19 @@
-# Campus event planners Project
+# Project S16
 
 ## Purpose
-Campus event planners need a simple tracking tool because they face a $500 event budget.
+This tool helps first-year commuter students organize activities.
 
 ## How to open or run
-TBD
+Open index.html in a browser. First choose an activity.
 
 ## Data
-TBD
+Example activity data.
 
 ## Claims
-TBD
+Not validated.
 
 ## AI use
-TBD
+AI assisted with planning.
 
 ## Limits
-TBD
+This is a prototype.

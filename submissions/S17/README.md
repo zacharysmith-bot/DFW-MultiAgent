@@ -1,19 +1,19 @@
-# Rural commuters Project
+# Project S17
 
 ## Purpose
-This project will help people improve their lives with technology.
+This tool helps people be more productive.
 
 ## How to open or run
-Open index.html in a browser. First, choose a project scenario; then review the results.
+Open the file.
 
 ## Data
-The starter project uses a small example dataset relevant to rural commuters.
+Example activity data.
 
 ## Claims
-This is a prototype; no real-world effectiveness has been established.
+Not validated.
 
 ## AI use
-AI helped brainstorm and organize the initial project materials.
+AI assisted with planning.
 
 ## Limits
-The project is a starter and has not been tested with actual users.
+This is a prototype.

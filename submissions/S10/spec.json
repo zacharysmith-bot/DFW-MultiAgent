@@ -1,7 +1,7 @@
 {
-  "title": "First-generation students Project",
-  "problem": "This project will help people improve their lives with technology.",
-  "audience": "everyone",
+  "title": "Project S10",
+  "problem": "This tool helps working nursing students organize activities.",
+  "audience": "working nursing students",
   "path": "index.html",
   "version": "0.1"
 }

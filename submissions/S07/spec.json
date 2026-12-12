@@ -1,6 +1,7 @@
 {
-  "title": "Student veterans Project",
-  "problem": "This project will help people improve their lives with technology.",
-  "audience": "everyone",
-  "path": "index.html"
+  "title": "Project S07",
+  "problem": "This tool helps campus tutors organize activities.",
+  "audience": "campus tutors",
+  "path": "index.html",
+  "version": "0.1"
 }

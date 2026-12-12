@@ -1,7 +1,7 @@
 {
-  "title": "Working nursing students Project",
-  "problem": "This project will help people improve their lives with technology.",
-  "audience": "everyone",
+  "title": "Project S03",
+  "problem": "campus tutors must manage a $65 weekly budget while planning activities.",
+  "audience": "campus tutors",
   "path": "index.html",
   "version": "0.1"
 }
