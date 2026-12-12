@@ -1,0 +1,48 @@
+name: DFW V9 Evidence Consistency
+on:
+  workflow_dispatch:
+    inputs:
+      ai_enabled:
+        description: Generate Qwen instructional feedback
+        type: boolean
+        required: true
+        default: true
+      cases:
+        description: Number of synthetic cases
+        type: choice
+        options: ['3', '5', '10', '20']
+        default: '3'
+permissions:
+  contents: read
+jobs:
+  evidence-consistency:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run tests
+        run: python -m unittest discover -s tests -p 'test_v9.py' -v
+      - name: Install local model dependencies
+        if: ${{ inputs.ai_enabled }}
+        run: pip install -r requirements.txt
+      - name: Run evidence-consistency validation
+        env:
+          AI_ENABLED: ${{ inputs.ai_enabled }}
+          CASES: ${{ inputs.cases }}
+        run: |
+          if [ "$AI_ENABLED" = "true" ]; then
+            python v9_feedback.py --ai --limit "$CASES" --out v9_output
+          else
+            python v9_feedback.py --out v9_output
+          fi
+      - name: Upload feedback records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dfw-v9-feedback-results
+          path: v9_output/
+          if-no-files-found: warn
+          retention-days: 7
