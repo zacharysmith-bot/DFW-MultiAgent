@@ -1,0 +1,42 @@
+name: DFW V7 Adaptive Validation
+on:
+  workflow_dispatch:
+    inputs:
+      ai_review:
+        description: Run Qwen AI review of eligible fictional responses (slow)
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  adaptive-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test adaptive routing and disagreement gates
+        run: python -m unittest discover -s tests -p 'test_v7.py' -v
+      - name: Install model dependencies if requested
+        if: ${{ inputs.ai_review }}
+        run: pip install -r requirements.txt
+      - name: Run V7 experiment
+        env:
+          AI_REVIEW: ${{ inputs.ai_review }}
+        run: |
+          if [ "$AI_REVIEW" = "true" ]; then
+            python v7_adaptive.py --ai-review --out v7_output
+          else
+            python v7_adaptive.py --out v7_output
+          fi
+      - name: Upload experiment results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dfw-v7-results
+          path: v7_output/
+          if-no-files-found: warn
+          retention-days: 7
