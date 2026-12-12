@@ -1,0 +1,42 @@
+name: DFW Closed-Loop Pilot
+on:
+  workflow_dispatch:
+    inputs:
+      ai_review:
+        description: Run optional Qwen review of synthetic reassessments (slow)
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  closed-loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test closed-loop logic
+        run: python -m unittest discover -s tests -p 'test_closed_loop.py' -v
+      - name: Install model dependencies if requested
+        if: ${{ inputs.ai_review }}
+        run: pip install -r requirements.txt
+      - name: Evaluate 20 synthetic trajectories
+        env:
+          AI_REVIEW: ${{ inputs.ai_review }}
+        run: |
+          if [ "$AI_REVIEW" = "true" ]; then
+            python closed_loop.py --ai-review --out closed_loop_output
+          else
+            python closed_loop.py --out closed_loop_output
+          fi
+      - name: Upload learning records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dfw-closed-loop-results
+          path: closed_loop_output/
+          if-no-files-found: warn
+          retention-days: 7
