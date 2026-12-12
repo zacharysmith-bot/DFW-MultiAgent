@@ -1,0 +1,128 @@
+{
+  "manifest": {
+    "schema_version": "3.0",
+    "experiment_id": "49014795634",
+    "generated_at_utc": "2026-12-12T19:16:28.368760+00:00",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "mode": "ai",
+    "dataset": "v8_cases.csv",
+    "dataset_sha256": "89ad952ab580539c8424b292b1c722d7c8695f667687a15b0d8327bc48cf2a6b",
+    "case_count": 3,
+    "status_counts": {
+      "evidence_rejected": 2,
+      "accepted": 1
+    },
+    "competencies": {
+      "problem": {
+        "total": 1,
+        "accepted": 0
+      },
+      "communication": {
+        "total": 1,
+        "accepted": 0
+      },
+      "ai_use": {
+        "total": 1,
+        "accepted": 1
+      }
+    },
+    "instructor_review_required": true,
+    "synthetic": true,
+    "approved_for_publication": true,
+    "research_note": "Automated validation results on fictional cases; not verified instructional accuracy or student learning gains.",
+    "publication_note": "Manually approved for publication as synthetic experimental output; not instructor-rated feedback."
+  },
+  "records": [
+    {
+      "student_id": "S01",
+      "competency": "problem",
+      "submitted_evidence": "This project helps student club treasurers organize activities for event 1.",
+      "observed_gap": "Specific audience is identified but no measurable constraint appears.",
+      "approved_instruction": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+      "synthetic": true,
+      "mode": "ai_generated",
+      "ai_status": "evidence_rejected",
+      "raw_ai_feedback": "Your excerpt effectively identifies that the project aims to help student club treasurers organize activities for an upcoming event. However, it lacks a clear specification of who will be using this system (the \"real user\") and what they need to accomplish with it (a \"measurable constraint\"). To meet the learning target, you should specify a real user such as \"A high school student treasurer\" and a measurable constraint like \"Ensure all expenses are within the allocated $250 budget by Friday.\" This addition would make your problem statement more actionable and aligned with the learning objective.",
+      "ai_quality": {
+        "passed": false,
+        "checks": {
+          "nonempty": true,
+          "addresses_target": true,
+          "actionable": true,
+          "not_rubric_commentary": true,
+          "no_unfounded_mastery": true
+        },
+        "evidence_consistency": {
+          "passed": false,
+          "contradictions": [
+            "Claims the audience is missing although student club treasurers are identified"
+          ],
+          "review_required": true
+        },
+        "reason": "Claims the audience is missing although student club treasurers are identified"
+      },
+      "feedback": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+      "instructor_review_required": true
+    },
+    {
+      "student_id": "S02",
+      "competency": "communication",
+      "submitted_evidence": "Open the file.",
+      "observed_gap": "The README does not name a file or first action.",
+      "approved_instruction": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+      "synthetic": true,
+      "mode": "ai_generated",
+      "ai_status": "evidence_rejected",
+      "raw_ai_feedback": "Your submission is on track with giving clear, actionable instructions but could benefit from more specificity regarding what exactly needs to be done next after opening the file. Here\u2019s an example of how you might revise it:\n\n---\n\nOpen the `README.md` file in your preferred code editor. Verify that the file names correctly describe its content (e.g., \"README.md\" should indicate a document). Next, check if there's any additional information or steps required before proceeding.\n\n---\n\nThis revision provides clearer guidance by specifying the exact file type (`README.md`) and asking about its contents, which will help ensure the reader understands their task better.",
+      "ai_quality": {
+        "passed": false,
+        "checks": {
+          "nonempty": true,
+          "addresses_target": true,
+          "actionable": true,
+          "not_rubric_commentary": true,
+          "no_unfounded_mastery": true
+        },
+        "evidence_consistency": {
+          "passed": false,
+          "contradictions": [
+            "Overstates the clarity of \"Open the file\""
+          ],
+          "review_required": true
+        },
+        "reason": "Overstates the clarity of \"Open the file\""
+      },
+      "feedback": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+      "instructor_review_required": true
+    },
+    {
+      "student_id": "S03",
+      "competency": "ai_use",
+      "submitted_evidence": "Asked AI to make a chart for the report.",
+      "observed_gap": "The log does not say what the student independently checked or changed.",
+      "approved_instruction": "The missing element is: The AI log identifies a task but does not document a human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
+      "synthetic": true,
+      "mode": "ai_generated",
+      "ai_status": "accepted",
+      "raw_ai_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what elements were checked, changed, rejected, or kept during your interaction with the AI tool. To improve, consider providing more detail about the specific changes made or issues resolved by the AI, such as verifying data accuracy or suggesting improvements based on your input. This will help others understand the full scope of your work and how the AI contributed to your project.",
+      "ai_quality": {
+        "passed": true,
+        "checks": {
+          "nonempty": true,
+          "addresses_target": true,
+          "actionable": true,
+          "not_rubric_commentary": true,
+          "no_unfounded_mastery": true
+        },
+        "evidence_consistency": {
+          "passed": true,
+          "contradictions": [],
+          "review_required": false
+        },
+        "reason": ""
+      },
+      "feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what elements were checked, changed, rejected, or kept during your interaction with the AI tool. To improve, consider providing more detail about the specific changes made or issues resolved by the AI, such as verifying data accuracy or suggesting improvements based on your input. This will help others understand the full scope of your work and how the AI contributed to your project.",
+      "instructor_review_required": true
+    }
+  ]
+}
