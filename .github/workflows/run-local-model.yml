@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       student:
-        description: 'Synthetic student folder'
+        description: Synthetic student folder
         required: true
-        default: 'S01'
+        default: S01
         type: choice
         options: [S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20]
 permissions:
@@ -13,24 +13,25 @@ permissions:
 jobs:
   agents:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install local model dependencies
+      - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
       - name: Test agent orchestration
         run: python -m unittest discover -s tests -v
-      - name: Download model and run genuine LLM agents
+      - name: Run local model and agents
         env:
+          DFW_LOCAL_MODEL: Qwen/Qwen2.5-1.5B-Instruct
           HF_HUB_DISABLE_TELEMETRY: '1'
         run: |
           python cli.py start --student '${{ inputs.student }}' > agent_results.json
-      - name: Upload generated feedback
+      - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
         with:
