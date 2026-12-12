@@ -1,33 +1,78 @@
-# Learning Intervention Lab 2.0
+# Learning Intervention Lab 3.0: Integrated Experiment Center
 
-A redesigned **GitHub Pages demonstration** for the existing Learning Intervention Lab / `DFW-MultiAgent` repository. This is a **presentation-layer upgrade**, not a new AI backend.
+A **non-destructive add-on** for your existing `DFW-MultiAgent` GitHub repository and Learning Intervention Lab 2.0 Pages site. The release connects the existing Qwen V9 instructional-feedback experiment to a new read-only Experiment Center through a **two-stage, human-reviewed publishing workflow**.
 
-## Five views
+## What it does
 
-1. **Learning Observatory:** V9 feedback-validation results, competency breakdown, and illustrative classroom map.
-2. **Student Journey:** Five-stage fictional trajectory plus a separately labeled actual V9 model-output record.
-3. **Instructor Intelligence:** Filterable V9 evidence table, rejection reasons, and instructional review prompts.
-4. **Experience the Lab:** Browser-only practice and independent transfer tasks with transparent deterministic checks. No live AI or data submission.
-5. **Research & Methods:** Evidence provenance, research boundaries, and evaluation roadmap.
+1. **Run AI experiment:** GitHub Actions runs `v9_feedback.py` on 3, 10, or 20 fictional cases, with Qwen inference or approved fallback-only mode.
+2. **Review:** Download the generated artifact, including raw AI feedback, validation reasons, and machine-readable experiment metadata.
+3. **Publish:** A separate manual GitHub Actions workflow publishes the reviewed synthetic output into `docs/data/` and maintains a history of published runs.
+4. **Explore:** The static `docs/experiments.html` page loads the most recently approved results and shows competency-level acceptance, rejection reasons, and individual records.
 
-## Publish on your existing site
+**This does not make GitHub Pages a live AI service.** It displays the most recently *published* batch results. No real student data is permitted.
 
-Replace the contents of the repository's `docs/` directory with the contents of this release's `docs/` directory. **Preserve the folder structure**, including `docs/data/` and all JSON files. Commit to `main`. If GitHub Pages is already configured to publish `main` from `/docs`, the website will update automatically after deployment. You do not need a new repository, GitHub workflow, API key, or paid service.
+## Installation into the existing repository
 
-**Do not replace or delete the existing Python agents, workflows, submissions, or root README unless you choose to update the project description separately.**
+Keep your current `dfw_agents/`, `v9_feedback.py`, `v8_cases.csv`, `requirements.txt`, submissions, tests, and Lab 2.0 dashboard. Add these files **at the exact paths shown**:
 
-## Data provenance
+| File | Repository destination |
+| --- | --- |
+| `experiment_runner.py` | Root |
+| `publish_experiment.py` | Root |
+| `tests/test_experiment.py` | `tests/` |
+| `.github/workflows/lab-experiment.yml` | `.github/workflows/` |
+| `.github/workflows/lab-publish.yml` | `.github/workflows/` |
+| `docs/experiments.html` | `docs/` |
+| `docs/experiments.js` | `docs/` |
+| `docs/lab3-link.js` | `docs/` |
 
-- `docs/data/demo_records.json`: 20 precomputed V9 Qwen feedback cases with accepted/rejected validation decisions (8 accepted, 12 rejected). These are the actual prior synthetic experiment outputs.
-- `docs/data/illustrative_journeys.json`: 20 **manually constructed** fictional intervention pathways and scores. These are UI examples, not measured learning outcomes or the V9 run.
-- `docs/data/diverse_synthetic_cases.json`: 20 varied fictional project statements for a future model experiment. They are not shown as evaluated model outputs.
+Commit to `main`. To add an **Experiment Center** button to the existing Lab 2.0 dashboard, edit `docs/index.html` and add this line just before the closing `</body>` tag:
 
-No personal information is submitted or stored. Practice responses exist only in the browser's current session. The dashboard is static, precomputed, and not a live student learning platform.
+```html
+<script src="lab3-link.js"></script>
+```
 
-## Testing
+This is the only change needed to the existing dashboard. The Experiment Center can also be opened directly at `experiments.html` relative to your published site.
 
-Run `python -m unittest discover -s tests -v` from this package's root. Serve `docs/` with a local HTTP server for browser testing, or publish with GitHub Pages. Opening `index.html` directly from disk may prevent JSON loading because browsers restrict `file://` fetches.
+## First run: generate results
+
+1. In GitHub, open **Actions → Learning Lab - Run AI Experiment → Run workflow**.
+2. Choose `cases=3`, `ai_enabled=true`.
+3. Wait for the job to finish, then download artifact **learning-lab-experiment**.
+4. Review `experiment.json`, `feedback.csv`, and `manifest.json`. Confirm that all records are synthetic, the feedback is appropriate for demonstration, and the validator has not silently accepted misleading content.
+5. Copy the numeric **run ID** from the successful workflow run's URL. Do not publish if the experiment failed.
+
+## Second run: approve and publish
+
+1. Open **Actions → Learning Lab - Publish Approved Experiment → Run workflow**.
+2. Enter the reviewed experiment's numeric `run_id`.
+3. Enter the exact confirmation: `APPROVE SYNTHETIC`.
+4. Run the workflow. It downloads that run's artifact, validates the synthetic schema, and commits the approved dataset to `docs/data/current_experiment.json` and a history file.
+5. Refresh `experiments.html` after GitHub Pages deploys the new commit.
+
+**Important:** GitHub Actions repository settings must permit the workflow's `GITHUB_TOKEN` to write repository contents. Branch protection may require an approved pull request instead of an automatic commit. If the publish step fails with a permission error, use the downloaded, reviewed JSON to create the files through a normal approved repository change. Do not disable branch protections merely to make the demonstration work.
+
+## Outputs and provenance
+
+- `experiment.json`: raw records and manifest, not automatically published.
+- `manifest.json`: model, mode, dataset name and SHA-256, case count, run ID, time, and validation breakdown.
+- `feedback.csv`: human-readable review export.
+- `docs/data/current_experiment.json`: latest **manually approved** synthetic experiment.
+- `docs/data/experiment_history.json`: recent published run metadata.
+- `docs/data/experiments/<run_id>.json`: archived published result.
+
+`approved_for_publication` means a maintainer approved **public display of synthetic results**, not that every AI response was pedagogically validated. All outputs remain instructor-review candidates.
+
+## What has been tested
+
+- Three automated Python tests: packaging, publication, and rejection of invalid/non-synthetic data.
+- JavaScript syntax validation of the Experiment Center.
+- **Not yet tested** end-to-end on your GitHub account or with live Qwen inference in this release. The first 3-case Actions run is the integration test.
+
+## Limits
+
+This is a research demonstration. Current synthetic cases repeat similar gaps, and the pattern-based validator is not a reliable measure of general AI accuracy. No real student data, private education records, or identifiable submissions should be committed to a public repository. This release does not offer live student logins, real-time feedback, or persistent private student records.
 
 ## Next research phase
 
-Run the diverse synthetic cases through the actual model, obtain independent instructor ratings of feedback accuracy and relevance, then evaluate comprehension using multiple equivalent transfer items. Do not interpret the illustrated trajectories as evidence of AI-caused learning improvement.
+After the integration test, evaluate the separate diverse synthetic case bank with independent instructor ratings, then develop a secure student-facing pilot with multiple equivalent transfer questions. Do not interpret changes in fabricated scores as evidence of improved learning.
