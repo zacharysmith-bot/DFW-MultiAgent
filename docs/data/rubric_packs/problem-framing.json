@@ -3,7 +3,7 @@
   "id": "problem-framing",
   "title": "Problem Framing",
   "domain": "computing-education",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A problem statement names a specific role and a measurable limit. Migrated from the lab practice check so the same signals drive the adaptive loop.",
   "initial_prompt": "A student club wants a budget-tracking tool. Identify a specific intended user and a measurable budget or time constraint in one problem statement.",
   "transfer_prompt": "A food pantry needs a volunteer scheduling tool. Identify a specific user and a numeric weekly capacity or time constraint.",
@@ -22,13 +22,13 @@
           "id": "audience_hint",
           "label": "Audience mention",
           "kind": "regex",
-          "pattern": "\\b(?:food pantry coordinators?|club treasurers?|treasurers?|club officers?|coordinators?|receptionists?|librarians?|nurses?|tutors?|organizers?|managers?|directors?|cashiers?|patrons?|faculty|instructors?|volunteers?|staff|(?:nursing|commuter|working|graduate|club)\\s+students?|food pantry|users?|customers?|clients?|members?|someone|audience|people)\\b"
+          "pattern": "\\b(?:food pantry coordinators?|club treasurers?|treasurers?|club officers?|coordinators?|receptionists?|librarians?|nurses?|tutors?|organizers?|managers?|directors?|cashiers?|patrons?|faculty|instructors?|volunteers?(?!\\s+(?:shifts?|hours?|minutes?|slots?|days?|weeks?|months?)\\b)|staff|(?:adult|nursing|commuter|working|graduate|undergraduate|first-year|returning|part-time|full-time|international|online|club)\\s+(?:students?|learners?)|food pantry|users?|customers?|clients?|members?|someone|audience|people)\\b"
         },
         {
           "id": "specific_role",
           "label": "Specific role",
           "kind": "regex",
-          "pattern": "\\b(?:food pantry coordinators?|club treasurers?|treasurers?|club officers?|coordinators?|receptionists?|librarians?|nurses?|tutors?|organizers?|managers?|directors?|cashiers?|patrons?|faculty|instructors?|volunteers?|staff|(?:nursing|commuter|working|graduate|club)\\s+students?|food pantry)\\b"
+          "pattern": "\\b(?:food pantry coordinators?|club treasurers?|treasurers?|club officers?|coordinators?|receptionists?|librarians?|nurses?|tutors?|organizers?|managers?|directors?|cashiers?|patrons?|faculty|instructors?|volunteers?(?!\\s+(?:shifts?|hours?|minutes?|slots?|days?|weeks?|months?)\\b)|staff|(?:adult|nursing|commuter|working|graduate|undergraduate|first-year|returning|part-time|full-time|international|online|club)\\s+(?:students?|learners?)|food pantry)\\b"
         }
       ],
       "anti_patterns": [
@@ -42,8 +42,8 @@
       ],
       "worked_micro_example": "A weekend library coordinator needs a way to cover the front desk.",
       "guiding_question": "Which specific role has this problem?",
-      "revision_nudge": "Replace the general audience with one concrete role in this scenario. Do not stop at users, people, or student.",
-      "fallback_feedback": "Name one specific role that experiences the need. A general word such as people, users, or student is not specific enough."
+      "revision_nudge": "Replace the general audience with one concrete role in this scenario. Do not stop at users, people, student, or learner.",
+      "fallback_feedback": "Name one specific role that experiences the need. A general word such as people, users, student, or learner is not specific enough."
     },
     {
       "id": "measurable_constraint",
@@ -59,13 +59,13 @@
           "id": "limit_language",
           "label": "Limit language",
           "kind": "regex",
-          "pattern": "(?:(?:\\$\\s*\\d+(?:\\.\\d+)?)|(?:\\b\\d+(?:\\.\\d+)?\\s*(?:%|percent\\b))|(?:\\b\\d+\\s+(?:[a-z]+\\s+){0,3}(?:hours?|days?|weeks?|months?|minutes?|shifts?|volunteers?|dollars?|appointments?|receipts?|items?|slots?|miles?|people|percent)\\b)|(?:\\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\\s+(?:[a-z]+\\s+){0,3}(?:hours?|days?|weeks?|months?|minutes?|shifts?|volunteers?|dollars?|appointments?|receipts?|items?|slots?|miles?|people|percent|%)\\b))|(?:\\b(?:budget|deadline|limit|constraint|cost|hours|time|money|capacity|weekly)\\b)"
+          "pattern": "(?:(?:\\$\\s*\\d+(?:\\.\\d+)?)|(?:\\b\\d+(?:\\.\\d+)?\\s*(?:%|percent\\b))|(?:\\b\\d+\\s*-\\s*(?:minutes?|hours?|days?|weeks?|months?)\\b)|(?:\\b(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\\s+(?:[a-z]+\\s+){0,3}(?:hours?|days?|weeks?|months?|minutes?|shifts?|volunteers?|dollars?|appointments?|receipts?|items?|slots?|miles?|people|percent|(?!(?:this|thus|plus|versus|always|across|needs|helps|does|has|was|its|his)\\b)[a-z]{3,}s)\\b))|(?:(?<![-])\\b(?:budget|deadline|limit|constraint|cost|hours|time|money|capacity|weekly)\\b(?!-(?:management|tracking)\\b)(?!\\s+(?:trackers?|tracking|tools?|apps?|applications?|dashboards?|planners?|schedulers?|scheduling|checklists?|systems?|software|platforms?|managers?|management)\\b))"
         },
         {
           "id": "measured_limit",
           "label": "Measured size",
           "kind": "regex",
-          "pattern": "(?:\\$\\s*\\d+(?:\\.\\d+)?)|(?:\\b\\d+(?:\\.\\d+)?\\s*(?:%|percent\\b))|(?:\\b\\d+\\s+(?:[a-z]+\\s+){0,3}(?:hours?|days?|weeks?|months?|minutes?|shifts?|volunteers?|dollars?|appointments?|receipts?|items?|slots?|miles?|people|percent)\\b)|(?:\\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\\s+(?:[a-z]+\\s+){0,3}(?:hours?|days?|weeks?|months?|minutes?|shifts?|volunteers?|dollars?|appointments?|receipts?|items?|slots?|miles?|people|percent|%)\\b)"
+          "pattern": "(?:\\$\\s*\\d+(?:\\.\\d+)?)|(?:\\b\\d+(?:\\.\\d+)?\\s*(?:%|percent\\b))|(?:\\b\\d+\\s*-\\s*(?:minutes?|hours?|days?|weeks?|months?)\\b)|(?:\\b(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\\s+(?:[a-z]+\\s+){0,3}(?:hours?|days?|weeks?|months?|minutes?|shifts?|volunteers?|dollars?|appointments?|receipts?|items?|slots?|miles?|people|percent|(?!(?:this|thus|plus|versus|always|across|needs|helps|does|has|was|its|his)\\b)[a-z]{3,}s)\\b)"
         }
       ],
       "anti_patterns": [],

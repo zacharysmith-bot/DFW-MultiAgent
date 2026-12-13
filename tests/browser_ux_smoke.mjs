@@ -182,8 +182,9 @@ try {
   await page.click('[data-entry="research"]');
   await page.waitForSelector('#research.view.active');
   await page.waitForFunction(() => document.getElementById('diverseSummary').textContent.includes('No language model was called'));
-  check('diverse summary', (await page.$eval('#diverseSummary', node => node.textContent)).includes('13 of 20'));
-  check('diverse mismatches', (await page.$eval('#diverseDetail', node => node.textContent)).includes('S14'));
+  check('diverse summary', (await page.$eval('#diverseSummary', node => node.textContent)).includes('20 of 20'));
+  const diverseDetail = await page.$eval('#diverseDetail', node => node.textContent);
+  check('diverse coverage', diverseDetail.includes('All designed gaps') && !diverseDetail.includes('did not match') && !diverseDetail.includes('S14'), diverseDetail.slice(0, 400));
 
   await page.setViewport({width: 390, height: 844});
   await page.evaluate(() => { location.hash = '#observatory'; });
