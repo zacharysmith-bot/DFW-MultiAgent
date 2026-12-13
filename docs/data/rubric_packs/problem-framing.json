@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "id": "problem-framing",
+  "title": "Problem Framing",
+  "domain": "computing-education",
+  "version": "1.0.0",
+  "description": "A problem statement names a specific role and a measurable limit. Migrated from the lab practice check so the same signals drive the adaptive loop.",
+  "initial_prompt": "A student club wants a budget-tracking tool. Identify a specific intended user and a measurable budget or time constraint in one problem statement.",
+  "transfer_prompt": "A food pantry needs a volunteer scheduling tool. Identify a specific user and a numeric weekly capacity or time constraint.",
+  "criteria": [
+    {
+      "id": "specific_user",
+      "name": "Specific user",
+      "description": "Names a concrete role that has the problem, rather than a general group.",
+      "levels": {
+        "0": "No audience is named, or the named audience is denied.",
+        "2": "A general audience is mentioned without a specific role.",
+        "4": "A specific role is named and not negated."
+      },
+      "required_signals": [
+        {
+          "id": "audience_hint",
+          "label": "Audience mention",
+          "kind": "regex",
+          "pattern": "\\b(?:food pantry coordinators?|club treasurers?|treasurers?|club officers?|coordinators?|receptionists?|librarians?|nurses?|tutors?|organizers?|managers?|directors?|cashiers?|patrons?|faculty|instructors?|volunteers?|staff|(?:nursing|commuter|working|graduate|club)\\s+students?|food pantry|users?|customers?|clients?|members?|someone|audience|people)\\b"
+        },
+        {
+          "id": "specific_role",
+          "label": "Specific role",
+          "kind": "regex",
+          "pattern": "\\b(?:food pantry coordinators?|club treasurers?|treasurers?|club officers?|coordinators?|receptionists?|librarians?|nurses?|tutors?|organizers?|managers?|directors?|cashiers?|patrons?|faculty|instructors?|volunteers?|staff|(?:nursing|commuter|working|graduate|club)\\s+students?|food pantry)\\b"
+        }
+      ],
+      "anti_patterns": [
+        {
+          "id": "vague_everyone",
+          "label": "Vague everyone",
+          "kind": "regex",
+          "pattern": "\\beveryone\\b|\\banyone\\b",
+          "invalidates": "*"
+        }
+      ],
+      "worked_micro_example": "A weekend library coordinator needs a way to cover the front desk.",
+      "guiding_question": "Which specific role has this problem?",
+      "revision_nudge": "Replace the general audience with one concrete role in this scenario. Do not stop at users, people, or student.",
+      "fallback_feedback": "Name one specific role that experiences the need. A general word such as people, users, or student is not specific enough."
+    },
+    {
+      "id": "measurable_constraint",
+      "name": "Measurable constraint",
+      "description": "States a numeric limit that shapes the solution, including counts, money, percents, or time spans.",
+      "levels": {
+        "0": "No limit is stated, or the limit is negated.",
+        "2": "A limit is mentioned without a measurable size.",
+        "4": "A number, dollar amount, percent, or counted time span is stated and not negated."
+      },
+      "required_signals": [
+        {
+          "id": "limit_language",
+          "label": "Limit language",
+          "kind": "regex",
+          "pattern": "(?:(?:\\$\\s*\\d+(?:\\.\\d+)?)|(?:\\b\\d+(?:\\.\\d+)?\\s*(?:%|percent\\b))|(?:\\b\\d+\\s+(?:[a-z]+\\s+){0,3}(?:hours?|days?|weeks?|months?|minutes?|shifts?|volunteers?|dollars?|appointments?|receipts?|items?|slots?|miles?|people|percent)\\b)|(?:\\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\\s+(?:[a-z]+\\s+){0,3}(?:hours?|days?|weeks?|months?|minutes?|shifts?|volunteers?|dollars?|appointments?|receipts?|items?|slots?|miles?|people|percent|%)\\b))|(?:\\b(?:budget|deadline|limit|constraint|cost|hours|time|money|capacity|weekly)\\b)"
+        },
+        {
+          "id": "measured_limit",
+          "label": "Measured size",
+          "kind": "regex",
+          "pattern": "(?:\\$\\s*\\d+(?:\\.\\d+)?)|(?:\\b\\d+(?:\\.\\d+)?\\s*(?:%|percent\\b))|(?:\\b\\d+\\s+(?:[a-z]+\\s+){0,3}(?:hours?|days?|weeks?|months?|minutes?|shifts?|volunteers?|dollars?|appointments?|receipts?|items?|slots?|miles?|people|percent)\\b)|(?:\\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\\s+(?:[a-z]+\\s+){0,3}(?:hours?|days?|weeks?|months?|minutes?|shifts?|volunteers?|dollars?|appointments?|receipts?|items?|slots?|miles?|people|percent|%)\\b)"
+        }
+      ],
+      "anti_patterns": [],
+      "worked_micro_example": "A campus clinic desk can book no more than 12 appointments each morning.",
+      "guiding_question": "What number, dollar amount, or time span limits the solution?",
+      "revision_nudge": "Add the size of the limit. A word such as budget or deadline still needs a count, amount, or duration, and the sentence should not deny that limit.",
+      "fallback_feedback": "Add a measurable limit: a count, a dollar amount, a percent, or a time span. A denied quantity does not count."
+    }
+  ],
+  "exemplars": {
+    "0": "Someone should make the app easier for everyone soon.",
+    "2": "The club treasurer needs a better way to watch the budget.",
+    "4": "The club treasurer must keep the spring event budget within $250 before Friday."
+  },
+  "legacy": {
+    "key": "problem",
+    "signals": [
+      {
+        "label": "Specific user",
+        "criterion": "specific_user",
+        "signal": "specific_role"
+      },
+      {
+        "label": "Measurable constraint",
+        "criterion": "measurable_constraint",
+        "signal": "measured_limit"
+      }
+    ]
+  }
+}

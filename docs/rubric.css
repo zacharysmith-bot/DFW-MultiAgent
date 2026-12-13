@@ -1,0 +1,42 @@
+[hidden]{display:none !important}
+.rp-toolbar,.rp-actions,.builder-grid{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.rp-toolbar>*,.builder-grid>*{flex:1 1 220px;min-width:0;max-width:100%}
+.rp-actions{align-items:center}
+.rp-actions .primary{margin-top:0}
+.rp-criterion{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;min-width:0}
+.rp-criterion.is-focus{outline:2px solid #0b8290;background:#f4fbfb}
+.rp-quote{overflow-wrap:anywhere;background:#e7f3f1;border-radius:4px;padding:0 4px}
+.rp-example,.rp-coach p,#exemplarBox,#packBlurb,#builderErrors{overflow-wrap:anywhere}
+.rp-badge{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:4px 8px}
+.rp-badge.det{background:#e7f3ef;color:#16816a}
+.rp-badge.ai{background:#e7efff;color:#315eab}
+.rp-badge.fall{background:#fff0dd;color:#a46a1a}
+.rp-badge.wait{background:#eef2f6;color:#50687b}
+.rp-mastery{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rp-check{display:flex;align-items:center;gap:8px;margin:12px 0}
+.rp-check input{width:auto}
+.rp-check label{margin:0}
+input[type="file"]{max-width:100%}
+.builder-card{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;min-width:0}
+.builder-card legend{font-weight:800;padding:0 6px}
+.builder-sub{border-left:3px solid #0b8290;padding-left:10px;margin:12px 0}
+#builder textarea,#freePromptOut,#pasteJson,#canvasSource,.builder-sub textarea{min-height:88px}
+#builderErrors{padding-left:18px}
+#builderErrors li{margin:6px 0}
+dialog{border:1px solid var(--line);border-radius:14px;padding:18px;max-width:min(560px,calc(100vw - 24px));width:100%;background:var(--card);color:inherit}
+dialog::backdrop{background:#10283aa6}
+#experience,#builder,#aiDialog,.scenario,.rp-criterion{max-width:100%}
+@media(max-width:600px){
+  .rp-toolbar,.builder-grid{display:block}
+  .rp-actions{width:100%}
+  .rp-actions button{width:100%}
+}
+@media(prefers-color-scheme:dark){
+  .rp-criterion.is-focus{background:#17343a}
+  .rp-quote{background:#1c3b44;color:#d7f3f1}
+  .rp-badge.det{background:#164f49;color:#a7eee1}
+  .rp-badge.ai{background:#243e68;color:#c1d7ff}
+  .rp-badge.fall{background:#4b381e;color:#ffdfaa}
+  .rp-badge.wait{background:#243646;color:#d5e2ee}
+  dialog{background:#1c2e40;color:#e6eff7}
+}

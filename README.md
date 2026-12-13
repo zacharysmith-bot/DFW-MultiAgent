@@ -73,6 +73,27 @@ This is the only change needed to the existing dashboard. The Experiment Center 
 
 This is a research demonstration. Current synthetic cases repeat similar gaps, and the pattern-based validator is not a reliable measure of general AI accuracy. No real student data, private education records, or identifiable submissions should be committed to a public repository. This release does not offer live student logins, real-time feedback, or persistent private student records.
 
+## Rubric packs and optional free AI
+
+The practice view in `docs/index.html` is driven by [Rubric Packs](docs/data/rubric_packs/SCHEMA.md), not by hard-coded competencies. Shipped packs cover problem framing, README communication, AI use and verification, and an investment-memo pack from finance. Any other rubric works the same way: put a valid JSON file in `docs/data/rubric_packs/`, add it to `index.json`, or load it in the browser with the Rubric Pack Builder. No engine change is required.
+
+The page itself stays static and costs nothing to host. Tier 1 scoring, the one-gap coaching loop, mastery on transfer, and CSV or text receipts all run in the browser. Optional AI coaching is off until someone opens **AI Evaluator (Free / Local)** and points this tab at a base URL. The API key, if any, stays in `sessionStorage` and is sent only to that URL.
+
+### Local Ollama gateway
+
+`tools/local_ollama_gateway.py` is an optional OpenAI-compatible proxy for a model you already run, such as Qwen2.5 or Llama 3.1. It adds browser CORS, a per-IP rate limit, and the same Tier 3 check the browser uses. Invalid model JSON is discarded.
+
+```bash
+pip install -r requirements-gateway.txt
+ollama serve
+ollama pull qwen2.5:7b
+python tools/local_ollama_gateway.py
+```
+
+In the lab, set the base URL to `http://127.0.0.1:8787/v1` and the model to `qwen2.5:7b`. Leave the API key empty. The process binds to `127.0.0.1` by default. Use an SSH or Tailscale tunnel if the browser is on another machine, and pass `--host` only when you intend that. Do not commit API keys or student writing.
+
+`Copy Free-AI Prompt` in the builder wraps a Canvas rubric in instructions you can paste into any free chat tool, then paste the JSON it returns back into the form.
+
 ## Next research phase
 
 After the integration test, evaluate the separate diverse synthetic case bank with independent instructor ratings, then develop a secure student-facing pilot with multiple equivalent transfer questions. Do not interpret changes in fabricated scores as evidence of improved learning.

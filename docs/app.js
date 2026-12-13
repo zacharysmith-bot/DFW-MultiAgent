@@ -7,7 +7,8 @@
     observatory: ['Learning Observatory', 'Evidence-led insights into instructional gaps and AI feedback quality.'],
     journey: ['Student Learning Journey', 'Explore a complete fictional intervention trajectory.'],
     instructor: ['Instructor Intelligence', 'Review validation decisions and recurring instructional needs.'],
-    experience: ['Experience the Intervention', 'Try a browser-only competency exercise and independent transfer task.'],
+    experience: ['Experience the Lab', 'Practice any rubric pack. One gap is coached at a time, and mastery waits for the transfer task.'],
+    builder: ['Rubric Pack Builder', 'Adapt a rubric in the browser. Packs stay on this device until you download them.'],
     research: ['Research & Methodology', 'Understand the evidence, limitations, and next validation steps.']
   };
   const el = (tag, cls, text) => {
@@ -208,78 +209,6 @@
     });
     set('filterCount', `${arr.length} of ${records.length} fictional records shown`);
   }
-  const scenarios = {
-    problem: {
-      first: 'A student club wants a budget-tracking tool. Identify a specific intended user and a measurable budget or time constraint in one problem statement.',
-      second: 'A food pantry needs a volunteer scheduling tool. Identify a specific user and a numeric weekly capacity or time constraint.',
-      lesson: 'A clear problem statement names who experiences the need and the measurable limitation that shapes the solution.'
-    },
-    communication: {
-      first: 'A shift planner is saved as shifts.xlsx. Explain how a new user opens it and what they do first.',
-      second: 'An attendance workbook is saved as attendance.xlsx. Write reproducible opening instructions.',
-      lesson: 'Reproducible instructions name the file, application, and a concrete first action.'
-    },
-    ai_use: {
-      first: 'AI suggested a chart for a club budget report. Document the task and how you independently verified or revised it.',
-      second: 'AI suggested a summary table for an event report. Document the task and a concrete human check or change.',
-      lesson: 'A responsible AI-use record describes a genuine task and what you checked, changed, kept, or rejected.'
-    }
-  };
-  function signalLine(item) {
-    const li = el('li');
-    if (item.detected) {
-      li.append(document.createTextNode('✓ ' + item.label));
-      if (item.evidence) li.append(el('span', 'match', ' — matched "' + item.evidence + '"'));
-    } else {
-      li.textContent = 'Needs work: ' + item.label;
-    }
-    return li;
-  }
-  function initPractice() {
-    const update = () => {
-      const key = $('practiceCompetency').value;
-      set('practiceScenario', scenarios[key].first);
-      set('transferScenario', scenarios[key].second);
-      $('practiceAnswer').value = '';
-      $('transferAnswer').value = '';
-      set('practiceResult', 'Complete a practice response to see observable elements and approved instruction.');
-      set('practiceMessage', '');
-      set('transferResult', '');
-    };
-    $('practiceCompetency').addEventListener('change', update);
-    $('practiceReset').addEventListener('click', update);
-    $('practiceCheck').addEventListener('click', () => {
-      const answer = $('practiceAnswer').value.trim();
-      if (answer.length < 15) {
-        set('practiceMessage', 'Please enter a substantive response of at least 15 characters.');
-        return;
-      }
-      const key = $('practiceCompetency').value;
-      const result = PracticeCheck.score(key, answer, false);
-      clear('practiceResult');
-      add('practiceResult', el('h3', '', result.met ? 'All practice signals detected' : 'Some practice signals are missing'));
-      const list = el('ul', 'feedback-list');
-      result.signals.forEach(item => list.append(signalLine(item)));
-      add('practiceResult', list);
-      add('practiceResult', el('p', '', scenarios[key].lesson));
-      set('practiceMessage', 'This is a rule-based practice check, not an AI evaluation or official score.');
-    });
-    $('transferCheck').addEventListener('click', () => {
-      const answer = $('transferAnswer').value.trim();
-      if (answer.length < 15) {
-        set('transferResult', 'Please enter at least 15 characters.');
-        return;
-      }
-      const result = PracticeCheck.score($('practiceCompetency').value, answer, true);
-      const lines = [(result.met ? 'All transfer signals detected.' : 'Some transfer signals are missing.')];
-      result.signals.forEach(item => {
-        lines.push(item.detected ? `${item.label}: matched "${item.evidence}"` : `${item.label}: not detected`);
-      });
-      lines.push('This is provisional browser feedback, not verified mastery.');
-      set('transferResult', lines.join('\n'));
-    });
-    update();
-  }
   function download(filename, text, type) {
     const blob = new Blob([text], {type});
     const url = URL.createObjectURL(blob);
@@ -291,26 +220,9 @@
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  function csvEscape(value) {
-    const text = String(value ?? '');
-    return /[",\n]/.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text;
-  }
-  function exportExperience() {
-    const key = $('practiceCompetency').value;
-    const stages = [
-      ['practice', scenarios[key].first, $('practiceAnswer').value, false],
-      ['transfer', scenarios[key].second, $('transferAnswer').value, true]
-    ];
-    const lines = [['competency', 'stage', 'prompt', 'response', 'signal', 'detected', 'matched_phrase']];
-    stages.forEach(([stage, prompt, response, second]) => {
-      const result = PracticeCheck.score(key, response, second);
-      result.signals.forEach(item => lines.push([key, stage, prompt, response, item.label, item.detected ? 'yes' : 'no', item.evidence]));
-    });
-    download('learning-intervention-lab-experience.csv', lines.map(row => row.map(csvEscape).join(',')).join('\n'), 'text/csv');
-  }
   function exportVisible() {
-    if (current === 'experience') {
-      exportExperience();
+    if (current === 'experience' || current === 'builder') {
+      if (window.LILRubric && window.LILRubric.exportVisible) window.LILRubric.exportVisible(current);
       return;
     }
     let data;
@@ -352,7 +264,6 @@
       initObservatory();
       renderJourney();
       renderInstructor();
-      initPractice();
     } catch (error) {
       set('subtitle', 'Unable to load local data: ' + error.message + '. Publish the complete docs folder to GitHub Pages or serve it over HTTP.');
     }

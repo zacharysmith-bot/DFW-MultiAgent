@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "description": "Rubric packs shipped with the static lab. The practice page loads this manifest and then each file. Adding a pack here requires no engine changes.",
+  "packs": [
+    {
+      "id": "problem-framing",
+      "title": "Problem Framing",
+      "domain": "computing-education",
+      "version": "1.0.0",
+      "file": "problem-framing.json",
+      "description": "A problem statement names a specific role and a measurable limit. Migrated from the lab practice check so the same signals drive the adaptive loop."
+    },
+    {
+      "id": "readme-communication",
+      "title": "Communication / README",
+      "domain": "computing-education",
+      "version": "1.0.0",
+      "file": "readme-communication.json",
+      "description": "Reproducible opening instructions name the scenario file, the application, and a concrete first action. The transfer scenario uses a different filename."
+    },
+    {
+      "id": "ai-use-verification",
+      "title": "AI Use and Verification",
+      "domain": "computing-education",
+      "version": "1.0.0",
+      "file": "ai-use-verification.json",
+      "description": "An AI-use note names a real request, a human decision, and the concrete detail that was checked. A denied check does not count."
+    },
+    {
+      "id": "investment-memo",
+      "title": "Investment Memo",
+      "domain": "finance",
+      "version": "1.0.0",
+      "file": "investment-memo.json",
+      "description": "A short applied-economics memo states a recommendation, a quantified risk, a falsifiable assumption, and a check of one figure. No lab code is specific to this domain."
+    }
+  ]
+}
