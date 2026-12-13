@@ -1,0 +1,28 @@
+name: Learning Lab - Structured Output V4.2
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  structured-output:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test two-stage extraction and normalization
+        run: python -m unittest discover -s tests -p 'test_v42.py' -v
+      - name: Install local model dependencies
+        run: pip install -r requirements.txt
+      - name: Run nine-case Qwen pilot
+        run: python contract_ai_v42.py --out v42_output
+      - name: Upload full diagnostic records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: structured-output-v42-results
+          path: v42_output/
+          if-no-files-found: warn
+          retention-days: 14
