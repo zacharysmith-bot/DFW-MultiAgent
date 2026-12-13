@@ -1,0 +1,28 @@
+name: Learning Lab - Evidence Contract Benchmark
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'evidence_contracts.py'
+      - 'evaluate_benchmark.py'
+      - 'data/cross_domain_benchmark.json'
+      - 'tests/test_contracts.py'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run contract tests
+        run: python -m unittest discover -s tests -p 'test_contracts.py' -v
+      - name: Evaluate structured benchmark
+        run: python evaluate_benchmark.py
+      - name: Upload benchmark report
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-contract-benchmark
+          path: data/benchmark_report.json
