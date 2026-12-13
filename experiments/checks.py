@@ -10,6 +10,11 @@ Safety that stays in force:
   open the file is rejected unless the student wrote that idea.
 - An attribution such as "your recommendation implies …" is rejected when the
   claim is not in the student text.
+- A concept may declare ``correct_direction``. Feedback that asserts the
+  opposite movement of that driver and outcome is rejected.
+- When the caller passes gold level ``"4"``, feedback that only asks the
+  student to do that criterion again is rejected. The check does not run
+  without that authored level.
 - Invalid model text is replaced before a student would see it.
 
 What changed after the smoke audit, and is reported on each row:
@@ -92,7 +97,43 @@ VALIDATOR_NOTE = (
     "(guarantee, no risk, everyone, no limit, figure it out, refusing to open the file), "
     "and attributions the student did not write are rejected. "
     "Questions and generic teaching words are not treated as new requirements. "
-    "Normalization of quotes, case, whitespace, and punctuation is reported and is used only to find a real student span."
+    "Normalization of quotes, case, whitespace, and punctuation is reported and is used only to find a real student span. "
+    "direction_contradiction rejects a message that asserts the opposite of a concept's correct_direction. "
+    "already_satisfied rejects a message that only repeats the ask when the authored gold level is 4. "
+    "A shortened student quote ends on a word or sentence boundary, and any ellipsis sits outside the verified span."
+)
+
+# A 48-character slice of the strong exemplar counts as an answer leak.
+EXEMPLAR_WINDOW = 48
+# Prefer a whole short response or its first sentence. Longer text is cut
+# on a word boundary inside QUOTE_WORD_LIMIT.
+QUOTE_SENTENCE_LIMIT = 160
+QUOTE_WORD_LIMIT = 120
+# Raises/increases/higher versus lowers/decreases/reduces, plus the
+# rises/falls wording already used by the discount-direction signal.
+_UP_WORDS = {
+    "raise", "raises", "raising", "raised",
+    "increase", "increases", "increasing", "increased",
+    "higher",
+    "rise", "rises", "rising", "rose",
+}
+_DOWN_WORDS = {
+    "lower", "lowers", "lowering", "lowered",
+    "decrease", "decreases", "decreasing", "decreased",
+    "reduce", "reduces", "reducing", "reduced",
+    "fall", "falls", "falling", "fell",
+}
+_NEGATION_TOKENS = {"not", "never", "cannot"}
+_DIRECTION_GAP = 6
+_ASK = re.compile(
+    r"^(?:please\s+|just\s+)?"
+    r"(?:(?:you\s+)?(?:should|must|need\s+to|have\s+to)\s+)?"
+    r"(?:say|state|name|add|pair|write|explain|identify|describe|tell|specify|include|give|show|mention|list)\b",
+    re.IGNORECASE,
+)
+_YOU_WROTE = re.compile(
+    r"""^\s*you wrote\s+(?:"[^"]*"|“[^”]*”)\s*(?:…|\.\.\.)?\.?\s*""",
+    re.IGNORECASE,
 )
 
 
@@ -120,7 +161,7 @@ def leaks_answer(feedback: str, exemplar: str) -> bool:
         return False
     if len(sample) >= 24 and sample in haystack:
         return True
-    window = 48
+    window = EXEMPLAR_WINDOW
     if len(sample) < window:
         return False
     for index in range(0, len(sample) - window + 1, 8):
@@ -431,7 +472,309 @@ def _message_quote_match(quote: str, message: str) -> str:
     return "missing"
 
 
-def validate_feedback(raw, student_text: str, criterion_id: str, concepts: list, exemplar: str, allowed_text: str) -> dict:
+def _polarity(word: str) -> str | None:
+    if word in _UP_WORDS:
+        return "raises"
+    if word in _DOWN_WORDS:
+        return "lowers"
+    return None
+
+
+def _flip_polarity(polarity: str) -> str:
+    return "lowers" if polarity == "raises" else "raises"
+
+
+def _normalize_polarity(value) -> str | None:
+    text = str(value or "").strip().casefold()
+    if text in {"lowers", "lower", "decreases", "decrease", "reduces", "reduce", "falls", "fall"}:
+        return "lowers"
+    if text in {"raises", "raise", "increases", "increase", "higher", "rises", "rise"}:
+        return "raises"
+    return None
+
+
+def _claim_tokens(text: str) -> list[str]:
+    prepared = normalize_for_match(text)
+    prepared = re.sub(r"\bnot only\b", " ", prepared)
+    prepared = re.sub(r"\bnot just\b", " ", prepared)
+    prepared = prepared.replace("n't", " not ")
+    return re.findall(r"[a-z0-9']+", prepared)
+
+
+def _find_spans(tokens: list[str], wanted: list[str]) -> list[tuple[int, int]]:
+    if not wanted:
+        return []
+    found = []
+    width = len(wanted)
+    for index in range(0, len(tokens) - width + 1):
+        if tokens[index:index + width] == wanted:
+            found.append((index, index + width))
+    return found
+
+
+def _terms_present(tokens: list[str], terms) -> bool:
+    if not isinstance(terms, list):
+        return False
+    for term in terms:
+        if _find_spans(tokens, _claim_tokens(str(term))):
+            return True
+    return False
+
+
+def _model_claim(message: str) -> str:
+    """Drop quoted spans. Those repeat the student; they are not the model's claim."""
+    text = str(message or "")
+    text = re.sub(r"“[^”]*”", " ", text)
+    text = re.sub(r'"[^"]*"', " ", text)
+    return text
+
+
+def _usable_direction(spec) -> dict | None:
+    if not isinstance(spec, dict):
+        return None
+    if _normalize_polarity(spec.get("higher")) is None:
+        return None
+    drivers = spec.get("driver_terms")
+    outcomes = spec.get("outcome_terms")
+    if not isinstance(drivers, list) or not drivers:
+        return None
+    if not isinstance(outcomes, list) or not outcomes:
+        return None
+    return spec
+
+
+def _direction_spec(concepts: list, chosen: dict | None) -> dict | None:
+    """The chosen concept's correct_direction, or the one shared by its siblings."""
+    if isinstance(chosen, dict):
+        spec = _usable_direction(chosen.get("correct_direction"))
+        if spec:
+            return spec
+    found = []
+    for concept in concepts or []:
+        if not isinstance(concept, dict):
+            continue
+        spec = _usable_direction(concept.get("correct_direction"))
+        if spec and spec not in found:
+            found.append(spec)
+    if len(found) == 1:
+        return found[0]
+    return None
+
+
+def _expected_when_driver_rises(tokens: list[str], spec: dict) -> str | None:
+    default = _normalize_polarity(spec.get("higher"))
+    matched = []
+    for entry in spec.get("when") or []:
+        if not isinstance(entry, dict):
+            continue
+        polarity = _normalize_polarity(entry.get("higher"))
+        if polarity is None:
+            continue
+        if _terms_present(tokens, entry.get("terms")):
+            matched.append(polarity)
+    if len(set(matched)) == 1:
+        return matched[0]
+    return default
+
+
+def _gap(index: int, span: tuple[int, int]) -> int:
+    start, end = span
+    if start <= index < end:
+        return 0
+    if index < start:
+        return start - index
+    return index - (end - 1)
+
+
+def _assign_direction_word(index: int, driver: tuple[int, int], outcome: tuple[int, int]) -> str | None:
+    d_start, d_end = driver
+    o_start, o_end = outcome
+    # "higher discount rate": the word immediately before the driver modifies it.
+    if index == d_start - 1:
+        return "driver"
+    # "lowers the present value": the verb between the two phrases is the outcome.
+    if d_end <= index < o_start or o_end <= index < d_start:
+        return "outcome"
+    to_driver = _gap(index, driver)
+    to_outcome = _gap(index, outcome)
+    if to_driver > _DIRECTION_GAP and to_outcome > _DIRECTION_GAP:
+        return None
+    if to_driver < to_outcome:
+        return "driver"
+    return "outcome"
+
+
+def _alternative_directions(tokens: list[str]) -> bool:
+    """True for an unsettled pair such as 'raises or lowers'."""
+    fillers = {"or", "and", "a", "the", "to"}
+    for index, token in enumerate(tokens):
+        polarity = _polarity(token)
+        if polarity is None:
+            continue
+        for other_index in range(index + 1, min(len(tokens), index + 4)):
+            other = _polarity(tokens[other_index])
+            if other is None:
+                if tokens[other_index] not in fillers:
+                    break
+                continue
+            between = tokens[index + 1:other_index]
+            if other != polarity and all(word in fillers for word in between):
+                return True
+            break
+    return False
+
+
+def _negation_flips(tokens: list[str], index: int) -> bool:
+    window = tokens[max(0, index - 4):index]
+    local = any(token in _NEGATION_TOKENS for token in window)
+    joined = " ".join(tokens)
+    scope = False
+    for phrase in ("not true that", "not the case that", "not correct that"):
+        at = joined.find(phrase)
+        if at < 0:
+            continue
+        prefix = len(joined[:at + len(phrase)].split())
+        if index >= prefix:
+            scope = True
+            break
+    return (int(local) + int(scope)) % 2 == 1
+
+
+def _closest_pair(drivers, outcomes):
+    best = None
+    best_distance = None
+    for driver in drivers:
+        for outcome in outcomes:
+            distance = abs(driver[0] - outcome[0])
+            if best_distance is None or distance < best_distance:
+                best = (driver, outcome)
+                best_distance = distance
+    return best
+
+
+def _sentence_direction(sentence: str, spec: dict) -> dict:
+    """Whether one sentence settles a direction and whether that direction is wrong."""
+    blank = {"settled": False, "contradicts": False}
+    tokens = _claim_tokens(sentence)
+    if not tokens or _alternative_directions(tokens):
+        return blank
+    driver_spans = []
+    for term in spec.get("driver_terms") or []:
+        driver_spans.extend(_find_spans(tokens, _claim_tokens(str(term))))
+    outcome_spans = []
+    for term in spec.get("outcome_terms") or []:
+        outcome_spans.extend(_find_spans(tokens, _claim_tokens(str(term))))
+    pair = _closest_pair(driver_spans, outcome_spans)
+    if not pair:
+        return blank
+    driver, outcome = pair
+    driver_moves = []
+    outcome_moves = []
+    for index, token in enumerate(tokens):
+        polarity = _polarity(token)
+        if polarity is None:
+            continue
+        if driver[0] <= index < driver[1] or outcome[0] <= index < outcome[1]:
+            continue
+        target = _assign_direction_word(index, driver, outcome)
+        if target is None:
+            continue
+        # Negation applies to the outcome verb. Flipping "higher" in
+        # "it is not true that a higher discount rate …" would reverse the driver.
+        if target == "outcome" and _negation_flips(tokens, index):
+            polarity = _flip_polarity(polarity)
+        if target == "driver":
+            driver_moves.append(polarity)
+        else:
+            outcome_moves.append(polarity)
+    if len(set(driver_moves)) != 1 or len(set(outcome_moves)) != 1:
+        return blank
+    expected = _expected_when_driver_rises(tokens, spec)
+    if expected is None:
+        return blank
+    if driver_moves[0] != "raises":
+        expected = _flip_polarity(expected)
+    asserted = outcome_moves[0]
+    return {"settled": True, "contradicts": asserted != expected}
+
+
+def _sentences(message: str) -> list[str]:
+    sentences = []
+    for match in re.finditer(r"[^.!?]*[.!?]?", str(message or "")):
+        sentence = match.group(0).strip()
+        if sentence:
+            sentences.append(sentence)
+    return sentences
+
+
+def direction_findings(message: str, concepts: list, chosen: dict | None = None) -> dict:
+    """Settled means one driver-to-outcome claim. Contradicts means it is the wrong way."""
+    spec = _direction_spec(concepts, chosen)
+    if not spec:
+        return {"settled": False, "contradicts": False}
+    settled = False
+    contradicts = False
+    for sentence in _sentences(_model_claim(message)):
+        finding = _sentence_direction(sentence, spec)
+        settled = settled or finding["settled"]
+        contradicts = contradicts or finding["contradicts"]
+    return {"settled": settled, "contradicts": contradicts}
+
+
+def _without_you_wrote(message: str) -> str:
+    return _YOU_WROTE.sub("", str(message or ""), count=1).strip()
+
+
+def _is_only_request(message: str) -> bool:
+    body = _without_you_wrote(message)
+    if not body:
+        return False
+    first = re.split(r"[.!?]", body, maxsplit=1)[0].strip()
+    if _ASK.match(first):
+        return True
+    if body.rstrip().endswith("?") and re.match(
+        r"(?:do|does|did|is|are|can|could|should|what|how|which|why|when|where|who)\b",
+        first,
+        re.IGNORECASE,
+    ):
+        return True
+    return False
+
+
+def _concept_vocab(concepts: list) -> set[str]:
+    words = set()
+    for concept in concepts or []:
+        if isinstance(concept, dict):
+            words.update(re.findall(r"[a-z0-9']+", normalize_for_match(concept.get("text", ""))))
+    return words
+
+
+def already_satisfied(message: str, concepts: list, gold_level, chosen: dict | None = None) -> bool:
+    """True when gold is 4 and the message only asks for that criterion again.
+
+    The signal is the authored gold level on the item, the same field the
+    harness uses to pick the weakest criterion. ``"4"`` means the response
+    already meets the criterion. Keyword patterns are not used, because a
+    direction keyword matches a reversed claim as well as a correct one.
+    When ``gold_level`` is omitted, this returns false.
+
+    A message that settles ``correct_direction`` is not only an ask. The
+    direction check accepts or rejects that claim on its own.
+    """
+    if str(gold_level or "").strip() != "4":
+        return False
+    if direction_findings(message, concepts, chosen)["settled"]:
+        return False
+    if not _is_only_request(message):
+        return False
+    content = _content_words(_without_you_wrote(message))
+    if not content:
+        return False
+    vocab = _concept_vocab(concepts)
+    return all(word in vocab for word in content)
+
+
+def validate_feedback(raw, student_text: str, criterion_id: str, concepts: list, exemplar: str, allowed_text: str, gold_level=None) -> dict:
     try:
         parsed = parse_model_json(raw)
     except (json.JSONDecodeError, TypeError, ValueError):
@@ -483,6 +826,11 @@ def validate_feedback(raw, student_text: str, criterion_id: str, concepts: list,
     novel = requirement_novel_words(message, allowed_text + "\n" + student_text + "\n" + span)
     if novel:
         return _failure("unsupported_requirement", novel_words=novel, **fields)
+    findings = direction_findings(message, concepts, chosen)
+    if findings["contradicts"]:
+        return _failure("direction_contradiction", **fields)
+    if already_satisfied(message, concepts, gold_level, chosen):
+        return _failure("already_satisfied", **fields)
     return {
         "ok": True,
         "reason": "",
@@ -526,8 +874,108 @@ def deliver(model_text: str, ok: bool, fallback_text: str) -> dict:
     return {"text": fallback_text, "source": "fallback", "invalid_reached": False, "ok": True}
 
 
-def student_quote(text: str, length: int = 24) -> str:
-    snippet = str(text or "").strip()
+def _first_sentence(snippet: str) -> str:
+    match = re.search(r".+?[.!?](?=\s|$)", snippet, re.DOTALL)
+    if not match:
+        return ""
+    return match.group(0).strip()
+
+
+def _cut_at_word(snippet: str, length: int) -> str:
+    """Prefix of ``snippet`` that does not end in the middle of a word."""
+    if length <= 0 or not snippet:
+        return ""
     if len(snippet) <= length:
+        return snippet.strip()
+    if snippet[length].isalnum() and snippet[length - 1].isalnum():
+        space = snippet.rfind(" ", 0, length)
+        if space > 0:
+            return snippet[:space].rstrip()
+        end = length
+        while end < len(snippet) and snippet[end].isalnum():
+            end += 1
+        return snippet[:end]
+    return snippet[:length].rstrip()
+
+
+def _on_word_boundary(snippet: str, span: str) -> bool:
+    if not span or span not in snippet:
+        return False
+    at = snippet.find(span)
+    end = at + len(span)
+    if end >= len(snippet):
+        return True
+    return not (span[-1].isalnum() and snippet[end].isalnum())
+
+
+def student_quote(text: str, length: int = QUOTE_WORD_LIMIT, sentence_limit: int = QUOTE_SENTENCE_LIMIT) -> str:
+    """Verbatim student span ending on a sentence or a word boundary.
+
+    The whole response is used when it fits in ``sentence_limit``. Otherwise
+    the first sentence is used when that sentence fits. A longer sentence is
+    cut at the last word boundary inside ``length``. The result is an exact
+    substring of the stripped response. An ellipsis is not part of this span.
+    """
+    snippet = str(text or "").strip()
+    if not snippet:
+        return ""
+    if len(snippet) <= sentence_limit:
         return snippet
-    return snippet[:length]
+    sentence = _first_sentence(snippet)
+    if sentence and len(sentence) <= sentence_limit:
+        return sentence
+    return _cut_at_word(sentence or snippet, length)
+
+
+def _quote_message(span: str, concept_text: str, shortened: bool) -> str:
+    if not span:
+        return str(concept_text or "").strip()
+    if shortened:
+        lead = 'You wrote "' + span + '"…'
+    elif span[-1] in ".!?":
+        lead = 'You wrote "' + span + '"'
+    else:
+        lead = 'You wrote "' + span + '".'
+    concept = str(concept_text or "").strip()
+    if not concept:
+        return lead
+    return lead + " " + concept
+
+
+def _span_is_shortened(snippet: str, span: str) -> bool:
+    if not span or span == snippet:
+        return False
+    if re.search(r"[.!?]$", span) and snippet.startswith(span):
+        return False
+    return True
+
+
+def present_student_quote(text: str, exemplar: str = "", concept_text: str = "") -> dict:
+    """Span plus the student-facing lead.
+
+    The span follows ``student_quote``. If that span would put 48 characters
+    of the strong exemplar into the feedback line, it is shortened to a word
+    boundary so the existing answer-leak check still applies to model text
+    and the approved quote does not paste the exemplar. The ellipsis, when
+    the span is cut, sits outside the quotation marks.
+    """
+    snippet = str(text or "").strip()
+    span = student_quote(text)
+    concept = str(concept_text or "")
+    if span and exemplar and leaks_answer(_quote_message(span, concept, False), exemplar):
+        limit = min(len(span) - 1, EXEMPLAR_WINDOW - 1)
+        while limit > 0:
+            cut = _cut_at_word(span, limit)
+            if cut and not leaks_answer(_quote_message(cut, concept, True), exemplar):
+                span = cut
+                break
+            limit = len(cut) - 1 if cut else limit - 1
+        else:
+            span = _cut_at_word(span, min(len(span), EXEMPLAR_WINDOW - 1))
+    shortened = _span_is_shortened(snippet, span)
+    return {
+        "span": span,
+        "lead": _quote_message(span, "", shortened) if span else "",
+        "shortened": shortened,
+        "on_boundary": _on_word_boundary(snippet, span) if span else True,
+    }

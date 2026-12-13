@@ -35,6 +35,7 @@ from experiments.checks import (  # noqa: E402
     compose_delivered,
     deliver,
     parse_model_json,
+    present_student_quote,
     student_quote,
     validate_feedback,
     validate_scoring,
@@ -302,14 +303,15 @@ def baseline_scoring_raw(pack, item) -> dict:
     }
 
 
-def baseline_feedback_raw(item, criterion, concepts) -> dict:
+def baseline_feedback_raw(item, criterion, concepts, exemplar: str = "") -> dict:
     concept = concepts[0]
-    quote = student_quote(item["response"])
+    shown = present_student_quote(item["response"], exemplar, concept["text"])
+    message = concept["text"] if not shown["lead"] else shown["lead"] + " " + concept["text"]
     return {
         "criterion_id": criterion["id"],
         "concept_id": concept["id"],
-        "evidence_quote": quote,
-        "message": 'You wrote "' + quote + '". ' + concept["text"],
+        "evidence_quote": shown["span"],
+        "message": message,
     }
 
 
@@ -376,11 +378,22 @@ def _feedback_record(args, spec, run_id, job, item, key, remote, verdict, delive
     return record
 
 
-def _judge_feedback(args, spec, item, criterion, concepts, exemplar, allowed, api_key):
-    fallback = 'You wrote "' + student_quote(item["response"]) + '". ' + concepts[0]["text"]
+def _judge_feedback(args, spec, item, criterion, concepts, exemplar, allowed, api_key, gold_level=""):
+    """Model feedback is judged against the authored gold level. The baseline is not.
+
+    Gold ``"4"`` means that criterion is already met, so a model message that
+    only repeats the ask is already_satisfied. The baseline is that approved
+    ask, and it is the fallback, so it is not rejected for repeating itself.
+    direction_contradiction does not depend on the gold level.
+    """
+    shown = present_student_quote(item["response"], exemplar, concepts[0]["text"])
+    fallback = concepts[0]["text"] if not shown["lead"] else shown["lead"] + " " + concepts[0]["text"]
+    judged_gold = "" if spec is None else gold_level
     if spec is None:
-        raw = baseline_feedback_raw(item, criterion, concepts)
-        verdict = validate_feedback(raw, item["response"], criterion["id"], concepts, exemplar, allowed)
+        raw = baseline_feedback_raw(item, criterion, concepts, exemplar)
+        verdict = validate_feedback(
+            raw, item["response"], criterion["id"], concepts, exemplar, allowed, gold_level=judged_gold,
+        )
         remote = None
     else:
         remote = call_remote(args, spec, feedback_messages({}, item, criterion, concepts), api_key, "feedback")
@@ -388,7 +401,9 @@ def _judge_feedback(args, spec, item, criterion, concepts, exemplar, allowed, ap
         if failure:
             verdict = {"ok": False, "reason": failure, "message": "", "evidence_quote": "", "novel_words": []}
         else:
-            verdict = validate_feedback(remote["content"], item["response"], criterion["id"], concepts, exemplar, allowed)
+            verdict = validate_feedback(
+                remote["content"], item["response"], criterion["id"], concepts, exemplar, allowed, gold_level=judged_gold,
+            )
     if verdict.get("ok"):
         composed = compose_delivered(verdict.get("message", ""), verdict.get("evidence_quote", ""))
         delivered = deliver(composed["text"], True, fallback)
@@ -407,12 +422,13 @@ def run_feedback(args, responses, packs, bank, conditions, raw_path, done, run_i
         concepts = concepts_for(bank, item["pack_id"], criterion_id)
         exemplar = pack.get("exemplars", {}).get("4", "")
         allowed = allowed_feedback_text(criterion, concepts)
+        gold_level = str((item.get("gold") or {}).get(criterion_id, ""))
         for spec in _participants(conditions):
             key = record_key("feedback", spec, item["id"])
             if key in done:
                 continue
             remote, verdict, delivered, inserted = _judge_feedback(
-                args, spec, item, criterion, concepts, exemplar, allowed, api_key,
+                args, spec, item, criterion, concepts, exemplar, allowed, api_key, gold_level,
             )
             record = _feedback_record(
                 args, spec, run_id, "feedback", item, key, remote, verdict, delivered, inserted,
@@ -574,8 +590,9 @@ def run_loop(args, students, packs, bank, conditions, raw_path, done, run_id, ap
                     if key not in done:
                         exemplar = pack.get("exemplars", {}).get("4", "")
                         allowed = allowed_feedback_text(criterion, concepts)
+                        gold_level = str((item.get("gold") or {}).get(criterion_id, ""))
                         remote, verdict, delivered, inserted = _judge_feedback(
-                            args, spec, item, criterion, concepts, exemplar, allowed, api_key,
+                            args, spec, item, criterion, concepts, exemplar, allowed, api_key, gold_level,
                         )
                         invalid += int(bool(delivered["invalid_reached"]))
                         record = _feedback_record(

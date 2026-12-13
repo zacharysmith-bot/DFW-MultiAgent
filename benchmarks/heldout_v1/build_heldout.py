@@ -269,8 +269,32 @@ CONCEPTS = {
     },
     "dcf-valuation": {
         "discount_direction": [
-            {"id": "say_the_direction", "text": "Say whether a higher discount rate raises or lowers today's value for this cash flow."},
-            {"id": "match_the_sign", "text": "The direction has to match the sign of the cash flow. A future inflow and a future outflow do not move the same way."},
+            {
+                "id": "say_the_direction",
+                "text": "Say whether a higher discount rate raises or lowers today's value for this cash flow.",
+                "correct_direction": {
+                    "driver_terms": ["discount rate"],
+                    "outcome_terms": ["today's value", "present value"],
+                    "higher": "lowers",
+                    "when": [
+                        {"terms": ["inflow", "inflows"], "higher": "lowers"},
+                        {"terms": ["outflow", "outflows"], "higher": "raises"},
+                    ],
+                },
+            },
+            {
+                "id": "match_the_sign",
+                "text": "The direction has to match the sign of the cash flow. A future inflow and a future outflow do not move the same way.",
+                "correct_direction": {
+                    "driver_terms": ["discount rate"],
+                    "outcome_terms": ["today's value", "present value"],
+                    "higher": "lowers",
+                    "when": [
+                        {"terms": ["inflow", "inflows"], "higher": "lowers"},
+                        {"terms": ["outflow", "outflows"], "higher": "raises"},
+                    ],
+                },
+            },
         ],
         "flow_sign": [
             {"id": "in_or_out", "text": "State whether the cash flow is an inflow or an outflow. Do not leave the sign implied."},
@@ -502,7 +526,7 @@ def main() -> None:
     write_json(HERE / "concept_bank.json", {
         "benchmark_id": "heldout_v1",
         "labels_status": STATUS,
-        "note": "Instructor-approved concepts. Feedback may quote these ideas and must not add a new requirement.",
+        "note": "Instructor-approved concepts. Feedback may quote these ideas and must not add a new requirement. correct_direction, when present, is the driver-to-outcome relation the checker enforces. higher says which way the outcome moves when the driver rises. when selects that polarity if the sentence names one of its terms.",
         "criteria": CONCEPTS,
     })
     write_review(review_rows())
