@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "cases": 50,
+  "claims": 100,
+  "true_positive": 60,
+  "false_negative": 0,
+  "false_positive": 0,
+  "true_negative": 40,
+  "recall": 1.0,
+  "false_rejection_rate": 0.0,
+  "scope": "Structured claim-reference consistency only, NOT free-text model generalization or real-world accuracy"
+}

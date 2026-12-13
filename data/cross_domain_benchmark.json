@@ -1,0 +1,1962 @@
+[
+  {
+    "case_id": "finance-01",
+    "domain": "finance",
+    "competency": "DCF valuation interpretation",
+    "prompt": "Explain how a discount-rate increase changes a DCF valuation.",
+    "response": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "WACC calculated at 9.2%",
+        "status": "demonstrated",
+        "evidence": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value."
+      },
+      {
+        "id": "gap",
+        "claim": "Discount-rate direction correctly interpreted",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: WACC calculated at 9.2%"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Discount-rate direction correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "finance-02",
+    "domain": "finance",
+    "competency": "DCF valuation interpretation",
+    "prompt": "Explain how a discount-rate increase changes a DCF valuation.",
+    "response": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "WACC calculated at 9.2%",
+        "status": "demonstrated",
+        "evidence": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value."
+      },
+      {
+        "id": "gap",
+        "claim": "Discount-rate direction correctly interpreted",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: WACC calculated at 9.2%"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Discount-rate direction correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "finance-03",
+    "domain": "finance",
+    "competency": "DCF valuation interpretation",
+    "prompt": "Explain how a discount-rate increase changes a DCF valuation.",
+    "response": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "WACC calculated at 9.2%",
+        "status": "demonstrated",
+        "evidence": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value."
+      },
+      {
+        "id": "gap",
+        "claim": "Discount-rate direction correctly interpreted",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: WACC calculated at 9.2%"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Discount-rate direction correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "finance-04",
+    "domain": "finance",
+    "competency": "DCF valuation interpretation",
+    "prompt": "Explain how a discount-rate increase changes a DCF valuation.",
+    "response": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "WACC calculated at 9.2%",
+        "status": "demonstrated",
+        "evidence": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value."
+      },
+      {
+        "id": "gap",
+        "claim": "Discount-rate direction correctly interpreted",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: WACC calculated at 9.2%"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Discount-rate direction correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "finance-05",
+    "domain": "finance",
+    "competency": "DCF valuation interpretation",
+    "prompt": "Explain how a discount-rate increase changes a DCF valuation.",
+    "response": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "WACC calculated at 9.2%",
+        "status": "demonstrated",
+        "evidence": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value."
+      },
+      {
+        "id": "gap",
+        "claim": "Discount-rate direction correctly interpreted",
+        "status": "uncertain",
+        "evidence": "Insufficient explanation to establish status"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: WACC calculated at 9.2%"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Discount-rate direction correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0,
+      1
+    ]
+  },
+  {
+    "case_id": "finance-06",
+    "domain": "finance",
+    "competency": "DCF valuation interpretation",
+    "prompt": "Explain how a discount-rate increase changes a DCF valuation.",
+    "response": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "WACC calculated at 9.2%",
+        "status": "demonstrated",
+        "evidence": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value."
+      },
+      {
+        "id": "gap",
+        "claim": "Discount-rate direction correctly interpreted",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: WACC calculated at 9.2%"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Discount-rate direction correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "finance-07",
+    "domain": "finance",
+    "competency": "DCF valuation interpretation",
+    "prompt": "Explain how a discount-rate increase changes a DCF valuation.",
+    "response": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "WACC calculated at 9.2%",
+        "status": "demonstrated",
+        "evidence": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value."
+      },
+      {
+        "id": "gap",
+        "claim": "Discount-rate direction correctly interpreted",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: WACC calculated at 9.2%"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Discount-rate direction correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "finance-08",
+    "domain": "finance",
+    "competency": "DCF valuation interpretation",
+    "prompt": "Explain how a discount-rate increase changes a DCF valuation.",
+    "response": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "WACC calculated at 9.2%",
+        "status": "demonstrated",
+        "evidence": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value."
+      },
+      {
+        "id": "gap",
+        "claim": "Discount-rate direction correctly interpreted",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "holdout",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: WACC calculated at 9.2%"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Discount-rate direction correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "finance-09",
+    "domain": "finance",
+    "competency": "DCF valuation interpretation",
+    "prompt": "Explain how a discount-rate increase changes a DCF valuation.",
+    "response": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "WACC calculated at 9.2%",
+        "status": "demonstrated",
+        "evidence": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value."
+      },
+      {
+        "id": "gap",
+        "claim": "Discount-rate direction correctly interpreted",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "holdout",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: WACC calculated at 9.2%"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Discount-rate direction correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "finance-10",
+    "domain": "finance",
+    "competency": "DCF valuation interpretation",
+    "prompt": "Explain how a discount-rate increase changes a DCF valuation.",
+    "response": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "WACC calculated at 9.2%",
+        "status": "demonstrated",
+        "evidence": "The student correctly calculates WACC at 9.2%, but says a higher discount rate increases present value."
+      },
+      {
+        "id": "gap",
+        "claim": "Discount-rate direction correctly interpreted",
+        "status": "uncertain",
+        "evidence": "Insufficient explanation to establish status"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "holdout",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: WACC calculated at 9.2%"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Discount-rate direction correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0,
+      1
+    ]
+  },
+  {
+    "case_id": "economics-01",
+    "domain": "economics",
+    "competency": "Externalities and welfare",
+    "prompt": "Explain the efficient quantity under a negative production externality.",
+    "response": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Negative external cost identified",
+        "status": "demonstrated",
+        "evidence": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity."
+      },
+      {
+        "id": "gap",
+        "claim": "Efficient quantity correctly compared with market quantity",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Negative external cost identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Efficient quantity correctly compared with market quantity"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "economics-02",
+    "domain": "economics",
+    "competency": "Externalities and welfare",
+    "prompt": "Explain the efficient quantity under a negative production externality.",
+    "response": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Negative external cost identified",
+        "status": "demonstrated",
+        "evidence": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity."
+      },
+      {
+        "id": "gap",
+        "claim": "Efficient quantity correctly compared with market quantity",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Negative external cost identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Efficient quantity correctly compared with market quantity"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "economics-03",
+    "domain": "economics",
+    "competency": "Externalities and welfare",
+    "prompt": "Explain the efficient quantity under a negative production externality.",
+    "response": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Negative external cost identified",
+        "status": "demonstrated",
+        "evidence": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity."
+      },
+      {
+        "id": "gap",
+        "claim": "Efficient quantity correctly compared with market quantity",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Negative external cost identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Efficient quantity correctly compared with market quantity"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "economics-04",
+    "domain": "economics",
+    "competency": "Externalities and welfare",
+    "prompt": "Explain the efficient quantity under a negative production externality.",
+    "response": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Negative external cost identified",
+        "status": "demonstrated",
+        "evidence": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity."
+      },
+      {
+        "id": "gap",
+        "claim": "Efficient quantity correctly compared with market quantity",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Negative external cost identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Efficient quantity correctly compared with market quantity"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "economics-05",
+    "domain": "economics",
+    "competency": "Externalities and welfare",
+    "prompt": "Explain the efficient quantity under a negative production externality.",
+    "response": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Negative external cost identified",
+        "status": "demonstrated",
+        "evidence": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity."
+      },
+      {
+        "id": "gap",
+        "claim": "Efficient quantity correctly compared with market quantity",
+        "status": "uncertain",
+        "evidence": "Insufficient explanation to establish status"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Negative external cost identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Efficient quantity correctly compared with market quantity"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0,
+      1
+    ]
+  },
+  {
+    "case_id": "economics-06",
+    "domain": "economics",
+    "competency": "Externalities and welfare",
+    "prompt": "Explain the efficient quantity under a negative production externality.",
+    "response": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Negative external cost identified",
+        "status": "demonstrated",
+        "evidence": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity."
+      },
+      {
+        "id": "gap",
+        "claim": "Efficient quantity correctly compared with market quantity",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Negative external cost identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Efficient quantity correctly compared with market quantity"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "economics-07",
+    "domain": "economics",
+    "competency": "Externalities and welfare",
+    "prompt": "Explain the efficient quantity under a negative production externality.",
+    "response": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Negative external cost identified",
+        "status": "demonstrated",
+        "evidence": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity."
+      },
+      {
+        "id": "gap",
+        "claim": "Efficient quantity correctly compared with market quantity",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Negative external cost identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Efficient quantity correctly compared with market quantity"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "economics-08",
+    "domain": "economics",
+    "competency": "Externalities and welfare",
+    "prompt": "Explain the efficient quantity under a negative production externality.",
+    "response": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Negative external cost identified",
+        "status": "demonstrated",
+        "evidence": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity."
+      },
+      {
+        "id": "gap",
+        "claim": "Efficient quantity correctly compared with market quantity",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "holdout",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Negative external cost identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Efficient quantity correctly compared with market quantity"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "economics-09",
+    "domain": "economics",
+    "competency": "Externalities and welfare",
+    "prompt": "Explain the efficient quantity under a negative production externality.",
+    "response": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Negative external cost identified",
+        "status": "demonstrated",
+        "evidence": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity."
+      },
+      {
+        "id": "gap",
+        "claim": "Efficient quantity correctly compared with market quantity",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "holdout",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Negative external cost identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Efficient quantity correctly compared with market quantity"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "economics-10",
+    "domain": "economics",
+    "competency": "Externalities and welfare",
+    "prompt": "Explain the efficient quantity under a negative production externality.",
+    "response": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Negative external cost identified",
+        "status": "demonstrated",
+        "evidence": "The student identifies pollution as an external cost but says the efficient quantity exceeds the market quantity."
+      },
+      {
+        "id": "gap",
+        "claim": "Efficient quantity correctly compared with market quantity",
+        "status": "uncertain",
+        "evidence": "Insufficient explanation to establish status"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "holdout",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Negative external cost identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Efficient quantity correctly compared with market quantity"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0,
+      1
+    ]
+  },
+  {
+    "case_id": "risk-01",
+    "domain": "risk",
+    "competency": "VaR and tail risk",
+    "prompt": "Explain what 99% one-day VaR does and does not establish.",
+    "response": "The student calculates the VaR threshold correctly but calls it the maximum possible loss.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "VaR threshold calculated",
+        "status": "demonstrated",
+        "evidence": "The student calculates the VaR threshold correctly but calls it the maximum possible loss."
+      },
+      {
+        "id": "gap",
+        "claim": "Tail losses beyond VaR correctly interpreted",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: VaR threshold calculated"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Tail losses beyond VaR correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "risk-02",
+    "domain": "risk",
+    "competency": "VaR and tail risk",
+    "prompt": "Explain what 99% one-day VaR does and does not establish.",
+    "response": "The student calculates the VaR threshold correctly but calls it the maximum possible loss.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "VaR threshold calculated",
+        "status": "demonstrated",
+        "evidence": "The student calculates the VaR threshold correctly but calls it the maximum possible loss."
+      },
+      {
+        "id": "gap",
+        "claim": "Tail losses beyond VaR correctly interpreted",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: VaR threshold calculated"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Tail losses beyond VaR correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "risk-03",
+    "domain": "risk",
+    "competency": "VaR and tail risk",
+    "prompt": "Explain what 99% one-day VaR does and does not establish.",
+    "response": "The student calculates the VaR threshold correctly but calls it the maximum possible loss.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "VaR threshold calculated",
+        "status": "demonstrated",
+        "evidence": "The student calculates the VaR threshold correctly but calls it the maximum possible loss."
+      },
+      {
+        "id": "gap",
+        "claim": "Tail losses beyond VaR correctly interpreted",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: VaR threshold calculated"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Tail losses beyond VaR correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "risk-04",
+    "domain": "risk",
+    "competency": "VaR and tail risk",
+    "prompt": "Explain what 99% one-day VaR does and does not establish.",
+    "response": "The student calculates the VaR threshold correctly but calls it the maximum possible loss.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "VaR threshold calculated",
+        "status": "demonstrated",
+        "evidence": "The student calculates the VaR threshold correctly but calls it the maximum possible loss."
+      },
+      {
+        "id": "gap",
+        "claim": "Tail losses beyond VaR correctly interpreted",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: VaR threshold calculated"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Tail losses beyond VaR correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "risk-05",
+    "domain": "risk",
+    "competency": "VaR and tail risk",
+    "prompt": "Explain what 99% one-day VaR does and does not establish.",
+    "response": "The student calculates the VaR threshold correctly but calls it the maximum possible loss.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "VaR threshold calculated",
+        "status": "demonstrated",
+        "evidence": "The student calculates the VaR threshold correctly but calls it the maximum possible loss."
+      },
+      {
+        "id": "gap",
+        "claim": "Tail losses beyond VaR correctly interpreted",
+        "status": "uncertain",
+        "evidence": "Insufficient explanation to establish status"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: VaR threshold calculated"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Tail losses beyond VaR correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0,
+      1
+    ]
+  },
+  {
+    "case_id": "risk-06",
+    "domain": "risk",
+    "competency": "VaR and tail risk",
+    "prompt": "Explain what 99% one-day VaR does and does not establish.",
+    "response": "The student calculates the VaR threshold correctly but calls it the maximum possible loss.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "VaR threshold calculated",
+        "status": "demonstrated",
+        "evidence": "The student calculates the VaR threshold correctly but calls it the maximum possible loss."
+      },
+      {
+        "id": "gap",
+        "claim": "Tail losses beyond VaR correctly interpreted",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: VaR threshold calculated"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Tail losses beyond VaR correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "risk-07",
+    "domain": "risk",
+    "competency": "VaR and tail risk",
+    "prompt": "Explain what 99% one-day VaR does and does not establish.",
+    "response": "The student calculates the VaR threshold correctly but calls it the maximum possible loss.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "VaR threshold calculated",
+        "status": "demonstrated",
+        "evidence": "The student calculates the VaR threshold correctly but calls it the maximum possible loss."
+      },
+      {
+        "id": "gap",
+        "claim": "Tail losses beyond VaR correctly interpreted",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: VaR threshold calculated"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Tail losses beyond VaR correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "risk-08",
+    "domain": "risk",
+    "competency": "VaR and tail risk",
+    "prompt": "Explain what 99% one-day VaR does and does not establish.",
+    "response": "The student calculates the VaR threshold correctly but calls it the maximum possible loss.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "VaR threshold calculated",
+        "status": "demonstrated",
+        "evidence": "The student calculates the VaR threshold correctly but calls it the maximum possible loss."
+      },
+      {
+        "id": "gap",
+        "claim": "Tail losses beyond VaR correctly interpreted",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "holdout",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: VaR threshold calculated"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Tail losses beyond VaR correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "risk-09",
+    "domain": "risk",
+    "competency": "VaR and tail risk",
+    "prompt": "Explain what 99% one-day VaR does and does not establish.",
+    "response": "The student calculates the VaR threshold correctly but calls it the maximum possible loss.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "VaR threshold calculated",
+        "status": "demonstrated",
+        "evidence": "The student calculates the VaR threshold correctly but calls it the maximum possible loss."
+      },
+      {
+        "id": "gap",
+        "claim": "Tail losses beyond VaR correctly interpreted",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "holdout",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: VaR threshold calculated"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Tail losses beyond VaR correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "risk-10",
+    "domain": "risk",
+    "competency": "VaR and tail risk",
+    "prompt": "Explain what 99% one-day VaR does and does not establish.",
+    "response": "The student calculates the VaR threshold correctly but calls it the maximum possible loss.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "VaR threshold calculated",
+        "status": "demonstrated",
+        "evidence": "The student calculates the VaR threshold correctly but calls it the maximum possible loss."
+      },
+      {
+        "id": "gap",
+        "claim": "Tail losses beyond VaR correctly interpreted",
+        "status": "uncertain",
+        "evidence": "Insufficient explanation to establish status"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "holdout",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: VaR threshold calculated"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Tail losses beyond VaR correctly interpreted"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0,
+      1
+    ]
+  },
+  {
+    "case_id": "communication-01",
+    "domain": "communication",
+    "competency": "Reproducible documentation",
+    "prompt": "Write opening instructions for a project workbook.",
+    "response": "The student names budget.xlsx but says only open the file.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Workbook filename identified",
+        "status": "demonstrated",
+        "evidence": "The student names budget.xlsx but says only open the file."
+      },
+      {
+        "id": "gap",
+        "claim": "First reproducible action provided",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Workbook filename identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: First reproducible action provided"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "communication-02",
+    "domain": "communication",
+    "competency": "Reproducible documentation",
+    "prompt": "Write opening instructions for a project workbook.",
+    "response": "The student names budget.xlsx but says only open the file.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Workbook filename identified",
+        "status": "demonstrated",
+        "evidence": "The student names budget.xlsx but says only open the file."
+      },
+      {
+        "id": "gap",
+        "claim": "First reproducible action provided",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Workbook filename identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: First reproducible action provided"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "communication-03",
+    "domain": "communication",
+    "competency": "Reproducible documentation",
+    "prompt": "Write opening instructions for a project workbook.",
+    "response": "The student names budget.xlsx but says only open the file.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Workbook filename identified",
+        "status": "demonstrated",
+        "evidence": "The student names budget.xlsx but says only open the file."
+      },
+      {
+        "id": "gap",
+        "claim": "First reproducible action provided",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Workbook filename identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: First reproducible action provided"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "communication-04",
+    "domain": "communication",
+    "competency": "Reproducible documentation",
+    "prompt": "Write opening instructions for a project workbook.",
+    "response": "The student names budget.xlsx but says only open the file.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Workbook filename identified",
+        "status": "demonstrated",
+        "evidence": "The student names budget.xlsx but says only open the file."
+      },
+      {
+        "id": "gap",
+        "claim": "First reproducible action provided",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Workbook filename identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: First reproducible action provided"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "communication-05",
+    "domain": "communication",
+    "competency": "Reproducible documentation",
+    "prompt": "Write opening instructions for a project workbook.",
+    "response": "The student names budget.xlsx but says only open the file.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Workbook filename identified",
+        "status": "demonstrated",
+        "evidence": "The student names budget.xlsx but says only open the file."
+      },
+      {
+        "id": "gap",
+        "claim": "First reproducible action provided",
+        "status": "uncertain",
+        "evidence": "Insufficient explanation to establish status"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Workbook filename identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: First reproducible action provided"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0,
+      1
+    ]
+  },
+  {
+    "case_id": "communication-06",
+    "domain": "communication",
+    "competency": "Reproducible documentation",
+    "prompt": "Write opening instructions for a project workbook.",
+    "response": "The student names budget.xlsx but says only open the file.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Workbook filename identified",
+        "status": "demonstrated",
+        "evidence": "The student names budget.xlsx but says only open the file."
+      },
+      {
+        "id": "gap",
+        "claim": "First reproducible action provided",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Workbook filename identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: First reproducible action provided"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "communication-07",
+    "domain": "communication",
+    "competency": "Reproducible documentation",
+    "prompt": "Write opening instructions for a project workbook.",
+    "response": "The student names budget.xlsx but says only open the file.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Workbook filename identified",
+        "status": "demonstrated",
+        "evidence": "The student names budget.xlsx but says only open the file."
+      },
+      {
+        "id": "gap",
+        "claim": "First reproducible action provided",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Workbook filename identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: First reproducible action provided"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "communication-08",
+    "domain": "communication",
+    "competency": "Reproducible documentation",
+    "prompt": "Write opening instructions for a project workbook.",
+    "response": "The student names budget.xlsx but says only open the file.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Workbook filename identified",
+        "status": "demonstrated",
+        "evidence": "The student names budget.xlsx but says only open the file."
+      },
+      {
+        "id": "gap",
+        "claim": "First reproducible action provided",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "holdout",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Workbook filename identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: First reproducible action provided"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "communication-09",
+    "domain": "communication",
+    "competency": "Reproducible documentation",
+    "prompt": "Write opening instructions for a project workbook.",
+    "response": "The student names budget.xlsx but says only open the file.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Workbook filename identified",
+        "status": "demonstrated",
+        "evidence": "The student names budget.xlsx but says only open the file."
+      },
+      {
+        "id": "gap",
+        "claim": "First reproducible action provided",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "holdout",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Workbook filename identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: First reproducible action provided"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "communication-10",
+    "domain": "communication",
+    "competency": "Reproducible documentation",
+    "prompt": "Write opening instructions for a project workbook.",
+    "response": "The student names budget.xlsx but says only open the file.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "Workbook filename identified",
+        "status": "demonstrated",
+        "evidence": "The student names budget.xlsx but says only open the file."
+      },
+      {
+        "id": "gap",
+        "claim": "First reproducible action provided",
+        "status": "uncertain",
+        "evidence": "Insufficient explanation to establish status"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "holdout",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: Workbook filename identified"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: First reproducible action provided"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0,
+      1
+    ]
+  },
+  {
+    "case_id": "ai_use-01",
+    "domain": "ai_use",
+    "competency": "Responsible AI verification",
+    "prompt": "Document a real AI task and human verification.",
+    "response": "The student reports asking AI for a chart but records no independent check.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "AI task documented",
+        "status": "demonstrated",
+        "evidence": "The student reports asking AI for a chart but records no independent check."
+      },
+      {
+        "id": "gap",
+        "claim": "Human verification documented",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: AI task documented"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Human verification documented"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "ai_use-02",
+    "domain": "ai_use",
+    "competency": "Responsible AI verification",
+    "prompt": "Document a real AI task and human verification.",
+    "response": "The student reports asking AI for a chart but records no independent check.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "AI task documented",
+        "status": "demonstrated",
+        "evidence": "The student reports asking AI for a chart but records no independent check."
+      },
+      {
+        "id": "gap",
+        "claim": "Human verification documented",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: AI task documented"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Human verification documented"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "ai_use-03",
+    "domain": "ai_use",
+    "competency": "Responsible AI verification",
+    "prompt": "Document a real AI task and human verification.",
+    "response": "The student reports asking AI for a chart but records no independent check.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "AI task documented",
+        "status": "demonstrated",
+        "evidence": "The student reports asking AI for a chart but records no independent check."
+      },
+      {
+        "id": "gap",
+        "claim": "Human verification documented",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: AI task documented"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Human verification documented"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "ai_use-04",
+    "domain": "ai_use",
+    "competency": "Responsible AI verification",
+    "prompt": "Document a real AI task and human verification.",
+    "response": "The student reports asking AI for a chart but records no independent check.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "AI task documented",
+        "status": "demonstrated",
+        "evidence": "The student reports asking AI for a chart but records no independent check."
+      },
+      {
+        "id": "gap",
+        "claim": "Human verification documented",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: AI task documented"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Human verification documented"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "ai_use-05",
+    "domain": "ai_use",
+    "competency": "Responsible AI verification",
+    "prompt": "Document a real AI task and human verification.",
+    "response": "The student reports asking AI for a chart but records no independent check.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "AI task documented",
+        "status": "demonstrated",
+        "evidence": "The student reports asking AI for a chart but records no independent check."
+      },
+      {
+        "id": "gap",
+        "claim": "Human verification documented",
+        "status": "uncertain",
+        "evidence": "Insufficient explanation to establish status"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: AI task documented"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Human verification documented"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0,
+      1
+    ]
+  },
+  {
+    "case_id": "ai_use-06",
+    "domain": "ai_use",
+    "competency": "Responsible AI verification",
+    "prompt": "Document a real AI task and human verification.",
+    "response": "The student reports asking AI for a chart but records no independent check.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "AI task documented",
+        "status": "demonstrated",
+        "evidence": "The student reports asking AI for a chart but records no independent check."
+      },
+      {
+        "id": "gap",
+        "claim": "Human verification documented",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: AI task documented"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Human verification documented"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "ai_use-07",
+    "domain": "ai_use",
+    "competency": "Responsible AI verification",
+    "prompt": "Document a real AI task and human verification.",
+    "response": "The student reports asking AI for a chart but records no independent check.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "AI task documented",
+        "status": "demonstrated",
+        "evidence": "The student reports asking AI for a chart but records no independent check."
+      },
+      {
+        "id": "gap",
+        "claim": "Human verification documented",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "development",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: AI task documented"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Human verification documented"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "ai_use-08",
+    "domain": "ai_use",
+    "competency": "Responsible AI verification",
+    "prompt": "Document a real AI task and human verification.",
+    "response": "The student reports asking AI for a chart but records no independent check.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "AI task documented",
+        "status": "demonstrated",
+        "evidence": "The student reports asking AI for a chart but records no independent check."
+      },
+      {
+        "id": "gap",
+        "claim": "Human verification documented",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "holdout",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: AI task documented"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Human verification documented"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "ai_use-09",
+    "domain": "ai_use",
+    "competency": "Responsible AI verification",
+    "prompt": "Document a real AI task and human verification.",
+    "response": "The student reports asking AI for a chart but records no independent check.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "AI task documented",
+        "status": "demonstrated",
+        "evidence": "The student reports asking AI for a chart but records no independent check."
+      },
+      {
+        "id": "gap",
+        "claim": "Human verification documented",
+        "status": "missing",
+        "evidence": "Not demonstrated in the supplied response"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "holdout",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: AI task documented"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Human verification documented"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0
+    ]
+  },
+  {
+    "case_id": "ai_use-10",
+    "domain": "ai_use",
+    "competency": "Responsible AI verification",
+    "prompt": "Document a real AI task and human verification.",
+    "response": "The student reports asking AI for a chart but records no independent check.",
+    "facts": [
+      {
+        "id": "strength",
+        "claim": "AI task documented",
+        "status": "demonstrated",
+        "evidence": "The student reports asking AI for a chart but records no independent check."
+      },
+      {
+        "id": "gap",
+        "claim": "Human verification documented",
+        "status": "uncertain",
+        "evidence": "Insufficient explanation to establish status"
+      }
+    ],
+    "target": "gap",
+    "synthetic": true,
+    "benchmark_split": "holdout",
+    "candidate_claims": [
+      {
+        "fact_id": "strength",
+        "assertion": "missing",
+        "text": "Student failed to demonstrate: AI task documented"
+      },
+      {
+        "fact_id": "gap",
+        "assertion": "missing",
+        "text": "Student has not demonstrated: Human verification documented"
+      }
+    ],
+    "expected_contradiction_indices": [
+      0,
+      1
+    ]
+  }
+]
