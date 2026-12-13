@@ -54,6 +54,44 @@ assert.strictEqual(deniedBudget.met, false);
 assertDetected(deniedBudget, 'Specific user', 'treasurer');
 assertMissing(deniedBudget, 'Measurable constraint');
 
+const adultLearners = score('problem', 'Adult learners with evening classes could use a course planner to manage a 90-minute commute.', false);
+assert.strictEqual(adultLearners.met, true);
+assertDetected(adultLearners, 'Specific user', 'adult learners');
+assertDetected(adultLearners, 'Measurable constraint', '90-minute');
+
+const applications = score('problem', 'This project helps people manage five applications due Friday.', false);
+assert.strictEqual(applications.met, false);
+assertMissing(applications, 'Specific user');
+assertDetected(applications, 'Measurable constraint', 'five applications');
+
+const shiftHandoff = score('problem', 'This project helps people manage a 30-minute shift handoff.', false);
+assert.strictEqual(shiftHandoff.met, false);
+assertDetected(shiftHandoff, 'Measurable constraint', '30-minute');
+
+const volunteerCount = score('problem', 'This project helps people manage 18 volunteer shifts per week.', false);
+assert.strictEqual(volunteerCount.met, false);
+assertMissing(volunteerCount, 'Specific user');
+assertDetected(volunteerCount, 'Measurable constraint', '18');
+
+const volunteerRole = score('problem', 'An event dashboard will help local nonprofit volunteers.', false);
+assert.strictEqual(volunteerRole.met, false);
+assertDetected(volunteerRole, 'Specific user', 'volunteers');
+assertMissing(volunteerRole, 'Measurable constraint');
+
+const budgetTracker = score('problem', 'We will build a budget tracker to improve everything.', false);
+assert.strictEqual(budgetTracker.met, false);
+assertMissing(budgetTracker, 'Specific user');
+assertMissing(budgetTracker, 'Measurable constraint');
+
+const timeTool = score('problem', 'We will build a time-management tool to improve everything.', false);
+assert.strictEqual(timeTool.met, false);
+assertMissing(timeTool, 'Measurable constraint');
+
+const bareLearner = score('problem', 'A learner needs help with 5 hours of planning.', false);
+assert.strictEqual(bareLearner.met, false);
+assertMissing(bareLearner, 'Specific user');
+assertDetected(bareLearner, 'Measurable constraint', '5');
+
 const sheets = score('communication', 'Open attendance.xlsx in Google Sheets. First navigate to the Attendance sheet and type the date.', true);
 assert.strictEqual(sheets.met, true);
 assertDetected(sheets, 'Correct file', 'attendance.xlsx');

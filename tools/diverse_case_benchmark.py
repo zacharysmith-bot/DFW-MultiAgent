@@ -163,7 +163,12 @@ def run_benchmark():
         'limitations': [
             'No model feedback was generated for these 20 statements.',
             'V9 evidence-consistency patterns were written for the original repeated excerpts (club treasurers, "Open the file", and an AI chart log). They were applied only to the approved fallback text, not to invented model output.',
-            'Designed-gap mismatches are deterministic pattern-coverage limits in the problem-framing rubric pack.',
+            (
+                'All designed gaps on this synthetic set matched the problem-framing rubric pack. '
+                'That is deterministic pattern coverage, not evidence of learning.'
+                if aligned_count == len(cases)
+                else 'Designed-gap mismatches are deterministic pattern-coverage limits in the problem-framing rubric pack.'
+            ),
         ],
         'cases': cases,
     }

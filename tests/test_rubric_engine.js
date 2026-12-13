@@ -69,6 +69,43 @@ test('tier 1 reproduces partial credit, negation, and single-gap focus', () => {
   assert.strictEqual(engine.selectFocus(constraintGap.criteria), 'measurable_constraint');
 });
 
+test('problem framing accepts qualified audiences and real counts, and rejects artifact names', () => {
+  const scored = text => {
+    const evaluation = engine.evaluate(problem, text, 'initial');
+    return {
+      user: byId(evaluation, 'specific_user').score,
+      limit: byId(evaluation, 'measurable_constraint').score
+    };
+  };
+
+  assert.deepStrictEqual(scored('A course planner will help adult learners with evening classes.'), {user: 4, limit: 0});
+  assert.deepStrictEqual(scored('Adult learners with evening classes could use a course planner to manage a 90-minute commute.'), {user: 4, limit: 4});
+  assert.deepStrictEqual(scored('An adult learner needs a planner for a 2-hour lab.'), {user: 4, limit: 4});
+  assert.deepStrictEqual(scored('This project helps people manage five applications due Friday.'), {user: 2, limit: 4});
+  assert.deepStrictEqual(scored('This project helps people manage a 30-minute shift handoff.'), {user: 2, limit: 4});
+  assert.deepStrictEqual(scored('Allow 90 minutes of travel.'), {user: 0, limit: 4});
+  assert.deepStrictEqual(scored('This project helps people manage 18 volunteer shifts per week.'), {user: 2, limit: 4});
+  assert.deepStrictEqual(scored('Local nonprofit volunteers could use an event dashboard to manage a $400 fundraising budget.'), {user: 4, limit: 4});
+  assert.deepStrictEqual(scored('An event dashboard will help local nonprofit volunteers.'), {user: 4, limit: 0});
+
+  assert.deepStrictEqual(scored('We will build a budget tracker to improve everything.'), {user: 0, limit: 0});
+  assert.deepStrictEqual(scored('We will build a budget-tracking tool to improve everything.'), {user: 0, limit: 0});
+  assert.deepStrictEqual(scored('We will build a time-management tool to improve everything.'), {user: 0, limit: 0});
+  assert.deepStrictEqual(scored('We will build a time management tool to improve everything.'), {user: 0, limit: 0});
+  assert.deepStrictEqual(scored('The club treasurer needs a better way to watch the budget.'), {user: 4, limit: 2});
+  assert.deepStrictEqual(scored('There is a time limit.'), {user: 0, limit: 2});
+  assert.deepStrictEqual(scored('Full-time students need a course planner.'), {user: 4, limit: 0});
+  assert.deepStrictEqual(scored('Part-time learners need a course planner.'), {user: 4, limit: 0});
+
+  assert.deepStrictEqual(scored('A student needs help with 5 hours of planning.'), {user: 0, limit: 4});
+  assert.deepStrictEqual(scored('A learner needs help with 5 hours of planning.'), {user: 0, limit: 4});
+  assert.deepStrictEqual(scored('Learners need a better planner soon.'), {user: 0, limit: 0});
+  assert.deepStrictEqual(scored('The treasurer does not have a $250 budget.'), {user: 4, limit: 0});
+  assert.deepStrictEqual(scored('Do not schedule 12 receipts.'), {user: 0, limit: 0});
+  assert.deepStrictEqual(scored('Someone should make the app easier for everyone soon.'), {user: 0, limit: 0});
+  assert.deepStrictEqual(scored('The food pantry coordinator must schedule no more than 8 volunteer shifts each week.'), {user: 4, limit: 4});
+});
+
 test('score-adaptive coaching hides the answer until a full score of 4', () => {
   const gap = engine.evaluate(problem, 'A student needs help with 5 hours of planning.', 'initial');
   const user = problem.criteria.find(row => row.id === 'specific_user');
