@@ -1,0 +1,7 @@
+[
+ {"student_id":"S01","competency":"dcf","observed_gap":"Says higher discount rates raise present value","synthetic_responses":["Higher rates raise present value.","A higher discount rate makes present value lower because future cash flows are discounted more."]},
+ {"student_id":"S02","competency":"externality","observed_gap":"Claims efficient quantity exceeds unregulated market quantity","synthetic_responses":["The market output is higher than socially efficient output because pollution costs are external."]},
+ {"student_id":"S03","competency":"var","observed_gap":"Treats VaR as maximum possible loss","synthetic_responses":["VaR is the maximum possible loss.","Losses could exceed VaR in the tail."]},
+ {"student_id":"S04","competency":"dcf","observed_gap":"Misinterprets discount-rate sensitivity","synthetic_responses":["Higher discount rates raise value.","It increases value.","Higher rates always increase present value."]},
+ {"student_id":"S05","competency":"var","observed_gap":"Incorrect VaR interpretation","synthetic_responses":[]}
+]
