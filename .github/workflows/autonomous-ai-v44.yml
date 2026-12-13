@@ -1,0 +1,42 @@
+name: Learning Lab - Autonomous AI V4.4
+on:
+  workflow_dispatch:
+    inputs:
+      ai_enabled:
+        description: Run local Qwen instructional candidate generation
+        required: true
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  autonomous-ai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test autonomy and AI fallback
+        run: python -m unittest discover -s tests -p 'test_v44.py' -v
+      - name: Install local model dependencies
+        if: ${{ inputs.ai_enabled }}
+        run: pip install -r requirements.txt
+      - name: Run autonomous pilot
+        env:
+          AI_ENABLED: ${{ inputs.ai_enabled }}
+        run: |
+          if [ "$AI_ENABLED" = "true" ]; then
+            python ai_autonomy_v44.py --ai --out v44_output
+          else
+            python ai_autonomy_v44.py --out v44_output
+          fi
+      - name: Upload audit trail
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: autonomous-ai-v44-results
+          path: v44_output/
+          if-no-files-found: warn
+          retention-days: 14
