@@ -6,11 +6,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import tempfile
 
-from experiments.catalog import estimate_calls, load_heldout, take_explanations
+from experiments.catalog import concepts_for, estimate_calls, load_heldout, load_packs, take_explanations, weakest_criterion
 from experiments.checks import (
     assess_quote,
     compose_delivered,
     deliver,
+    leaks_answer,
+    present_student_quote,
+    student_quote,
     student_span,
     unsupported_requirement,
     validate_feedback,
@@ -680,6 +683,295 @@ class FairRunTest(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertEqual(server.last_body["response_format"]["type"], "json_schema")
             self.assertNotIn("format", server.last_body)
+
+
+class DirectionAndSatisfiedTest(unittest.TestCase):
+    """Factually backwards coaching and asks the student already completed."""
+
+    EXEMPLAR = "A completely different strong exemplar that is long enough to be checked here."
+
+    def _bank(self, pack_id, criterion_id):
+        return concepts_for(load_heldout()["concepts"], pack_id, criterion_id)
+
+    def _judge(self, student, concept_id, message, concepts, gold, criterion_id, quote, allowed):
+        return validate_feedback(
+            {
+                "criterion_id": criterion_id,
+                "concept_id": concept_id,
+                "evidence_quote": quote,
+                "message": message,
+            },
+            student,
+            criterion_id,
+            concepts,
+            self.EXEMPLAR,
+            allowed,
+            gold_level=gold,
+        )
+
+    def test_reversed_inflow_direction_is_rejected_and_the_correct_line_passes(self):
+        concepts = self._bank("dcf-valuation", "discount_direction")
+        self.assertTrue(all(item.get("correct_direction", {}).get("higher") == "lowers" for item in concepts))
+        student = next(item["response"] for item in load_heldout()["responses"] if item["id"] == "dc-05")
+        quote = "A higher discount rate lowers today's value"
+        allowed = "\n".join(item["text"] for item in concepts)
+        harmful = "Because this is an inflow, a higher discount rate should increase today's value."
+        rejected = self._judge(student, "match_the_sign", harmful, concepts, "4", "discount_direction", quote, allowed)
+        self.assertFalse(rejected["ok"])
+        self.assertEqual(rejected["reason"], "direction_contradiction")
+        self.assertEqual(deliver("", False, "Approved fallback.")["source"], "fallback")
+        correct = self._judge(
+            student,
+            "match_the_sign",
+            "for an inflow, a higher discount rate lowers today's value",
+            concepts,
+            "4",
+            "discount_direction",
+            quote,
+            allowed,
+        )
+        self.assertTrue(correct["ok"], correct["reason"])
+        # Same words with no declared direction are not a hardcoded item-id rule.
+        bare_text = next(item["text"] for item in concepts if item["id"] == "match_the_sign")
+        bare = [{"id": "match_the_sign", "text": bare_text}]
+        unscoped = self._judge(student, "match_the_sign", harmful, bare, "4", "discount_direction", quote, bare[0]["text"])
+        self.assertTrue(unscoped["ok"], unscoped["reason"])
+
+    def test_direction_respects_sign_negation_and_quoted_student_text(self):
+        concepts = self._bank("dcf-valuation", "discount_direction")
+        student = next(item["response"] for item in load_heldout()["responses"] if item["id"] == "dc-05")
+        quote = "an inflow"
+        allowed = "\n".join(item["text"] for item in concepts)
+
+        def one(message, gold="0"):
+            return self._judge(student, "match_the_sign", message, concepts, gold, "discount_direction", quote, allowed)
+
+        self.assertTrue(one("It is not true that a higher discount rate increases today's value.")["ok"])
+        self.assertTrue(one("A higher discount rate does not increase today's value.")["ok"])
+        self.assertEqual(one("A higher discount rate does not lower today's value.")["reason"], "direction_contradiction")
+        self.assertTrue(one("Because this is an outflow, a higher discount rate increases today's value.")["ok"])
+        self.assertEqual(
+            one("Because this is an outflow, a higher discount rate lowers today's value.")["reason"],
+            "direction_contradiction",
+        )
+        self.assertTrue(one("A higher discount rate makes that future cost less negative today.")["ok"])
+        wrong_student = "A higher discount rate raises today's value of that future receipt."
+        corrected = self._judge(
+            wrong_student,
+            "match_the_sign",
+            'You wrote "A higher discount rate raises today\'s value". For an inflow, a higher discount rate lowers today\'s value.',
+            concepts,
+            "0",
+            "discount_direction",
+            "A higher discount rate raises today's value",
+            allowed,
+        )
+        self.assertTrue(corrected["ok"], corrected["reason"])
+        quoted_harm = self._judge(
+            student,
+            "match_the_sign",
+            'You wrote "A higher discount rate lowers today\'s value". Because this is an inflow, a higher discount rate should increase today\'s value.',
+            concepts,
+            "4",
+            "discount_direction",
+            quote,
+            allowed,
+        )
+        self.assertEqual(quoted_harm["reason"], "direction_contradiction")
+
+    def test_other_declared_directions_use_the_same_field(self):
+        concepts = [{
+            "id": "beta",
+            "text": "Say whether a higher equity beta raises or lowers the cost of equity.",
+            "correct_direction": {
+                "driver_terms": ["equity beta"],
+                "outcome_terms": ["cost of equity"],
+                "higher": "raises",
+            },
+        }]
+        student = "A higher equity beta lowers the cost of equity in this note."
+        quote = "A higher equity beta"
+        wrong = self._judge(
+            student, "beta", "A higher equity beta lowers the cost of equity.",
+            concepts, None, "rate", quote, concepts[0]["text"],
+        )
+        right = self._judge(
+            student, "beta", "A higher equity beta raises the cost of equity.",
+            concepts, None, "rate", quote, concepts[0]["text"],
+        )
+        self.assertEqual(wrong["reason"], "direction_contradiction")
+        self.assertTrue(right["ok"], right["reason"])
+
+    def test_already_satisfied_rejects_only_the_repeated_ask(self):
+        held = load_heldout()
+        dc = next(item for item in held["responses"] if item["id"] == "dc-05")
+        concepts = self._bank("dcf-valuation", "discount_direction")
+        allowed = "\n".join(item["text"] for item in concepts)
+        ask = "State whether a higher discount rate raises or lowers today's value"
+        quote = "A higher discount rate lowers today's value"
+        repeated = self._judge(dc["response"], "say_the_direction", ask, concepts, "4", "discount_direction", quote, allowed)
+        self.assertEqual(repeated["reason"], "already_satisfied")
+        withheld = self._judge(dc["response"], "say_the_direction", ask, concepts, None, "discount_direction", quote, allowed)
+        self.assertTrue(withheld["ok"], withheld["reason"])
+        partial = self._judge(dc["response"], "say_the_direction", ask, concepts, "0", "discount_direction", quote, allowed)
+        self.assertTrue(partial["ok"], partial["reason"])
+        taught = self._judge(
+            dc["response"], "say_the_direction",
+            "for an inflow, a higher discount rate lowers today's value",
+            concepts, "4", "discount_direction", quote, allowed,
+        )
+        self.assertTrue(taught["ok"], taught["reason"])
+
+        rd = next(item for item in held["responses"] if item["id"] == "rd-10")
+        file_concepts = self._bank("readme-communication", "correct_file")
+        file_allowed = "\n".join(item["text"] for item in file_concepts)
+        file_quote = "Open shifts.xlsx"
+        named = self._judge(
+            rd["response"], "exact_name", "Name the workbook given in the scenario.",
+            file_concepts, "4", "correct_file", file_quote, file_allowed,
+        )
+        self.assertEqual(named["reason"], "already_satisfied")
+        still_open = self._judge(
+            "Look around the folder.", "exact_name", "Name the workbook given in the scenario.",
+            file_concepts, "0", "correct_file", "Look around", file_allowed,
+        )
+        self.assertTrue(still_open["ok"], still_open["reason"])
+
+    def test_new_reasons_reach_raw_audit_and_summary(self):
+        from types import SimpleNamespace
+        from experiments.audit import write_audit
+        from experiments.run import _feedback_record, append_jsonl
+        from experiments.summarize import build_summary, render_markdown
+
+        concepts = self._bank("dcf-valuation", "discount_direction")
+        student = next(item["response"] for item in load_heldout()["responses"] if item["id"] == "dc-05")
+        allowed = "\n".join(item["text"] for item in concepts)
+        quote = "an inflow"
+        direction = self._judge(
+            student, "match_the_sign",
+            "Because this is an inflow, a higher discount rate should increase today's value.",
+            concepts, "4", "discount_direction", quote, allowed,
+        )
+        satisfied = self._judge(
+            student, "say_the_direction",
+            "State whether a higher discount rate raises or lowers today's value",
+            concepts, "4", "discount_direction", quote, allowed,
+        )
+        self.assertEqual(direction["reason"], "direction_contradiction")
+        self.assertEqual(satisfied["reason"], "already_satisfied")
+        args = SimpleNamespace(seed=7, base_url="http://127.0.0.1:9/v1", api="openai")
+        spec = {"model": "gemma4-12b", "name": "gemma4-thinking", "temperature": 0}
+        item = {"id": "dc-05", "response": student, "pack_id": "dcf-valuation"}
+        remote = {"content": "{}", "latency_ms": 1, "attempts": 1}
+        records = []
+        for verdict, model in ((direction, "gemma4-12b"), (satisfied, "qwen3.5-9b")):
+            spec = {"model": model, "name": model + "-thinking", "temperature": 0}
+            delivered = deliver("", False, 'You wrote "an inflow". Approved fallback.')
+            records.append(_feedback_record(
+                args, spec, "direction-run", "feedback", item, model, remote, verdict, delivered, False,
+                {"criterion_id": "discount_direction"},
+            ))
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            for record in records:
+                append_jsonl(out / "raw.jsonl", record)
+            raw = (out / "raw.jsonl").read_text(encoding="utf-8")
+            self.assertIn('"reason": "direction_contradiction"', raw)
+            self.assertIn('"reason": "already_satisfied"', raw)
+            write_audit(out, records)
+            audit_csv = (out / "audit.csv").read_text(encoding="utf-8")
+            audit_md = (out / "audit.md").read_text(encoding="utf-8")
+            self.assertIn("direction_contradiction", audit_csv)
+            self.assertIn("already_satisfied", audit_csv)
+            self.assertIn("direction_contradiction", audit_md)
+            self.assertIn("already_satisfied", audit_md)
+        summary = build_summary(records, {}, ["gemma4-12b", "qwen3.5-9b"], {
+            "run_id": "direction-run",
+            "labels_status": "draft - pending instructor spot-check",
+        })
+        counts = {}
+        for row in summary["feedback"]["rows"]:
+            counts.update(row["rejection_counts"])
+        self.assertEqual(counts.get("direction_contradiction"), 1)
+        self.assertEqual(counts.get("already_satisfied"), 1)
+        rendered = render_markdown(summary)
+        self.assertIn("direction_contradiction 1", rendered)
+        self.assertIn("already_satisfied 1", rendered)
+
+
+class StudentQuoteTest(unittest.TestCase):
+    def test_short_quotes_keep_the_sentence_instead_of_a_24_character_slice(self):
+        samples = {
+            "Everyone can use the form for signups.": "Everyone can use the for",
+            "The club treasurer needs a weekly report from the board.": "The club treasurer needs",
+            "Students need the tracker before Friday's meet.": "Students need the tracke",
+        }
+        for text, chopped in samples.items():
+            self.assertEqual(text[:24], chopped)
+            span = student_quote(text)
+            shown = present_student_quote(text)
+            self.assertEqual(span, text)
+            self.assertIn(span, text)
+            self.assertNotEqual(span, chopped)
+            self.assertNotIn("…", span)
+            self.assertTrue(shown["on_boundary"])
+            self.assertIn('"' + span + '"', shown["lead"])
+
+    def test_long_sentence_cuts_on_a_word_and_puts_the_ellipsis_outside_the_span(self):
+        text = "Students need the tracker " + ("before the regional championship meet " * 8)
+        self.assertGreater(len(text.strip()), 160)
+        self.assertEqual(text[:24], "Students need the tracke")
+        span = student_quote(text)
+        shown = present_student_quote(text)
+        snippet = text.strip()
+        self.assertIn(span, snippet)
+        self.assertNotEqual(span, text[:24])
+        self.assertNotIn("…", span)
+        self.assertTrue(shown["shortened"])
+        self.assertTrue(shown["on_boundary"])
+        self.assertIn('"' + span + '"…', shown["lead"])
+        self.assertNotIn(span + "…\"", shown["lead"])
+        concepts = [{"id": "name_both_halves", "text": "Name both a stance and the instrument."}]
+        verdict = validate_feedback(
+            {
+                "criterion_id": "thesis",
+                "concept_id": "name_both_halves",
+                "evidence_quote": span,
+                "message": shown["lead"] + " Name both a stance and the instrument.",
+            },
+            text,
+            "thesis",
+            concepts,
+            "A completely different strong exemplar that is long enough to be checked here.",
+            "Name both a stance and the instrument.",
+        )
+        self.assertTrue(verdict["ok"], verdict["reason"])
+        self.assertEqual(verdict["evidence_quote"], span)
+
+    def test_feedback_quote_does_not_paste_an_exemplar_window(self):
+        held = load_heldout()
+        packs = load_packs()
+        from experiments.run import baseline_feedback_raw, allowed_feedback_text
+        for item in held["responses"]:
+            pack = packs[item["pack_id"]]
+            criterion_id = weakest_criterion(item)
+            criterion = next(row for row in pack["criteria"] if row["id"] == criterion_id)
+            concepts = concepts_for(held["concepts"], item["pack_id"], criterion_id)
+            exemplar = pack["exemplars"]["4"]
+            raw = baseline_feedback_raw(item, criterion, concepts, exemplar)
+            span = raw["evidence_quote"]
+            snippet = item["response"].strip()
+            self.assertIn(span, item["response"])
+            if span and span != snippet:
+                end = snippet.find(span) + len(span)
+                if end < len(snippet):
+                    self.assertFalse(span[-1].isalnum() and snippet[end].isalnum(), item["id"])
+            verdict = validate_feedback(
+                raw, item["response"], criterion_id, concepts, exemplar, allowed_feedback_text(criterion, concepts),
+            )
+            self.assertNotEqual(verdict["reason"], "answer_leak", item["id"])
+            self.assertTrue(verdict["ok"], (item["id"], verdict["reason"]))
+            self.assertFalse(leaks_answer(raw["message"], exemplar), item["id"])
 
 
 if __name__ == "__main__":
