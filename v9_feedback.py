@@ -77,6 +77,12 @@ class QwenFeedback:
   self.pipe.model.generation_config.temperature=None
   self.pipe.model.generation_config.top_p=None
   self.pipe.model.generation_config.top_k=None
+ def generate_repair(self,case,original,issues):
+  """Second Qwen pass constrained by the observed gap and flagged contradictions."""
+  contract=CONTRACTS[case['competency']]
+  messages=[{'role':'system','content':'You are a feedback repair assistant, not a grader. Rewrite the student-facing feedback in 3 to 5 sentences. Correct the flagged contradictions, preserve accurate instructional guidance, and do not invent student evidence. Treat the submitted excerpt and observed gap as authoritative. No grades or mastery claims. Plain text only.'},{'role':'user','content':f"Student excerpt: {case['submission_excerpt']}\nVerified gap: {case['observed_gap']}\nRequired learning target: {contract['target']}\nFlagged errors: {issues}\nOriginal feedback: {original}\nRewrite only the feedback."}]
+  raw=self.pipe(messages,max_new_tokens=220,do_sample=False,return_full_text=False,pad_token_id=self.pipe.tokenizer.eos_token_id)[0]['generated_text']
+  return str(raw[-1].get('content','') if isinstance(raw,list) else raw)
  def generate(self,case):
   c=CONTRACTS[case['competency']]
   messages=[{'role':'system','content':'You are a learning coach, not a grader. Write 3 to 5 sentences addressed directly to the student. Use the documented omission, explain the concept, and suggest one concrete revision or practice action. Do not discuss rubric design, assign a score, or claim mastery. Plain text only.'},{'role':'user','content':f'Competency: {case["competency"]}. Submitted excerpt: {case["submission_excerpt"]}. Verified missing element: {case["observed_gap"]}. Learning target: {c["target"]}. Example: {c["example"]}. Generate specific feedback for this student.'}]
@@ -94,6 +100,9 @@ def run(cases,model=None,limit=None):
    try:
     raw=model.generate(case);check=quality(raw,case)
     rec.update(mode='ai_generated',ai_status='accepted' if check['passed'] else 'evidence_rejected' if not check['evidence_consistency']['passed'] else 'quality_rejected',raw_ai_feedback=raw[:4000],ai_quality=check,feedback=raw if check['passed'] else fallback)
+    if not check['passed']:
+     from feedback_repair import propose
+     rec['feedback_repair']=propose(case,raw,check,model,quality)
    except Exception as exc:
     rec.update(mode='ai_generated',ai_status='error',error_type=type(exc).__name__,error_message=str(exc)[:300],feedback=fallback)
   rec['instructor_review_required']=True
