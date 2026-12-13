@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#112a43">
   <title>Learning Intervention Lab | Observatory</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="rubric.css">
 </head>
 <body>
 <div class="shell">
@@ -16,6 +17,7 @@
       <button class="nav" data-view="journey" type="button"><span>◎</span> Student Journey</button>
       <button class="nav" data-view="instructor" type="button"><span>▥</span> Instructor Intelligence</button>
       <button class="nav" data-view="experience" type="button"><span>✧</span> Experience the Lab</button>
+      <button class="nav" data-view="builder" type="button"><span>✎</span> Rubric Pack Builder</button>
       <button class="nav" data-view="research" type="button"><span>◈</span> Research &amp; Methods</button>
     </nav>
     <div class="sidebar-foot"><div class="status-dot"></div> Synthetic demonstration<br><span>Local browser interaction</span></div>
@@ -36,13 +38,109 @@
     </section>
     <section id="journey" class="view"><div class="viewintro"><span class="chip violet">Illustrative, manually constructed</span><p>Follow one fictional student's pathway from an observed-style gap to a separate practice response. The trajectory is not linked to V9 model output or actual student learning.</p></div><div class="panel"><div class="splithead"><div><label for="journeySelect">Select fictional student</label><select id="journeySelect"></select></div><div id="journeyPill" class="pill"></div></div><div id="journeyContent"></div></div><div class="panel"><h2>Actual V9 AI feedback record</h2><p class="muted">Separately inspect the original generated text and final validated feedback for the same fictional ID. This is a different experiment from the illustrated trajectory.</p><div id="journeyFeedback"></div></div></section>
     <section id="instructor" class="view"><div class="viewintro"><span class="chip teal">V9 evidence review</span><p>Filter feedback records, inspect contradictions, and review which competencies need stronger validation. This view does not evaluate real students.</p></div><div class="kpis" id="instructorKpis"></div><div class="panel"><div class="filterbar"><div><label for="filterCompetency">Competency</label><select id="filterCompetency"><option value="all">All competencies</option><option value="problem">Problem framing</option><option value="communication">README communication</option><option value="ai_use">Responsible AI use</option></select></div><div><label for="filterStatus">Validation decision</label><select id="filterStatus"><option value="all">All decisions</option><option value="accepted">Accepted</option><option value="rejected">Rejected</option></select></div><div><label for="filterSearch">Find student</label><input id="filterSearch" placeholder="e.g. S01" autocomplete="off"></div></div><div class="tablewrap"><table><thead><tr><th>Student</th><th>Competency</th><th>Validation</th><th>Reason</th><th>Review</th></tr></thead><tbody id="recordTable"></tbody></table></div><p class="muted" id="filterCount"></p></div><div class="panel"><h2>Instructor interpretation</h2><div id="recommendations" class="recommendations"></div></div></section>
-    <section id="experience" class="view"><div class="viewintro"><span class="chip violet">Interactive browser practice</span><p>Experience the instructional loop with a fictional scenario. This uses deterministic practice checks and approved explanations, not live AI inference or official grading.</p></div><div class="two-cols"><article class="panel"><h2>1. Select a competency</h2><label for="practiceCompetency">Learning target</label><select id="practiceCompetency"><option value="problem">Problem framing</option><option value="communication">README communication</option><option value="ai_use">Responsible AI use</option></select><h3>Scenario</h3><div class="scenario" id="practiceScenario"></div><h3>2. Submit your answer</h3><label for="practiceAnswer">Your response</label><textarea id="practiceAnswer" placeholder="Write your independent response here..."></textarea><button type="button" id="practiceCheck" class="primary">Check practice evidence →</button><button type="button" id="practiceReset" class="outline">Reset</button><p class="muted" id="practiceMessage" role="status" aria-live="polite"></p></article><article class="panel"><h2>3. Targeted instructional support</h2><div id="practiceResult" class="empty-state">Complete a practice response to see which observable elements were detected and what to improve.</div><h3>4. New transfer scenario</h3><div class="scenario" id="transferScenario"></div><label for="transferAnswer">Apply the same competency in a different context</label><textarea id="transferAnswer" placeholder="Try the new scenario..."></textarea><button type="button" id="transferCheck" class="primary">Check transfer evidence →</button><p id="transferResult" role="status" aria-live="polite" class="muted"></p></article></div></section>
-    <section id="research" class="view"><div class="viewintro"><span class="chip blue">Methods &amp; transparency</span><p>What has been implemented, what has been measured, and what remains to be validated.</p></div><div class="three-cols"><article class="panel"><div class="big-number" id="researchCases">—</div><h3>V9 feedback cases</h3><p>Precomputed Qwen outputs across three repeated synthetic competency patterns.</p></article><article class="panel"><div class="big-number" id="researchJourneys">—</div><h3>Illustrative trajectories</h3><p>Manually constructed examples to demonstrate the user interface, not observed improvement.</p></article><article class="panel"><div class="big-number">0</div><h3>Real students</h3><p>No protected education records, real-student assessments, or empirical learning outcomes are included.</p></article></div><div class="panel"><h2>Evidence provenance</h2><div class="method-grid"><div><h3>Model-generated</h3><p>V9 raw instructional feedback generated with a local Qwen model on GitHub Actions. Some outputs were rejected by contradiction, placeholder, or constraint checks. Raw model text is unchanged; rejected cases show the approved fallback.</p></div><div><h3>Deterministic</h3><p>Observable evidence checks, validation flags, approved fallback instruction, and browser-only practice scoring.</p></div><div><h3>Instructor-authored / illustrative</h3><p>Competency definitions, approved examples, transfer tasks, and fictional learning trajectories.</p></div></div></div><div class="panel"><h2>Research roadmap</h2><ol class="roadmap"><li><strong>Independent instructor review</strong><span>Rate accepted and rejected feedback for accuracy, relevance, and actionability.</span></li><li><strong>Diverse synthetic challenge set</strong><span>Run the 20 varied project statements through the same AI and validation pipeline.</span></li><li><strong>Secure student pilot</strong><span>Use institution-approved authentication and data storage, not a public GitHub repository.</span></li><li><strong>Learning evaluation</strong><span>Compare instructional conditions with unseen transfer items and delayed reassessment.</span></li></ol></div></section>
-    <footer>Learning Intervention Lab 3.0 · Research demonstration · No external APIs or personal data collection</footer>
+    <section id="experience" class="view">
+      <div class="viewintro"><span class="chip violet">Interactive browser practice</span><p>Pick a rubric pack or load your own. The lab checks every criterion in this browser, then coaches the single highest-leverage gap. A criterion is mastered only after the transfer scenario. Optional AI stays off until you point this tab at a free local endpoint. This is practice feedback, not a grade or a measure of learning gains.</p></div>
+      <div class="rp-toolbar">
+        <div><label for="packSelect">Rubric pack</label><select id="packSelect"></select></div>
+        <div><label for="packUpload">Load a custom pack</label><input id="packUpload" type="file" accept="application/json,.json"></div>
+        <div class="rp-actions"><button type="button" id="aiSettingsOpen" class="outline">AI Evaluator (Free / Local)</button><button type="button" id="practiceReset" class="outline">Reset progress</button></div>
+      </div>
+      <p id="packBlurb" class="muted">Loading rubric packs…</p>
+      <div class="two-cols">
+        <article class="panel">
+          <h2>1. Original scenario</h2>
+          <div class="scenario" id="practiceScenario"></div>
+          <label for="practiceAnswer">Your response</label>
+          <textarea id="practiceAnswer" placeholder="Write your independent response here..."></textarea>
+          <button type="button" id="practiceCheck" class="primary">Check practice evidence</button>
+          <p class="muted" id="practiceMessage" role="status" aria-live="polite"></p>
+        </article>
+        <article class="panel">
+          <h2>2. Evidence and one next gap</h2>
+          <div id="practiceResult" class="empty-state" tabindex="-1">Submit a response to see matched evidence and coaching for one gap.</div>
+          <h3>Mastery on this device</h3>
+          <div id="masteryList"></div>
+          <h3>3. Transfer scenario</h3>
+          <p id="transferLock" class="muted">The transfer scenario stays locked until every criterion scores 4 on the original prompt.</p>
+          <div id="transferBlock" hidden>
+            <div class="scenario" id="transferScenario"></div>
+            <label for="transferAnswer">Apply the same rubric in this new context</label>
+            <textarea id="transferAnswer" placeholder="Write a fresh response for this new context."></textarea>
+            <button type="button" id="transferCheck" class="primary">Check transfer evidence</button>
+          </div>
+          <p id="transferResult" role="status" aria-live="polite" class="muted"></p>
+          <button type="button" id="revealExemplar" class="outline" hidden>Reveal strong anchor exemplar</button>
+          <div id="exemplarBox" hidden></div>
+          <div class="rp-actions"><button type="button" id="exportCsv" class="outline">Download CSV</button><button type="button" id="exportText" class="outline">Download text receipt</button></div>
+        </article>
+      </div>
+    </section>
+    <section id="builder" class="view">
+      <div class="viewintro"><span class="chip teal">Instructor tool, still in the browser</span><p>Load a shipped pack, paste JSON, or edit the form. Nothing is uploaded. Test the pack in the practice lab, or download it to share. The field guide is <a href="data/rubric_packs/SCHEMA.md">Rubric Pack schema</a>.</p></div>
+      <div class="panel">
+        <div class="rp-toolbar">
+          <div><label for="builderTemplate">Start from a pack</label><select id="builderTemplate"></select></div>
+          <div><label for="builderUpload">Upload JSON</label><input id="builderUpload" type="file" accept="application/json,.json"></div>
+        </div>
+        <label for="canvasSource">Canvas rubric and assignment prompt</label>
+        <textarea id="canvasSource" placeholder="Paste a Canvas rubric and the assignment prompt. Copy Free-AI Prompt wraps them for any free model."></textarea>
+        <div class="rp-actions"><button type="button" id="copyPrompt" class="primary">Copy Free-AI Prompt</button></div>
+        <label for="freePromptOut">Prompt to paste into a free AI tool</label>
+        <textarea id="freePromptOut" readonly></textarea>
+        <label for="pasteJson">Paste Rubric Pack JSON</label>
+        <textarea id="pasteJson" placeholder="Paste the JSON a free model returns."></textarea>
+        <div class="rp-actions"><button type="button" id="applyJson" class="outline">Apply JSON to the form</button></div>
+      </div>
+      <div class="panel">
+        <h2>Pack</h2>
+        <div class="builder-grid">
+          <div><label for="packId">Id</label><input id="packId" autocomplete="off"></div>
+          <div><label for="packTitle">Title</label><input id="packTitle" autocomplete="off"></div>
+          <div><label for="packDomain">Domain</label><input id="packDomain" autocomplete="off"></div>
+          <div><label for="packVersion">Version</label><input id="packVersion" autocomplete="off"></div>
+        </div>
+        <label for="packDescription">Description</label><textarea id="packDescription"></textarea>
+        <label for="initialPrompt">Original prompt</label><textarea id="initialPrompt"></textarea>
+        <label for="transferPrompt">Transfer prompt</label><textarea id="transferPrompt"></textarea>
+        <div class="builder-grid">
+          <div><label for="exemplar0">Weak exemplar (0)</label><textarea id="exemplar0"></textarea></div>
+          <div><label for="exemplar2">Partial exemplar (2)</label><textarea id="exemplar2"></textarea></div>
+          <div><label for="exemplar4">Strong exemplar (4)</label><textarea id="exemplar4"></textarea></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="splithead"><h2>Criteria</h2><button type="button" id="addCriterion" class="outline">Add criterion</button></div>
+        <div id="builderCriteria"></div>
+      </div>
+      <div class="panel">
+        <h2>Schema check</h2>
+        <ul id="builderErrors"></ul>
+        <p id="builderStatus" class="muted" role="status" aria-live="polite"></p>
+        <div class="rp-actions"><button type="button" id="downloadPack" class="outline">Download JSON</button><button type="button" id="testPack" class="primary">Test in Practice Lab</button></div>
+      </div>
+    </section>
+    <section id="research" class="view"><div class="viewintro"><span class="chip blue">Methods &amp; transparency</span><p>What has been implemented, what has been measured, and what remains to be validated.</p></div><div class="three-cols"><article class="panel"><div class="big-number" id="researchCases">—</div><h3>V9 feedback cases</h3><p>Precomputed Qwen outputs across three repeated synthetic competency patterns.</p></article><article class="panel"><div class="big-number" id="researchJourneys">—</div><h3>Illustrative trajectories</h3><p>Manually constructed examples to demonstrate the user interface, not observed improvement.</p></article><article class="panel"><div class="big-number">0</div><h3>Real students</h3><p>No protected education records, real-student assessments, or empirical learning outcomes are included.</p></article></div><div class="panel"><h2>Evidence provenance</h2><div class="method-grid"><div><h3>Model-generated</h3><p>V9 raw instructional feedback generated with a local Qwen model on GitHub Actions. Some outputs were rejected by contradiction, placeholder, or constraint checks. Raw model text is unchanged; rejected cases show the approved fallback.</p></div><div><h3>Deterministic</h3><p>Observable evidence checks, validation flags, approved fallback instruction, and browser-only rubric-pack scoring. Optional AI coaching stays off unless this browser is pointed at a local or free endpoint, and rejected model text is discarded.</p></div><div><h3>Instructor-authored / illustrative</h3><p>Competency definitions, approved examples, transfer tasks, and fictional learning trajectories.</p></div></div></div><div class="panel"><h2>Research roadmap</h2><ol class="roadmap"><li><strong>Independent instructor review</strong><span>Rate accepted and rejected feedback for accuracy, relevance, and actionability.</span></li><li><strong>Diverse synthetic challenge set</strong><span>Run the 20 varied project statements through the same AI and validation pipeline.</span></li><li><strong>Secure student pilot</strong><span>Use institution-approved authentication and data storage, not a public GitHub repository.</span></li><li><strong>Learning evaluation</strong><span>Compare instructional conditions with unseen transfer items and delayed reassessment.</span></li></ol></div></section>
+    
+    <dialog id="aiDialog" aria-labelledby="aiDialogTitle">
+      <h2 id="aiDialogTitle">AI Evaluator (Free / Local)</h2>
+      <p>Off by default. The site does not call a model until you enable this and save a base URL. The optional API key stays in this tab's session storage and is sent only to that URL.</p>
+      <div class="rp-check"><input id="aiEnabled" type="checkbox"> <label for="aiEnabled">Enable optional AI coaching</label></div>
+      <label for="aiBase">Base URL</label>
+      <input id="aiBase" type="url" inputmode="url" placeholder="http://127.0.0.1:8787/v1" autocomplete="off">
+      <label for="aiModel">Model name</label>
+      <input id="aiModel" placeholder="qwen2.5:7b" autocomplete="off">
+      <label for="aiKey">API key (optional)</label>
+      <input id="aiKey" type="password" autocomplete="off">
+      <p id="aiStatus" class="muted" role="status"></p>
+      <div class="rp-actions"><button type="button" id="aiSave" class="primary">Save in this tab</button><button type="button" id="aiForget" class="outline">Forget key</button><button type="button" id="aiClose" class="outline">Close</button></div>
+    </dialog>
+    <footer>Learning Intervention Lab 3.0 · Research demonstration · Optional AI calls only an endpoint you configure in this browser · No personal data collection by this site</footer>
   </main>
 </div>
+<script src="rubric_engine.js"></script>
 <script src="practice-check.js"></script>
 <script src="app.js"></script>
+<script src="rubric_lab.js"></script>
 <script src="lab3-link.js"></script>
 </body>
 </html>

@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "id": "readme-communication",
+  "title": "Communication / README",
+  "domain": "computing-education",
+  "version": "1.0.0",
+  "description": "Reproducible opening instructions name the scenario file, the application, and a concrete first action. The transfer scenario uses a different filename.",
+  "initial_prompt": "A shift planner is saved as shifts.xlsx. Explain how a new user opens it and what they do first.",
+  "transfer_prompt": "An attendance workbook is saved as attendance.xlsx. Write reproducible opening instructions.",
+  "criteria": [
+    {
+      "id": "correct_file",
+      "name": "Correct file",
+      "description": "Names the workbook in this scenario, not a generic file.",
+      "levels": {
+        "0": "No file is named, or the instruction says not to open it.",
+        "2": "A file or workbook is mentioned without the scenario filename.",
+        "4": "The filename for this scenario is included and not negated."
+      },
+      "required_signals": [
+        {
+          "id": "file_mention",
+          "label": "File mention",
+          "kind": "regex",
+          "pattern": "\\b(?:xlsx|workbook|spreadsheet|file)\\b"
+        },
+        {
+          "id": "exact_file",
+          "label": "Scenario filename",
+          "kind": "keyword",
+          "pattern": "shifts.xlsx",
+          "transfer_pattern": "attendance.xlsx"
+        }
+      ],
+      "anti_patterns": [],
+      "worked_micro_example": "Open roster.xlsx so the next volunteer can find the real workbook.",
+      "guiding_question": "What is the exact filename a new reader should open?",
+      "revision_nudge": "Include the exact filename from this scenario. A generic mention of a file or spreadsheet is only a start.",
+      "fallback_feedback": "Name the workbook given in the scenario. Saying not to open it, or naming a different file, does not meet this criterion."
+    },
+    {
+      "id": "application",
+      "name": "Application",
+      "description": "Names the program used to open the workbook.",
+      "levels": {
+        "0": "No program is named, or the program is negated.",
+        "2": "A generic program or app is mentioned without a specific application.",
+        "4": "A specific spreadsheet application is named and not negated."
+      },
+      "required_signals": [
+        {
+          "id": "tool_hint",
+          "label": "Program mention",
+          "kind": "regex",
+          "pattern": "\\b(?:microsoft\\s+excel|excel|libreoffice|google\\s+sheets?|spreadsheet(?:\\s+app)?|apple\\s+numbers)\\b|\\b(?:in|using|with|via|use)\\s+numbers\\b|\\b(?:application|program|software|app)\\b"
+        },
+        {
+          "id": "named_tool",
+          "label": "Named application",
+          "kind": "regex",
+          "pattern": "\\b(?:microsoft\\s+excel|excel|libreoffice|google\\s+sheets?|spreadsheet(?:\\s+app)?|apple\\s+numbers)\\b|\\b(?:in|using|with|via|use)\\s+numbers\\b"
+        }
+      ],
+      "anti_patterns": [],
+      "worked_micro_example": "A garden club opens its roster in LibreOffice before editing anything.",
+      "guiding_question": "Which program should the reader use to open the file?",
+      "revision_nudge": "Name the spreadsheet program that opens the file. A generic word such as program is not yet specific.",
+      "fallback_feedback": "Name the application that opens the workbook, such as a spreadsheet program you actually want the reader to use. A negated instruction does not count."
+    },
+    {
+      "id": "first_action",
+      "name": "First action",
+      "description": "Gives one reproducible first action and the place in the workbook where it happens.",
+      "levels": {
+        "0": "No first action is described.",
+        "2": "An action word or a destination is present, but not both.",
+        "4": "An action and its sheet, cell, or field are both stated."
+      },
+      "required_signals": [
+        {
+          "id": "action_verb",
+          "label": "Action",
+          "kind": "regex",
+          "pattern": "\\b(?:first|select|enter|choose|click|navigate|type|tap)\\b"
+        },
+        {
+          "id": "action_target",
+          "label": "Action target",
+          "kind": "regex",
+          "pattern": "\\b(?:sheet|tab|date|cell|schedule|attendance|input)\\b"
+        }
+      ],
+      "anti_patterns": [
+        {
+          "id": "figure_it_out",
+          "label": "Figure it out",
+          "kind": "keyword",
+          "pattern": "figure it out",
+          "invalidates": "*"
+        }
+      ],
+      "worked_micro_example": "Open roster.xlsx in LibreOffice. Then select the Hours sheet and enter Monday.",
+      "guiding_question": "What should the reader do first, and where in the workbook?",
+      "revision_nudge": "Pair the reader action with the place in the workbook where that action happens. One of those pieces is still missing.",
+      "fallback_feedback": "State the first action and the sheet, cell, or field it touches. Telling the reader to figure it out does not count."
+    }
+  ],
+  "exemplars": {
+    "0": "Just guess and figure it out.",
+    "2": "Open shifts.xlsx and start using the workbook.",
+    "4": "Open shifts.xlsx in Excel. First select the Schedule sheet and enter the shift date."
+  },
+  "legacy": {
+    "key": "communication",
+    "signals": [
+      {
+        "label": "Correct file",
+        "criterion": "correct_file",
+        "signal": "exact_file"
+      },
+      {
+        "label": "Application",
+        "criterion": "application",
+        "signal": "named_tool"
+      },
+      {
+        "label": "First action",
+        "join": " … ",
+        "all": [
+          {
+            "criterion": "first_action",
+            "signal": "action_verb",
+            "skip_evidence": [
+              "first"
+            ]
+          },
+          {
+            "criterion": "first_action",
+            "signal": "action_target"
+          }
+        ]
+      }
+    ]
+  }
+}

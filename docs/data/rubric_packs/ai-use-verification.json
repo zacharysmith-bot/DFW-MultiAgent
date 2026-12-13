@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "id": "ai-use-verification",
+  "title": "AI Use and Verification",
+  "domain": "computing-education",
+  "version": "1.0.0",
+  "description": "An AI-use note names a real request, a human decision, and the concrete detail that was checked. A denied check does not count.",
+  "initial_prompt": "AI suggested a chart for a club budget report. Document the task and how you independently verified or revised it.",
+  "transfer_prompt": "AI suggested a summary table for an event report. Document the task and a concrete human check or change.",
+  "criteria": [
+    {
+      "id": "distinct_task",
+      "name": "Distinct task",
+      "description": "Identifies both the request to the model and the kind of product it returned.",
+      "levels": {
+        "0": "No AI task is described.",
+        "2": "The product or the request is mentioned, but not both.",
+        "4": "A request verb and a chart, table, graph, or report are both present."
+      },
+      "required_signals": [
+        {
+          "id": "task_verb",
+          "label": "Request",
+          "kind": "regex",
+          "pattern": "\\b(?:asked|requested|prompted|used)\\b|\\bai suggested\\b"
+        },
+        {
+          "id": "task_object",
+          "label": "AI product",
+          "kind": "regex",
+          "pattern": "\\b(?:charts?|tables?|graphs?|reports?)\\b"
+        }
+      ],
+      "anti_patterns": [],
+      "worked_micro_example": "I asked the model for a seating chart for a different club, then set that draft aside.",
+      "guiding_question": "What did you ask the model to produce?",
+      "revision_nudge": "State both the request you made and the kind of product the model returned. One of those pieces is still missing.",
+      "fallback_feedback": "Name the request and the product, such as a chart, table, graph, or report. A vague note that AI helped is not enough."
+    },
+    {
+      "id": "human_decision",
+      "name": "Human decision",
+      "description": "Records a human check, change, or rejection. A denied check does not count.",
+      "levels": {
+        "0": "No human decision is recorded, or the check is negated.",
+        "2": "A review is mentioned without a completed check, change, or rejection.",
+        "4": "A completed check, change, test, or rejection is stated and not negated."
+      },
+      "required_signals": [
+        {
+          "id": "decision_hint",
+          "label": "Review mention",
+          "kind": "regex",
+          "pattern": "\\b(?:checked|verified|compared|tested|changed|corrected|rejected|revised|check|verify|review|decide|decided|change|test|correct|reject|revise)\\b"
+        },
+        {
+          "id": "decision_verb",
+          "label": "Completed decision",
+          "kind": "regex",
+          "pattern": "\\b(?:checked|verified|compared|tested|changed|corrected|rejected|revised)\\b"
+        }
+      ],
+      "anti_patterns": [],
+      "worked_micro_example": "I tested the suggestion on paper and rejected the extra column.",
+      "guiding_question": "What did you yourself do with the model suggestion?",
+      "revision_nudge": "Record a completed human decision about the suggestion. Saying a review might happen later is only partial, and denying the check removes it.",
+      "fallback_feedback": "State what you checked, changed, tested, or rejected. Writing that you did not check does not earn this criterion."
+    },
+    {
+      "id": "concrete_check",
+      "name": "Concrete check",
+      "description": "Names the evidence that was inspected, such as data, a total, a label, or a spreadsheet.",
+      "levels": {
+        "0": "No concrete evidence is named, or it is negated.",
+        "2": "A generic note or file is mentioned without the inspected detail.",
+        "4": "A concrete detail from the work is named and not negated."
+      },
+      "required_signals": [
+        {
+          "id": "detail_hint",
+          "label": "Evidence mention",
+          "kind": "regex",
+          "pattern": "\\b(?:data|totals?|counts?|labels?|sources?|spreadsheets?|ax(?:is|es)|figures?)\\b|\\b(?:number|value|file|note|notes)\\b"
+        },
+        {
+          "id": "detail",
+          "label": "Inspected detail",
+          "kind": "regex",
+          "pattern": "\\b(?:data|totals?|counts?|labels?|sources?|spreadsheets?|ax(?:is|es)|figures?)\\b"
+        }
+      ],
+      "anti_patterns": [],
+      "worked_micro_example": "The seating draft was compared with the spreadsheet totals from last semester.",
+      "guiding_question": "Which concrete detail in the work did you inspect?",
+      "revision_nudge": "Name the piece of the work you inspected. A completed check still needs that concrete detail.",
+      "fallback_feedback": "Name the detail you inspected, such as a total, label, count, source, or spreadsheet entry. A negated detail does not count."
+    }
+  ],
+  "exemplars": {
+    "0": "The model handled the whole assignment.",
+    "2": "I asked AI for a chart for the report.",
+    "4": "I asked AI for a chart for the club budget report. I checked the totals against the spreadsheet and corrected the labels."
+  },
+  "legacy": {
+    "key": "ai_use",
+    "signals": [
+      {
+        "label": "AI task",
+        "join": " … ",
+        "all": [
+          {
+            "criterion": "distinct_task",
+            "signal": "task_verb"
+          },
+          {
+            "criterion": "distinct_task",
+            "signal": "task_object"
+          }
+        ]
+      },
+      {
+        "label": "Human decision",
+        "criterion": "human_decision",
+        "signal": "decision_verb"
+      },
+      {
+        "label": "Concrete check",
+        "criterion": "concrete_check",
+        "signal": "detail"
+      }
+    ]
+  }
+}

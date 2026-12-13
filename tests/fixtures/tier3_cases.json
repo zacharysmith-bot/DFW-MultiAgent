@@ -1,0 +1,109 @@
+[
+  {
+    "name": "valid_mixed",
+    "raw": {
+      "criteria": [
+        {"criterion_id": "specific_user", "met": true, "evidence_quote": "The treasurer", "missing_element": "", "coaching_question": "What limit applies here?"},
+        {"criterion_id": "measurable_constraint", "met": false, "evidence_quote": "", "missing_element": "No measured limit is stated.", "coaching_question": "What number limits the plan?"}
+      ]
+    },
+    "student_text": "The treasurer tracked $40.",
+    "criterion_ids": ["specific_user", "measurable_constraint"],
+    "exemplar_4": "The club treasurer must keep the spring event budget within two hundred fifty dollars before Friday arrives at the union.",
+    "ok": true,
+    "reason": ""
+  },
+  {
+    "name": "fenced_json",
+    "raw": "```json\n{\"criteria\":[{\"criterion_id\":\"specific_user\",\"met\":true,\"evidence_quote\":\"The treasurer\",\"missing_element\":\"\",\"coaching_question\":\"Noted.\"},{\"criterion_id\":\"measurable_constraint\",\"met\":true,\"evidence_quote\":\"$40\",\"missing_element\":\"\",\"coaching_question\":\"Noted.\"}]}\n```",
+    "student_text": "The treasurer tracked $40.",
+    "criterion_ids": ["specific_user", "measurable_constraint"],
+    "exemplar_4": "A completely different strong anchor that the model must not copy into feedback.",
+    "ok": true,
+    "reason": ""
+  },
+  {
+    "name": "invalid_json",
+    "raw": "not json at all",
+    "student_text": "The treasurer tracked $40.",
+    "criterion_ids": ["specific_user"],
+    "exemplar_4": "Strong anchor text for the leak check stays unused here.",
+    "ok": false,
+    "reason": "json_parse"
+  },
+  {
+    "name": "quote_missing_from_response",
+    "raw": {"criteria": [{"criterion_id": "specific_user", "met": true, "evidence_quote": "library coordinator", "missing_element": "", "coaching_question": "Who is involved?"}]},
+    "student_text": "The treasurer tracked $40.",
+    "criterion_ids": ["specific_user"],
+    "exemplar_4": "Strong anchor text for the leak check stays unused here.",
+    "ok": false,
+    "reason": "evidence_not_in_response"
+  },
+  {
+    "name": "quote_case_mismatch",
+    "raw": {"criteria": [{"criterion_id": "specific_user", "met": true, "evidence_quote": "The Treasurer", "missing_element": "", "coaching_question": "Who is involved?"}]},
+    "student_text": "The treasurer tracked $40.",
+    "criterion_ids": ["specific_user"],
+    "exemplar_4": "Strong anchor text for the leak check stays unused here.",
+    "ok": false,
+    "reason": "evidence_not_in_response"
+  },
+  {
+    "name": "placeholder_missing_element",
+    "raw": {"criteria": [{"criterion_id": "specific_user", "met": false, "evidence_quote": "", "missing_element": "(missing element)", "coaching_question": "Who is the specific user?"}]},
+    "student_text": "The treasurer tracked $40.",
+    "criterion_ids": ["specific_user"],
+    "exemplar_4": "Strong anchor text for the leak check stays unused here.",
+    "ok": false,
+    "reason": "placeholder"
+  },
+  {
+    "name": "placeholder_brackets",
+    "raw": {"criteria": [{"criterion_id": "specific_user", "met": false, "evidence_quote": "", "missing_element": "The role is absent.", "coaching_question": "Consider [...] and try again?"}]},
+    "student_text": "The treasurer tracked $40.",
+    "criterion_ids": ["specific_user"],
+    "exemplar_4": "Strong anchor text for the leak check stays unused here.",
+    "ok": false,
+    "reason": "placeholder"
+  },
+  {
+    "name": "answer_leak",
+    "raw": {"criteria": [{"criterion_id": "specific_user", "met": false, "evidence_quote": "", "missing_element": "The role is thin.", "coaching_question": "Look again: The club treasurer must keep the spring event budget within two hundred fifty dollars."}]},
+    "student_text": "Someone should help soon.",
+    "criterion_ids": ["specific_user"],
+    "exemplar_4": "The club treasurer must keep the spring event budget within two hundred fifty dollars before Friday arrives at the union.",
+    "ok": false,
+    "reason": "answer_leak"
+  },
+  {
+    "name": "duplicate_criterion",
+    "raw": {"criteria": [
+      {"criterion_id": "specific_user", "met": false, "evidence_quote": "", "missing_element": "The role is absent.", "coaching_question": "Who is the specific user?"},
+      {"criterion_id": "specific_user", "met": false, "evidence_quote": "", "missing_element": "The role is absent.", "coaching_question": "Who is the specific user?"}
+    ]},
+    "student_text": "Someone should help soon.",
+    "criterion_ids": ["specific_user", "measurable_constraint"],
+    "exemplar_4": "Strong anchor text for the leak check stays unused here.",
+    "ok": false,
+    "reason": "schema"
+  },
+  {
+    "name": "missing_criterion",
+    "raw": {"criteria": [{"criterion_id": "specific_user", "met": false, "evidence_quote": "", "missing_element": "The role is absent.", "coaching_question": "Who is the specific user?"}]},
+    "student_text": "Someone should help soon.",
+    "criterion_ids": ["specific_user", "measurable_constraint"],
+    "exemplar_4": "Strong anchor text for the leak check stays unused here.",
+    "ok": false,
+    "reason": "schema"
+  },
+  {
+    "name": "evidence_when_unmet",
+    "raw": {"criteria": [{"criterion_id": "specific_user", "met": false, "evidence_quote": "The treasurer", "missing_element": "The role is incomplete.", "coaching_question": "Who else is involved?"}]},
+    "student_text": "The treasurer tracked $40.",
+    "criterion_ids": ["specific_user"],
+    "exemplar_4": "Strong anchor text for the leak check stays unused here.",
+    "ok": false,
+    "reason": "schema"
+  }
+]

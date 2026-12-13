@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "id": "investment-memo",
+  "title": "Investment Memo",
+  "domain": "finance",
+  "version": "1.0.0",
+  "description": "A short applied-economics memo states a recommendation, a quantified risk, a falsifiable assumption, and a check of one figure. No lab code is specific to this domain.",
+  "initial_prompt": "A student investment club must decide whether to add a position in a broad U.S. equity index fund. Write a short memo with a clear recommendation, one quantified risk or valuation metric, a falsifiable assumption that would change the recommendation, and how you checked one figure.",
+  "transfer_prompt": "A city credit union is choosing between a 5-year certificate of deposit ladder and a short-term Treasury bill ladder for surplus cash. Write a memo with a recommendation, a quantified yield or risk comparison, a falsifiable assumption, and a check of one figure.",
+  "criteria": [
+    {
+      "id": "thesis",
+      "name": "Recommendation",
+      "description": "States a stance and the instrument this scenario is actually about.",
+      "levels": {
+        "0": "No recommendation or instrument is stated.",
+        "2": "A stance or an instrument is present, but not both.",
+        "4": "A clear stance and the scenario instrument are both stated."
+      },
+      "required_signals": [
+        {
+          "id": "stance",
+          "label": "Stance",
+          "kind": "keyword",
+          "pattern": "recommend|recommendation|buy|sell|hold|avoid|overweight|underweight|allocate|allocation"
+        },
+        {
+          "id": "instrument",
+          "label": "Instrument",
+          "kind": "regex",
+          "pattern": "\\b(?:index fund|equity|equities|etf|s&p|portfolio)\\b",
+          "transfer_pattern": "\\b(?:certificate|certificates|treasury|t-bill|t-bills|tbill|ladder|credit union)\\b"
+        }
+      ],
+      "anti_patterns": [],
+      "worked_micro_example": "A facilities board might write: we recommend delaying the forklift lease.",
+      "guiding_question": "What do you recommend, and for which instrument in this case?",
+      "revision_nudge": "Add the missing half of the thesis: either your stance or the instrument this scenario names. Do not copy an example from another setting.",
+      "fallback_feedback": "State a recommendation and name the instrument in this scenario. A general opinion about markets is not yet a memo thesis."
+    },
+    {
+      "id": "quantified_risk",
+      "name": "Quantified risk",
+      "description": "Ties a risk, yield, or valuation idea to a number and a unit. Guaranteed-return language fails the criterion.",
+      "levels": {
+        "0": "No risk idea is present, or the memo promises a guaranteed result.",
+        "2": "A risk or yield idea is named without a measured unit.",
+        "4": "A risk or yield idea is paired with a percent, basis-point, or similar measured unit."
+      },
+      "required_signals": [
+        {
+          "id": "risk_topic",
+          "label": "Risk topic",
+          "kind": "keyword",
+          "pattern": "risk|volatility|drawdown|yield|duration|expense|valuation|inflation|default|fee"
+        },
+        {
+          "id": "metric",
+          "label": "Measured unit",
+          "kind": "unit",
+          "pattern": "%|percent|basis points|bps"
+        }
+      ],
+      "anti_patterns": [
+        {
+          "id": "guaranteed",
+          "label": "Guaranteed result",
+          "kind": "keyword",
+          "pattern": "guaranteed",
+          "invalidates": "*"
+        },
+        {
+          "id": "no_risk",
+          "label": "No-risk claim",
+          "kind": "regex",
+          "pattern": "\\bno risk\\b",
+          "invalidates": "*"
+        }
+      ],
+      "worked_micro_example": "A bike-share reserve might cite a 9 percent rainy-week drop in rides as its risk figure.",
+      "guiding_question": "Which risk or yield are you measuring, and what is the number?",
+      "revision_nudge": "Attach a measured unit to the risk or yield you already named. A promise that nothing can go wrong cancels the criterion.",
+      "fallback_feedback": "Pair a risk, yield, or valuation idea with a number and a unit. Claims that results are guaranteed or that there is no risk do not pass."
+    },
+    {
+      "id": "falsifier",
+      "name": "Falsifiable assumption",
+      "description": "Names a condition and what would change the recommendation if that condition failed.",
+      "levels": {
+        "0": "No assumption or consequence is stated.",
+        "2": "A condition or a consequence is present, but not both.",
+        "4": "A condition and a change to the recommendation are both stated."
+      },
+      "required_signals": [
+        {
+          "id": "conditional",
+          "label": "Condition",
+          "kind": "keyword",
+          "pattern": "if|unless|assumption|assume|assuming|provided that"
+        },
+        {
+          "id": "consequence",
+          "label": "Consequence",
+          "kind": "keyword",
+          "pattern": "would change|change the recommendation|revisit|switch|exit|revise"
+        }
+      ],
+      "anti_patterns": [],
+      "worked_micro_example": "If the supplier bid rises, the facilities board would change the recommendation.",
+      "guiding_question": "What observable condition would make you change this recommendation?",
+      "revision_nudge": "Connect a condition to the change it would trigger. Either the if or the consequence is still missing.",
+      "fallback_feedback": "State an if or unless condition and what you would change, switch, or revisit. A hope that the thesis stays true is not a falsifier."
+    },
+    {
+      "id": "source_check",
+      "name": "Figure check",
+      "description": "Shows that one figure was checked against a named source.",
+      "levels": {
+        "0": "No check and no source are stated.",
+        "2": "A check or a source is mentioned, but not both.",
+        "4": "A check verb and a named source or as-of point are both present."
+      },
+      "required_signals": [
+        {
+          "id": "check_verb",
+          "label": "Check",
+          "kind": "keyword",
+          "pattern": "checked|verified|compared|sourced|looked up|confirmed"
+        },
+        {
+          "id": "source_name",
+          "label": "Source",
+          "kind": "keyword",
+          "pattern": "prospectus|fact sheet|factsheet|treasury.gov|federal reserve|morningstar|10-k|filing|as of|expense ratio"
+        }
+      ],
+      "anti_patterns": [],
+      "worked_micro_example": "The clerk checked the fee on the city fact sheet as of June.",
+      "guiding_question": "Which figure did you check, and where did you check it?",
+      "revision_nudge": "Add the missing half of the figure check: either what you did to verify it or the source you used.",
+      "fallback_feedback": "Say how you checked one figure and name the source or the as-of point. An unchecked number does not meet this criterion."
+    }
+  ],
+  "exemplars": {
+    "0": "I think stocks are a good idea because everyone is buying them and returns are guaranteed.",
+    "2": "I recommend holding the equity index fund. Market risk matters, but I am not giving a number yet.",
+    "4": "I recommend a 10% allocation to the equity index fund. The quantified risk I am using is a 20% historical drawdown and a 0.04% expense ratio. I checked the expense ratio in the fund prospectus as of March 2024. If that drawdown passed 35%, I would change the recommendation."
+  }
+}
