@@ -9,7 +9,7 @@
     "first_question": "A community clinic wants a scheduling tool. Identify a specific user and a measurable time, budget, or capacity limit, then connect them in one problem statement.",
     "first_response": "Build a better clinic app.",
     "transfer_question": "A community food pantry is designing a volunteer scheduler. Write a problem statement identifying a specific coordinator and a numeric weekly shift limit.",
-    "transfer_response": "Clinic receptionists must schedule 20 patient appointments per day within the available capacity.",
+    "transfer_response": "The food pantry coordinator must schedule no more than 8 volunteer shifts each week.",
     "latest_score": 4,
     "trajectory": "improved",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -24,7 +24,7 @@
     "first_question": "A volunteer shift planner is saved as shifts.xlsx. Write instructions naming the application and the first concrete action a new reader should take.",
     "first_response": "Open shifts.xlsx.",
     "transfer_question": "A community center stores attendance in attendance.xlsx. Write instructions naming the application and first action.",
-    "transfer_response": "Open shifts.xlsx in Excel. First select the Schedule sheet and enter the shift date.",
+    "transfer_response": "Open attendance.xlsx in Excel. First select the Attendance sheet and enter the date.",
     "latest_score": 4,
     "trajectory": "improved",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -39,7 +39,7 @@
     "first_question": "AI suggested a chart for a club budget report. Write a truthful AI-use entry describing the task and what you checked, changed, rejected, or kept.",
     "first_response": "Used AI.",
     "transfer_question": "AI proposed a summary table for an event report. Describe the specific task and a genuine check or correction.",
-    "transfer_response": "Asked AI to create a budget chart.",
+    "transfer_response": "Asked AI to propose a summary table for the event report.",
     "latest_score": 2,
     "trajectory": "improved",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -54,7 +54,7 @@
     "first_question": "A community clinic wants a scheduling tool. Identify a specific user and a measurable time, budget, or capacity limit, then connect them in one problem statement.",
     "first_response": "Clinic receptionists need a better scheduling tool.",
     "transfer_question": "A community food pantry is designing a volunteer scheduler. Write a problem statement identifying a specific coordinator and a numeric weekly shift limit.",
-    "transfer_response": "Clinic receptionists need a better scheduling tool.",
+    "transfer_response": "The food pantry coordinator needs a volunteer scheduler.",
     "latest_score": 2,
     "trajectory": "unchanged",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -69,7 +69,7 @@
     "first_question": "A volunteer shift planner is saved as shifts.xlsx. Write instructions naming the application and the first concrete action a new reader should take.",
     "first_response": "Open shifts.xlsx in Excel. First select the Schedule sheet and enter the shift date.",
     "transfer_question": "A community center stores attendance in attendance.xlsx. Write instructions naming the application and first action.",
-    "transfer_response": "Open shifts.xlsx in Excel. First select the Schedule sheet and enter the shift date.",
+    "transfer_response": "Open attendance.xlsx in Excel. First choose the Attendance tab and type the date.",
     "latest_score": 4,
     "trajectory": "unchanged",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -84,7 +84,7 @@
     "first_question": "AI suggested a chart for a club budget report. Write a truthful AI-use entry describing the task and what you checked, changed, rejected, or kept.",
     "first_response": "Used AI.",
     "transfer_question": "AI proposed a summary table for an event report. Describe the specific task and a genuine check or correction.",
-    "transfer_response": "Asked AI to propose a budget chart; checked totals against spreadsheet data and corrected the labels.",
+    "transfer_response": "Asked AI to draft a summary table for the event report; compared the counts with the signup sheet and corrected the labels.",
     "latest_score": 4,
     "trajectory": "improved",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -99,7 +99,7 @@
     "first_question": "A community clinic wants a scheduling tool. Identify a specific user and a measurable time, budget, or capacity limit, then connect them in one problem statement.",
     "first_response": "Clinic receptionists need a better scheduling tool.",
     "transfer_question": "A community food pantry is designing a volunteer scheduler. Write a problem statement identifying a specific coordinator and a numeric weekly shift limit.",
-    "transfer_response": "Clinic receptionists must schedule 20 patient appointments per day within the available capacity.",
+    "transfer_response": "A community food pantry coordinator can assign at most 12 volunteer shifts per week.",
     "latest_score": 4,
     "trajectory": "improved",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -114,7 +114,7 @@
     "first_question": "A volunteer shift planner is saved as shifts.xlsx. Write instructions naming the application and the first concrete action a new reader should take.",
     "first_response": "Open the file.",
     "transfer_question": "A community center stores attendance in attendance.xlsx. Write instructions naming the application and first action.",
-    "transfer_response": "Open shifts.xlsx.",
+    "transfer_response": "Open attendance.xlsx.",
     "latest_score": 2,
     "trajectory": "improved",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -129,7 +129,7 @@
     "first_question": "AI suggested a chart for a club budget report. Write a truthful AI-use entry describing the task and what you checked, changed, rejected, or kept.",
     "first_response": "Asked AI to create a budget chart.",
     "transfer_question": "AI proposed a summary table for an event report. Describe the specific task and a genuine check or correction.",
-    "transfer_response": "Asked AI to create a budget chart.",
+    "transfer_response": "Requested an AI summary table for the event report.",
     "latest_score": 2,
     "trajectory": "unchanged",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -144,7 +144,7 @@
     "first_question": "A community clinic wants a scheduling tool. Identify a specific user and a measurable time, budget, or capacity limit, then connect them in one problem statement.",
     "first_response": "Clinic receptionists must schedule 20 patient appointments per day within the available capacity.",
     "transfer_question": "A community food pantry is designing a volunteer scheduler. Write a problem statement identifying a specific coordinator and a numeric weekly shift limit.",
-    "transfer_response": "Clinic receptionists must schedule 20 patient appointments per day within the available capacity.",
+    "transfer_response": "The pantry coordinator needs the scheduler to cap weekly coverage at 10 volunteer shifts.",
     "latest_score": 4,
     "trajectory": "unchanged",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -159,7 +159,7 @@
     "first_question": "A volunteer shift planner is saved as shifts.xlsx. Write instructions naming the application and the first concrete action a new reader should take.",
     "first_response": "Open the file.",
     "transfer_question": "A community center stores attendance in attendance.xlsx. Write instructions naming the application and first action.",
-    "transfer_response": "Open shifts.xlsx in Excel. First select the Schedule sheet and enter the shift date.",
+    "transfer_response": "Open attendance.xlsx in Google Sheets. First navigate to the Attendance sheet and enter the session date.",
     "latest_score": 4,
     "trajectory": "improved",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -174,7 +174,7 @@
     "first_question": "AI suggested a chart for a club budget report. Write a truthful AI-use entry describing the task and what you checked, changed, rejected, or kept.",
     "first_response": "Asked AI to create a budget chart.",
     "transfer_question": "AI proposed a summary table for an event report. Describe the specific task and a genuine check or correction.",
-    "transfer_response": "Asked AI to propose a budget chart; checked totals against spreadsheet data and corrected the labels.",
+    "transfer_response": "Asked AI to propose a summary table for the event report; checked the totals against the registration list and kept the corrected table.",
     "latest_score": 4,
     "trajectory": "improved",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -189,7 +189,7 @@
     "first_question": "A community clinic wants a scheduling tool. Identify a specific user and a measurable time, budget, or capacity limit, then connect them in one problem statement.",
     "first_response": "Build a better clinic app.",
     "transfer_question": "A community food pantry is designing a volunteer scheduler. Write a problem statement identifying a specific coordinator and a numeric weekly shift limit.",
-    "transfer_response": "Clinic receptionists need a better scheduling tool.",
+    "transfer_response": "Weekly volunteer shifts should stay within a limit.",
     "latest_score": 2,
     "trajectory": "improved",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -204,7 +204,7 @@
     "first_question": "A volunteer shift planner is saved as shifts.xlsx. Write instructions naming the application and the first concrete action a new reader should take.",
     "first_response": "Open shifts.xlsx.",
     "transfer_question": "A community center stores attendance in attendance.xlsx. Write instructions naming the application and first action.",
-    "transfer_response": "Open shifts.xlsx.",
+    "transfer_response": "First select the Attendance sheet and enter the date.",
     "latest_score": 2,
     "trajectory": "unchanged",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -219,7 +219,7 @@
     "first_question": "AI suggested a chart for a club budget report. Write a truthful AI-use entry describing the task and what you checked, changed, rejected, or kept.",
     "first_response": "Asked AI to propose a budget chart; checked totals against spreadsheet data and corrected the labels.",
     "transfer_question": "AI proposed a summary table for an event report. Describe the specific task and a genuine check or correction.",
-    "transfer_response": "Asked AI to propose a budget chart; checked totals against spreadsheet data and corrected the labels.",
+    "transfer_response": "Asked AI for a summary table for the event report; verified the figures against the source spreadsheet and rejected an incorrect column.",
     "latest_score": 4,
     "trajectory": "unchanged",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -234,7 +234,7 @@
     "first_question": "A community clinic wants a scheduling tool. Identify a specific user and a measurable time, budget, or capacity limit, then connect them in one problem statement.",
     "first_response": "Build a better clinic app.",
     "transfer_question": "A community food pantry is designing a volunteer scheduler. Write a problem statement identifying a specific coordinator and a numeric weekly shift limit.",
-    "transfer_response": "Clinic receptionists must schedule 20 patient appointments per day within the available capacity.",
+    "transfer_response": "The food pantry coordinator must keep the weekly shift limit at 15 shifts.",
     "latest_score": 4,
     "trajectory": "improved",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -249,7 +249,7 @@
     "first_question": "A volunteer shift planner is saved as shifts.xlsx. Write instructions naming the application and the first concrete action a new reader should take.",
     "first_response": "Open shifts.xlsx.",
     "transfer_question": "A community center stores attendance in attendance.xlsx. Write instructions naming the application and first action.",
-    "transfer_response": "Open shifts.xlsx in Excel. First select the Schedule sheet and enter the shift date.",
+    "transfer_response": "Open attendance.xlsx in LibreOffice. First select the Attendance sheet and type the date.",
     "latest_score": 4,
     "trajectory": "improved",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -264,7 +264,7 @@
     "first_question": "AI suggested a chart for a club budget report. Write a truthful AI-use entry describing the task and what you checked, changed, rejected, or kept.",
     "first_response": "Used AI.",
     "transfer_question": "AI proposed a summary table for an event report. Describe the specific task and a genuine check or correction.",
-    "transfer_response": "Asked AI to create a budget chart.",
+    "transfer_response": "Asked AI to create a summary table for the event report.",
     "latest_score": 2,
     "trajectory": "improved",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -279,7 +279,7 @@
     "first_question": "A community clinic wants a scheduling tool. Identify a specific user and a measurable time, budget, or capacity limit, then connect them in one problem statement.",
     "first_response": "Clinic receptionists need a better scheduling tool.",
     "transfer_question": "A community food pantry is designing a volunteer scheduler. Write a problem statement identifying a specific coordinator and a numeric weekly shift limit.",
-    "transfer_response": "Clinic receptionists need a better scheduling tool.",
+    "transfer_response": "Six shifts a week would be easier to staff.",
     "latest_score": 2,
     "trajectory": "unchanged",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"
@@ -294,7 +294,7 @@
     "first_question": "A volunteer shift planner is saved as shifts.xlsx. Write instructions naming the application and the first concrete action a new reader should take.",
     "first_response": "Open shifts.xlsx in Excel. First select the Schedule sheet and enter the shift date.",
     "transfer_question": "A community center stores attendance in attendance.xlsx. Write instructions naming the application and first action.",
-    "transfer_response": "Open shifts.xlsx in Excel. First select the Schedule sheet and enter the shift date.",
+    "transfer_response": "Open attendance.xlsx in Excel. First click the Attendance tab and enter the date.",
     "latest_score": 4,
     "trajectory": "unchanged",
     "source": "Illustrative fictional journey, manually constructed for interface demonstration; not observed AI intervention results"

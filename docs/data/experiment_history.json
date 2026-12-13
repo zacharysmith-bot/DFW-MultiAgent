@@ -29,7 +29,7 @@
     "instructor_review_required": true,
     "synthetic": true,
     "approved_for_publication": true,
-    "research_note": "Automated validation results on fictional cases; not verified instructional accuracy or student learning gains.",
+    "research_note": "Automated validation results on fictional cases; not verified instructional accuracy or student learning gains. Stored raw model text was rechecked with the current validator and fallback wording now names the missing element. No new model inference was run.",
     "publication_note": "Manually approved for publication as synthetic experimental output; not instructor-rated feedback."
   }
 ]

@@ -20,3 +20,9 @@ jobs:
 
       - name: Test multi-agent workflow
         run: python -m unittest discover -s tests -v
+
+      - name: Test V9 validator
+        run: python -m unittest test_v9 -v
+
+      - name: Test practice checker
+        run: node tests/test_practice_check.js
