@@ -1,0 +1,95 @@
+{
+  "note": "Named conditions for a 16 GB RTX 5070 Ti. api ollama uses native /api/chat so num_ctx and think are honored. The OpenAI-compatible /v1 route ignores num_ctx. Thinking-off is a separate condition from thinking-on. samples stay 1 here; self-consistency is a separate command in experiments/README.md.",
+  "conditions": [
+    {
+      "name": "llama3.1-8b",
+      "model": "llama3.1:8b",
+      "api": "ollama",
+      "thinking": null,
+      "num_ctx": 8192,
+      "max_tokens": 1024,
+      "temperature": 0,
+      "structured": true,
+      "timeout": 180,
+      "samples": 1
+    },
+    {
+      "name": "qwen3.5-9b-off",
+      "model": "qwen3.5:9b",
+      "api": "ollama",
+      "thinking": false,
+      "num_ctx": 8192,
+      "max_tokens": 1024,
+      "temperature": 0,
+      "structured": true,
+      "timeout": 180,
+      "samples": 1,
+      "truncation_fallback": "none"
+    },
+    {
+      "name": "gemma4-12b-off",
+      "model": "gemma4:12b",
+      "api": "ollama",
+      "thinking": false,
+      "num_ctx": 8192,
+      "max_tokens": 1024,
+      "temperature": 0,
+      "structured": true,
+      "timeout": 180,
+      "samples": 1,
+      "truncation_fallback": "none"
+    },
+    {
+      "name": "gemma4-26b-off",
+      "model": "gemma4:26b-a4b-it-qat",
+      "api": "ollama",
+      "thinking": false,
+      "num_ctx": 8192,
+      "max_tokens": 1024,
+      "temperature": 0,
+      "structured": true,
+      "timeout": 300,
+      "samples": 1,
+      "truncation_fallback": "none"
+    },
+    {
+      "name": "qwen3.5-9b-on",
+      "model": "qwen3.5:9b",
+      "api": "ollama",
+      "thinking": true,
+      "num_ctx": 32768,
+      "max_tokens": 8192,
+      "temperature": 0,
+      "structured": true,
+      "timeout": 600,
+      "samples": 1,
+      "truncation_fallback": "thinking_off"
+    },
+    {
+      "name": "gemma4-12b-on",
+      "model": "gemma4:12b",
+      "api": "ollama",
+      "thinking": true,
+      "num_ctx": 32768,
+      "max_tokens": 8192,
+      "temperature": 0,
+      "structured": true,
+      "timeout": 600,
+      "samples": 1,
+      "truncation_fallback": "thinking_off"
+    },
+    {
+      "name": "gemma4-26b-on",
+      "model": "gemma4:26b-a4b-it-qat",
+      "api": "ollama",
+      "thinking": true,
+      "num_ctx": 16384,
+      "max_tokens": 8192,
+      "temperature": 0,
+      "structured": true,
+      "timeout": 900,
+      "samples": 1,
+      "truncation_fallback": "thinking_off"
+    }
+  ]
+}

@@ -46,7 +46,9 @@
     }
     rows.forEach(function (row) {
       var block = node('div');
-      block.append(node('h3', '', row.model || 'model'));
+      var title = row.model || 'model';
+      if (row.condition && row.condition !== row.model) title += ' · ' + row.condition;
+      block.append(node('h3', '', title));
       fields.forEach(function (field) {
         var line = node('div', 'metric-row');
         line.append(node('span', '', field.label), node('strong', '', field.format(row[field.key])));
@@ -75,24 +77,40 @@
     }
     empty.hidden = true;
     if (warning) warning.textContent = summary.warning || summary.loop && summary.loop.reading || '';
+    if (summary.prompt_version || (summary.conditions && summary.conditions.length) || summary.validator_note) {
+      var protocol = node('article', 'result-card');
+      protocol.append(node('h2', '', 'Conditions'));
+      if (summary.prompt_version) protocol.append(node('p', 'muted', 'Prompt version ' + summary.prompt_version));
+      (summary.conditions || []).forEach(function (row) {
+        var thinking = row.thinking === true ? 'thinking on' : row.thinking === false ? 'thinking off' : 'thinking unset';
+        var bits = [row.name || row.model, row.model, thinking, row.transport || '', row.num_ctx ? 'num_ctx ' + row.num_ctx : '', row.max_tokens ? 'max_tokens ' + row.max_tokens : '', 'temperature ' + row.temperature];
+        protocol.append(node('p', 'muted', bits.filter(function (bit) { return bit !== undefined && bit !== null && bit !== ''; }).join(' · ')));
+      });
+      if (summary.validator_note) protocol.append(node('p', '', summary.validator_note));
+      body.append(protocol);
+    }
     var grid = node('div', 'result-grid');
     grid.append(card('Scoring agreement', (summary.scoring && summary.scoring.rows) || [], [
       {key: 'exact_agreement', label: 'Exact agreement', format: percent, bar: true},
       {key: 'within_one_agreement', label: 'Within one level', format: percent, bar: true},
       {key: 'quadratic_weighted_kappa', label: 'Quadratic weighted kappa', format: textValue},
       {key: 'quote_validity', label: 'Quote validity', format: percent, bar: true},
+      {key: 'quote_validity_level_gt0', label: 'Quote validity, levels 2 and 4', format: percent, bar: true},
       {key: 'json_validity', label: 'JSON validity', format: percent, bar: true},
+      {key: 'truncation_rate', label: 'Truncation', format: percent, bar: true},
       {key: 'n', label: 'Items', format: textValue}
     ]));
     grid.append(card('False accepts and abstention', (summary.verification && summary.verification.rows) || [], [
       {key: 'false_accept_rate', label: 'False-accept rate', format: percent, bar: true},
       {key: 'abstention_rate', label: 'Abstention rate', format: percent, bar: true},
       {key: 'recall_correct', label: 'Recall on correct', format: percent, bar: true},
+      {key: 'truncation_rate', label: 'Truncation', format: percent, bar: true},
       {key: 'n', label: 'Items', format: textValue}
     ]));
     grid.append(card('Feedback checks', (summary.feedback && summary.feedback.rows) || [], [
       {key: 'valid_output_rate', label: 'Valid output', format: percent, bar: true},
       {key: 'fallback_rate', label: 'Fallback', format: percent, bar: true},
+      {key: 'truncation_rate', label: 'Truncation', format: percent, bar: true},
       {key: 'n', label: 'Items', format: textValue}
     ]));
     grid.append(card('Simulated loop', (summary.loop && summary.loop.rows) || [], [

@@ -13,6 +13,27 @@ ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "docs" / "data" / "free_ai"
 
 
+def _require(summary: dict) -> None:
+    """A published page has to show the protocol, not a bare score."""
+    if "conditions" not in summary or "prompt_version" not in summary:
+        raise SystemExit("Refusing to publish a summary that does not record conditions and the prompt version")
+    for row in (summary.get("scoring") or {}).get("rows") or []:
+        for key in ("truncation_rate", "quote_validity_level_gt0"):
+            if key not in row:
+                raise SystemExit("Refusing to publish scoring without " + key)
+    for row in (summary.get("feedback") or {}).get("rows") or []:
+        if "truncation_rate" not in row:
+            raise SystemExit("Refusing to publish feedback without truncation_rate")
+    for row in (summary.get("verification") or {}).get("rows") or []:
+        needed = ["false_accept_rate", "abstention_rate"]
+        ensemble = str(row.get("condition")) == "ensemble" or str(row.get("model") or "").startswith("ensemble:")
+        if not ensemble:
+            needed.append("truncation_rate")
+        for key in needed:
+            if key not in row:
+                raise SystemExit("Refusing to publish verification without " + key)
+
+
 def publish(run_dir: Path, dest: Path = DEST) -> Path:
     summary_path = run_dir / "summary.json"
     markdown_path = run_dir / "summary.md"
@@ -23,6 +44,7 @@ def publish(run_dir: Path, dest: Path = DEST) -> Path:
         raise SystemExit("Refusing to publish a test fixture as a real result")
     if summary.get("status") != "complete":
         raise SystemExit("Refusing to publish a summary whose status is not complete")
+    _require(summary)
     dest.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(summary_path, dest / "summary.json")
     shutil.copyfile(markdown_path, dest / "summary.md")

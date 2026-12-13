@@ -1,0 +1,3 @@
+# Keep text files as LF so the held-out manifest hash matches on Windows
+# when core.autocrlf=true would otherwise rewrite JSON to CRLF.
+* text=auto eol=lf

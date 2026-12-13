@@ -3,7 +3,7 @@ import json
 import pathlib
 import unittest
 
-from experiments.freeze_heldout import differences
+from experiments.freeze_heldout import content_digest, differences
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 HELDOUT = ROOT / "benchmarks" / "heldout_v1"
@@ -14,6 +14,11 @@ class HeldoutFreezeTest(unittest.TestCase):
     def test_manifest_matches_the_labeled_files(self):
         problems = differences()
         self.assertEqual(problems, [], "\n".join(problems))
+
+    def test_crlf_hashes_like_lf(self):
+        sample = b'{"labels_status": "draft"}\n'
+        self.assertEqual(content_digest(sample), content_digest(sample.replace(b"\n", b"\r\n")))
+        self.assertEqual(content_digest(sample), content_digest(sample.replace(b"\n", b"\r")))
 
     def test_draft_status_and_minimum_size(self):
         responses = json.loads((HELDOUT / "responses.json").read_text(encoding="utf-8"))
