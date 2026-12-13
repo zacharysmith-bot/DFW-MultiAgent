@@ -1,25 +1,28 @@
-# Learning Intervention Lab 4.2: Structured Output Reliability
+# Learning Intervention Lab 4.3: Autonomous Formative Controller
 
-**Additive pilot. No existing repository files are replaced.**
+An **additive**, bounded autonomous instructional-cycle experiment. The instructor defines approved concepts, transfer questions, and escalation thresholds; the controller advances without per-step instructor approval. All five cases are fictional.
 
 ## Install
-Copy only these files to the same relative paths in your existing repository:
-- `contract_ai_v42.py` (root)
-- `tests/test_v42.py`
-- `.github/workflows/contract-ai-v42.yml`
+Add only:
+- `autonomous_controller.py` at repository root
+- `data/autonomous_students.json`
+- `tests/test_autonomous.py`
+- `.github/workflows/autonomous-pilot.yml`
 
-The workflow reuses the existing `evidence_contracts.py`, `data/nine_case_pilot.json`, and `requirements.txt`. Do not replace your current dashboards, Rubric Pack Builder, Feedback Repair Agent, or experiment history.
-
-## What changed
-1. Qwen generates **student-facing prose only**.
-2. Qwen separately extracts structured evidence claims from that prose.
-3. Python safely normalizes case/whitespace for assertion values and accepts a single claim object as a list.
-4. Descriptive assertions are **never guessed** into demonstrated/missing/uncertain.
-5. Failed extraction gets one focused retry. Both raw attempts and validation errors remain in the output.
-6. Every output is flagged for instructor review. No automatic publication or student delivery.
+No existing repository files, dashboards, Rubric Pack Builder, or Qwen workflows are replaced.
 
 ## Run
-GitHub **Actions → Learning Lab - Structured Output V4.2 → Run workflow**. Download `structured-output-v42-results`, containing `records.json` and `summary.json`.
+GitHub Actions → **Learning Lab - Autonomous Formative Pilot** → Run workflow. Download `autonomous-formative-pilot`, containing `autonomous_records.json` and `summary.json`.
 
-## Research boundaries
-This is a feasibility test using nine fictional cases. Passing claim validation only demonstrates consistency with supplied contract statuses; it does not validate the accuracy of the free-text explanation or establish learning gains. Live Qwen inference is not tested in this package environment. The first GitHub run is the integration test.
+## Operational behavior
+- Up to three formative attempts per competency.
+- Two approved transfer scenarios alternate across attempts.
+- Optional AI instructional candidates may be generated, checked, and logged. The synthetic pilot delivers only the **instructor-authored approved explanation**, because regex gates cannot certify AI prose accuracy.
+- Known contradictory AI text is rejected; fallback instruction is delivered automatically.
+- Provisional evidence advances the fictional student; persistent failure creates an instructor exception.
+- Every decision is logged; no routine instructor approval is required.
+
+## Critical limitations
+The default GitHub workflow is **deterministic** and does **not** invoke Qwen. It tests the autonomous state machine and safe fallback behavior. The simple keyword-based reassessment checks are not validated scoring instruments, and the synthetic responses are fabricated. This is not a production student-facing service, a secure persistent learner record, or a system for unsupervised official grading.
+
+Next, integrate the controller with the existing V4.2 Qwen pipeline behind independently validated concept-specific gates and a secure, persistent student interface. Do not silently treat model output as verified instruction.
