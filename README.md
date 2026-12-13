@@ -1,35 +1,29 @@
-# Learning Intervention Lab 4.7: Structured Concept Verification
+# Learning Intervention Lab 4.8: Independent Semantic Entailment
 
-**Additive, isolated Qwen benchmark.** This release does not overwrite existing Learning Intervention Lab agents, the Rubric Pack Builder, dashboard, datasets, or workflows.
+**Isolated, additive experiment.** No existing Python modules, dashboard, workflows, or published results are overwritten.
 
 ## Purpose
-The V4.6 verifier classified 74/75 frozen explanations as ambiguous. V4.7 tests a different architecture: Qwen extracts a canonical conceptual relationship **and an exact supporting passage** from each explanation. Python verifies that the relationship is one of the approved values and that the cited passage occurs in the original text. Unsupported, malformed, or ungrounded outputs abstain.
+The V4.7 Qwen concept extractor falsely accepted 13 of 30 incorrect explanations. V4.8 adds a *separate* NLI classifier (`cross-encoder/nli-deberta-v3-small`) that tests each original explanation against two opposing instructor-authored hypotheses. A confident decision requires entailment of one hypothesis and contradiction of its opposite. Otherwise it abstains.
 
-## Install
-Copy these four new files into your repository at their corresponding paths:
+This is **independent model inference**, not another prompt to the same Qwen model. The module also provides `decide()` to abstain when the NLI result and a separately grounded V4.7 extraction disagree. The benchmark runner evaluates NLI alone so we can isolate its value before integrating the two systems.
 
-- `structured_verifier_v47.py` (root)
-- `run_v47.py` (root)
-- `tests/test_v47.py`
-- `.github/workflows/structured-concept-v47.yml`
+## Add files
+- `semantic_entailment_v48.py` at repository root
+- `run_v48.py` at repository root
+- `tests/test_v48.py`
+- `.github/workflows/semantic-entailment-v48.yml`
 
-The package also contains `data/challenge_75.json`, a copy of the **unchanged frozen challenge dataset**. If the dataset already exists in your repository, keep the existing file rather than overwriting it. No existing file needs to be replaced.
+The workflow uses the **existing** `data/challenge_75.json` from the frozen benchmark. Do not overwrite or modify that dataset.
 
 ## Run
-In GitHub Actions, select **Learning Lab - Structured Concept Verification V4.7**, then **Run workflow**. The workflow downloads Qwen2.5-1.5B-Instruct and evaluates all 75 synthetic explanations on CPU. It can take substantial time.
+Actions → **Learning Lab - Independent Entailment V4.8** → Run workflow. Download `semantic-entailment-v48-results` (`metrics.json`, `case_results.json`). The first run downloads the public NLI model to the GitHub runner. No inference API key is needed.
 
-Download `structured-concept-v47-results`:
-- `case_results.json`: every input, raw extraction, passage, decision, and optional retry.
-- `metrics.json`: three-class confusion matrix, error detection, false rejection, abstention, and development/holdout results.
+## Boundaries
+- This is a new independent *classifier*, not a proven semantic verifier. It can still be wrong, particularly with negation, causal qualifications, or finance terminology.
+- The two opposing hypotheses are deliberately narrow and cover only DCF, negative production externalities, and VaR.
+- The 75 examples are synthetic and previously examined; results are diagnostic, not an untouched generalization estimate.
+- **No generated AI explanation is authorized for autonomous student delivery.** Approved instructional fallback remains the default.
+- This release does not alter the existing autonomous learning controller. Instructor oversight remains available without routine approval steps.
 
-## Safeguards
-- Canonical relationships are constrained by domain contracts: inverse/direct for DCF, market-above/below-efficient for negative production externalities, and losses-can-exceed/var-caps-loss for VaR.
-- The extracted quote must appear verbatim as a contiguous passage in the explanation. A fabricated passage is rejected.
-- One retry is allowed after malformed or ungrounded extraction.
-- Unknown, unsupported, or unspecified relationships become **ambiguous**, not automatically correct.
-- Results are research records, not permission to deliver model-generated instructional content. The existing approved fallback policy remains unchanged.
-
-## Limitations
-An exact quote proves the passage exists, **not** that the extracted relationship accurately represents it. Qwen could cite a passage while assigning the wrong canonical relationship. The 75 labels are instructor-authored synthetic test labels and require independent subject-matter review before formal research use. The development/holdout flags are retained, but model prompts and contracts are not a validated unseen-data evaluation. No real student data, official grades, or learning gains are involved.
-
-**Validation:** Five unit tests passed with a fake extractor; live Qwen inference is not yet tested for this release. The baseline V4.6 accuracy was 21.3%, with 1/30 incorrect explanations detected. Do not claim V4.7 improved performance until the actual GitHub artifact is reviewed.
+## Validation
+Six deterministic tests cover entailment, contradiction, ambiguity, disagreement abstention, no automatic delivery, and metrics. Actual model accuracy requires the GitHub benchmark run.
