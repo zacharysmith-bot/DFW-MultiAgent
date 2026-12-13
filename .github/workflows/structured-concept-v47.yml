@@ -1,0 +1,28 @@
+name: Learning Lab - Structured Concept Verification V4.7
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run isolated verifier tests
+        run: python -m unittest discover -s tests -p 'test_v47.py' -v
+      - name: Install local model dependencies
+        run: pip install -r requirements.txt
+      - name: Evaluate frozen 75-case benchmark with Qwen
+        run: python run_v47.py --out v47_output
+      - name: Upload full audit and metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: structured-concept-v47-results
+          path: v47_output/
+          if-no-files-found: warn
+          retention-days: 14
