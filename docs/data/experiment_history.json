@@ -1,6 +1,39 @@
 [
   {
     "schema_version": "3.0",
+    "experiment_id": "49131209343",
+    "generated_at_utc": "2026-12-13T16:03:04.622114+00:00",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "mode": "ai",
+    "dataset": "v8_cases.csv",
+    "dataset_sha256": "89ad952ab580539c8424b292b1c722d7c8695f667687a15b0d8327bc48cf2a6b",
+    "case_count": 3,
+    "status_counts": {
+      "evidence_rejected": 2,
+      "quality_rejected": 1
+    },
+    "competencies": {
+      "problem": {
+        "total": 1,
+        "accepted": 0
+      },
+      "communication": {
+        "total": 1,
+        "accepted": 0
+      },
+      "ai_use": {
+        "total": 1,
+        "accepted": 0
+      }
+    },
+    "instructor_review_required": true,
+    "synthetic": true,
+    "approved_for_publication": true,
+    "research_note": "Automated validation results on fictional cases; not verified instructional accuracy or student learning gains.",
+    "publication_note": "Manually approved for publication as synthetic experimental output; not instructor-rated feedback."
+  },
+  {
+    "schema_version": "3.0",
     "experiment_id": "49014795634",
     "generated_at_utc": "2026-12-12T19:16:28.368760+00:00",
     "model": "Qwen/Qwen2.5-1.5B-Instruct",

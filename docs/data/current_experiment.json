@@ -1,8 +1,8 @@
 {
   "manifest": {
     "schema_version": "3.0",
-    "experiment_id": "49014795634",
-    "generated_at_utc": "2026-12-12T19:16:28.368760+00:00",
+    "experiment_id": "49131209343",
+    "generated_at_utc": "2026-12-13T16:03:04.622114+00:00",
     "model": "Qwen/Qwen2.5-1.5B-Instruct",
     "mode": "ai",
     "dataset": "v8_cases.csv",
@@ -10,7 +10,7 @@
     "case_count": 3,
     "status_counts": {
       "evidence_rejected": 2,
-      "accepted": 1
+      "quality_rejected": 1
     },
     "competencies": {
       "problem": {
@@ -23,13 +23,13 @@
       },
       "ai_use": {
         "total": 1,
-        "accepted": 1
+        "accepted": 0
       }
     },
     "instructor_review_required": true,
     "synthetic": true,
     "approved_for_publication": true,
-    "research_note": "Automated validation results on fictional cases; not verified instructional accuracy or student learning gains. Stored raw model text was rechecked with the current validator and fallback wording now names the missing element. No new model inference was run.",
+    "research_note": "Automated validation results on fictional cases; not verified instructional accuracy or student learning gains.",
     "publication_note": "Manually approved for publication as synthetic experimental output; not instructor-rated feedback."
   },
   "records": [
@@ -42,7 +42,7 @@
       "synthetic": true,
       "mode": "ai_generated",
       "ai_status": "evidence_rejected",
-      "raw_ai_feedback": "Your excerpt effectively identifies that the project aims to help student club treasurers organize activities for an upcoming event. However, it lacks a clear specification of who will be using this system (the \"real user\") and what they need to accomplish with it (a \"measurable constraint\"). To meet the learning target, you should specify a real user such as \"A high school student treasurer\" and a measurable constraint like \"Ensure all expenses are within the allocated $250 budget by Friday.\" This addition would make your problem statement more actionable and aligned with the learning objective.",
+      "raw_ai_feedback": "Your excerpt effectively identifies that the project aims to help student club treasurers organize activities for an upcoming event. However, it lacks a clear specification of who will be using this system (the \"real user\") and what specific constraints need to be met (a \"measurable constraint\"). To improve your problem statement, consider specifying a real user such as \"A high school student club treasurer\" and a measurable constraint like \"Ensure all activity funds are tracked within two weeks.\" This addition would make your problem more actionable and easier to implement.",
       "ai_quality": {
         "passed": false,
         "checks": {
@@ -66,6 +66,33 @@
         "reason": "Claims the audience is missing although student club treasurers are identified"
       },
       "feedback": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+      "feedback_repair": {
+        "status": "proposed_for_instructor_review",
+        "original_status": "evidence_rejected",
+        "original_issues": [
+          "Claims the audience is missing although student club treasurers are identified"
+        ],
+        "proposed_feedback": "Your excerpt correctly identifies that the project aims to assist student club treasurers with organizing events. However, it needs to specify a real user (\"A high school student club treasurer\") and a measurable constraint (\"Ensure all activity funds are tracked within two weeks\") to provide clearer instructions on how to use the system effectively.",
+        "validation": {
+          "passed": true,
+          "checks": {
+            "nonempty": true,
+            "addresses_target": true,
+            "actionable": true,
+            "not_rubric_commentary": true,
+            "no_unfounded_mastery": true,
+            "no_unfilled_placeholder": true
+          },
+          "evidence_consistency": {
+            "passed": true,
+            "contradictions": [],
+            "review_required": false
+          },
+          "issues": [],
+          "reason": ""
+        },
+        "instructor_review_required": true
+      },
       "instructor_review_required": true
     },
     {
@@ -77,7 +104,7 @@
       "synthetic": true,
       "mode": "ai_generated",
       "ai_status": "evidence_rejected",
-      "raw_ai_feedback": "Your submission is on track with giving clear, actionable instructions but could benefit from more specificity regarding what exactly needs to be done next after opening the file. Here\u2019s an example of how you might revise it:\n\n---\n\nOpen the `README.md` file in your preferred code editor. Verify that the file names correctly describe its content (e.g., \"README.md\" should indicate a document). Next, check if there's any additional information or steps required before proceeding.\n\n---\n\nThis revision provides clearer guidance by specifying the exact file type (`README.md`) and asking about its contents, which will help ensure the reader understands their task better.",
+      "raw_ai_feedback": "Your submission is on track with giving clear, actionable instructions but could benefit from more specificity regarding what exactly needs to be done next after opening the file. Here\u2019s an example of how you might revise it:\n\n---\n\nOpen the `shifts.xlsx` file in Microsoft Excel. Next, select the `Schedule` sheet and enter today's date.\n\n---\n\nThis revision provides clearer steps that align better with your learning target and helps guide the student through the process effectively.",
       "ai_quality": {
         "passed": false,
         "checks": {
@@ -101,6 +128,33 @@
         "reason": "Overstates the clarity of \"Open the file\""
       },
       "feedback": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+      "feedback_repair": {
+        "status": "proposed_for_instructor_review",
+        "original_status": "evidence_rejected",
+        "original_issues": [
+          "Overstates the clarity of \"Open the file\""
+        ],
+        "proposed_feedback": "Your instruction was good, but it would be even clearer if you specified which file to open and the initial step after opening it. Here\u2019s an improved version:\n\n---\n\nOpen the `shifts.xlsx` file in Microsoft Excel. Then, select the `Schedule` sheet and enter today's date.\n\n---\n\nThis revision ensures the student knows exactly what to do next after opening the file.",
+        "validation": {
+          "passed": true,
+          "checks": {
+            "nonempty": true,
+            "addresses_target": true,
+            "actionable": true,
+            "not_rubric_commentary": true,
+            "no_unfounded_mastery": true,
+            "no_unfilled_placeholder": true
+          },
+          "evidence_consistency": {
+            "passed": true,
+            "contradictions": [],
+            "review_required": false
+          },
+          "issues": [],
+          "reason": ""
+        },
+        "instructor_review_required": true
+      },
       "instructor_review_required": true
     },
     {
@@ -111,27 +165,56 @@
       "approved_instruction": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
       "synthetic": true,
       "mode": "ai_generated",
-      "ai_status": "accepted",
-      "raw_ai_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what elements were checked, changed, rejected, or kept during your interaction with the AI tool. To improve, consider providing more detail about the specific changes made or issues resolved by the AI, such as verifying data accuracy or suggesting improvements based on your input. This will help others understand the full scope of your work and how the AI contributed to your project.",
+      "ai_status": "quality_rejected",
+      "raw_ai_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your actions such as checking data accuracy, making adjustments based on feedback, or rejecting suggestions that didn't meet certain criteria. This will help ensure a comprehensive understanding of how you interacted with the AI tool during the process.",
       "ai_quality": {
-        "passed": true,
+        "passed": false,
         "checks": {
           "nonempty": true,
           "addresses_target": true,
           "actionable": true,
           "not_rubric_commentary": true,
           "no_unfounded_mastery": true,
-          "no_unfilled_placeholder": true
+          "no_unfilled_placeholder": false
         },
         "evidence_consistency": {
           "passed": true,
           "contradictions": [],
           "review_required": false
         },
-        "issues": [],
-        "reason": ""
+        "issues": [
+          "Contains an unfilled template placeholder"
+        ],
+        "reason": "Contains an unfilled template placeholder"
       },
-      "feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what elements were checked, changed, rejected, or kept during your interaction with the AI tool. To improve, consider providing more detail about the specific changes made or issues resolved by the AI, such as verifying data accuracy or suggesting improvements based on your input. This will help others understand the full scope of your work and how the AI contributed to your project.",
+      "feedback": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
+      "feedback_repair": {
+        "status": "proposed_for_instructor_review",
+        "original_status": "quality_rejected",
+        "original_issues": [
+          "Contains an unfilled template placeholder"
+        ],
+        "proposed_feedback": "Your description shows an effort to explain an AI-assisted task and what you independently verified. However, it needs more details about specific actions like checking data accuracy, adjusting results based on feedback, or rejecting suggestions. Adding these elements will enhance the comprehensiveness of your interaction with the AI tool.",
+        "validation": {
+          "passed": true,
+          "checks": {
+            "nonempty": true,
+            "addresses_target": true,
+            "actionable": true,
+            "not_rubric_commentary": true,
+            "no_unfounded_mastery": true,
+            "no_unfilled_placeholder": true
+          },
+          "evidence_consistency": {
+            "passed": true,
+            "contradictions": [],
+            "review_required": false
+          },
+          "issues": [],
+          "reason": ""
+        },
+        "instructor_review_required": true
+      },
       "instructor_review_required": true
     }
   ]
