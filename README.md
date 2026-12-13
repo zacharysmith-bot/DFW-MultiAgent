@@ -1,28 +1,27 @@
-# Learning Intervention Lab 4.3: Autonomous Formative Controller
+# Learning Intervention Lab 4.4: Autonomous AI Integration
 
-An **additive**, bounded autonomous instructional-cycle experiment. The instructor defines approved concepts, transfer questions, and escalation thresholds; the controller advances without per-step instructor approval. All five cases are fictional.
+**Non-destructive add-on.** Retains existing Learning Intervention Lab 4.3 and 4.2 files, dashboards, workflows, and data. Adds a parallel experimental controller rather than overwriting `autonomous_controller.py`.
 
 ## Install
-Add only:
-- `autonomous_controller.py` at repository root
-- `data/autonomous_students.json`
-- `tests/test_autonomous.py`
-- `.github/workflows/autonomous-pilot.yml`
-
-No existing repository files, dashboards, Rubric Pack Builder, or Qwen workflows are replaced.
+Copy only:
+- `autonomous_controller_v44.py` (root; frozen V4.3 controller copy)
+- `ai_autonomy_v44.py` (root)
+- `data/autonomous_students.json` (only if absent; do not overwrite your existing synthetic dataset)
+- `tests/test_v44.py`
+- `.github/workflows/autonomous-ai-v44.yml`
 
 ## Run
-GitHub Actions → **Learning Lab - Autonomous Formative Pilot** → Run workflow. Download `autonomous-formative-pilot`, containing `autonomous_records.json` and `summary.json`.
+GitHub **Actions → Learning Lab - Autonomous AI V4.4 → Run workflow**. Start with `ai_enabled=false` to verify the three-question controller, then run with `ai_enabled=true` to download Qwen and generate candidate instruction. Download artifact `autonomous-ai-v44-results` and inspect `autonomous_ai_records.json` and `summary.json`.
 
-## Operational behavior
-- Up to three formative attempts per competency.
-- Two approved transfer scenarios alternate across attempts.
-- Optional AI instructional candidates may be generated, checked, and logged. The synthetic pilot delivers only the **instructor-authored approved explanation**, because regex gates cannot certify AI prose accuracy.
-- Known contradictory AI text is rejected; fallback instruction is delivered automatically.
-- Provisional evidence advances the fictional student; persistent failure creates an instructor exception.
-- Every decision is logged; no routine instructor approval is required.
+## Autonomous decisions
+- Up to three formative attempts, each with a **distinct transfer question**.
+- Qwen can generate instructional candidates and attempt bounded corrections when a known conceptual contradiction is detected.
+- Candidate text, validation decisions, and errors are logged. **Approved concept-bank instruction is delivered automatically** because the current pattern checks cannot establish that novel AI prose is correct.
+- Provisional reassessment evidence advances the fictional student; persistent failure creates an instructor exception.
+- Zero routine instructor approval steps. Instructor oversight remains available through the audit trail.
 
-## Critical limitations
-The default GitHub workflow is **deterministic** and does **not** invoke Qwen. It tests the autonomous state machine and safe fallback behavior. The simple keyword-based reassessment checks are not validated scoring instruments, and the synthetic responses are fabricated. This is not a production student-facing service, a secure persistent learner record, or a system for unsupervised official grading.
+## Important boundaries
+This is a synthetic formative experiment, not a real-time authenticated student application. Qwen generation is genuine only when AI is enabled. Its candidate text is **not** delivered as validated instruction; this release tests AI integration and autonomous fallback safely. Keyword-based response checks do not prove mastery, and synthetic improvements do not establish learning effects. No official grades are assigned.
 
-Next, integrate the controller with the existing V4.2 Qwen pipeline behind independently validated concept-specific gates and a secure, persistent student interface. Do not silently treat model output as verified instruction.
+## Next integration gate
+Validate subject-matter explanations with stronger domain-specific tests and independently labeled examples before allowing automatically generated text to replace approved instruction. Do not treat a passing regex gate as pedagogical certification.
