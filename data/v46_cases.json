@@ -1,0 +1,7 @@
+[
+{"student_id":"S01","competency":"dcf","observed_gap":"Says a higher discount rate increases present value","previous_answer":"Higher discount rates raise present value."},
+{"student_id":"S02","competency":"externality","observed_gap":"Says socially efficient output exceeds unregulated market output","previous_answer":"Efficient output is higher."},
+{"student_id":"S03","competency":"var","observed_gap":"Says VaR is the maximum possible loss","previous_answer":"VaR guarantees the worst loss."},
+{"student_id":"S04","competency":"dcf","observed_gap":"Repeatedly reverses discount-rate effect","previous_answer":"Higher rates always increase present value."},
+{"student_id":"S05","competency":"var","observed_gap":"Does not explain tail risk","previous_answer":"VaR is the limit."}
+]
