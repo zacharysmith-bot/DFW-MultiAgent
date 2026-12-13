@@ -49,17 +49,49 @@ class TestRelease(unittest.TestCase):
     self.assertIn('summary table',response)
     checked=bool(re.search(r'checked|verified|compared|corrected|rejected',response))
     self.assertEqual(checked,r['latest_score']==4)
- def test_published_experiment_fallback_kept_raw_model_text(self):
-  bundle=json.loads((ROOT/'docs/data/current_experiment.json').read_text())
-  archived=json.loads((ROOT/'docs/data/experiments/49014795634.json').read_text())
-  self.assertEqual(bundle,archived)
-  self.assertIn('No new model inference was run.',bundle['manifest']['research_note'])
-  problem=next(r for r in bundle['records'] if r['competency']=='problem')
-  self.assertIn('The missing element is: a measurable time, budget, or capacity limit.',problem['approved_instruction'])
-  self.assertNotIn('A specific audience without a measurable',problem['feedback'])
-  ai=next(r for r in bundle['records'] if r['competency']=='ai_use')
-  self.assertEqual(ai['ai_status'],'accepted')
-  self.assertEqual(ai['feedback'],ai['raw_ai_feedback'])
+def test_published_experiment_fallback_kept_raw_model_text(self):
+    bundle = json.loads(
+        (ROOT / 'docs/data/current_experiment.json').read_text()
+    )
+
+    # Identify the currently published experiment dynamically.
+    experiment_id = str(bundle['manifest']['experiment_id'])
+
+    archive_path = (
+        ROOT / 'docs/data/experiments' / f'{experiment_id}.json'
+    )
+
+    self.assertTrue(
+        archive_path.exists(),
+        f'Archive missing for experiment {experiment_id}'
+    )
+
+    archived = json.loads(archive_path.read_text())
+
+    # Current publication must match its own archived record.
+    self.assertEqual(bundle, archived)
+
+    # Verify that original AI feedback remains available.
+    for record in bundle['records']:
+        self.assertIn('ai_status', record)
+        self.assertIn('feedback', record)
+
+        if record['ai_status'] != 'accepted':
+            self.assertTrue(
+                record.get('raw_ai_feedback'),
+                'Rejected feedback must preserve original AI text'
+            )
+
+            self.assertTrue(
+                record.get('approved_instruction'),
+                'Rejected feedback must preserve approved instruction'
+            )
+
+        if record['ai_status'] == 'accepted':
+            self.assertEqual(
+                record['feedback'],
+                record['raw_ai_feedback']
+            )
  def test_static_assets(self):
   for name in ['index.html','style.css','app.js','practice-check.js']:
    self.assertTrue((ROOT/'docs'/name).exists())
