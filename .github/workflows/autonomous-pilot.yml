@@ -1,0 +1,23 @@
+name: Learning Lab - Autonomous Formative Pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  autonomous:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test bounded autonomy and fallback
+        run: python -m unittest discover -s tests -p 'test_autonomous.py' -v
+      - name: Run synthetic autonomous loop
+        run: python autonomous_controller.py --out autonomous_output
+      - name: Upload audit trail
+        uses: actions/upload-artifact@v4
+        with:
+          name: autonomous-formative-pilot
+          path: autonomous_output/
+          retention-days: 14
