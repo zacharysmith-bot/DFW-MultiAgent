@@ -302,10 +302,11 @@
     }
   }
 
-  function selectPack(value) {
+  function activatePack(value) {
     const next = value === '__custom__' ? customPack : shipped.find(item => item.id === value);
     if (!next) return;
     pack = next;
+    if ($('packSelect').value !== value) $('packSelect').value = value;
     sessionStorage.setItem(ACTIVE_KEY, value);
     progress = engine.normalizeProgress(loadMap()[pack.id], pack);
     $('practiceAnswer').value = '';
@@ -375,7 +376,7 @@
     }
     storeCustom(parsed);
     rebuildSelect('__custom__');
-    selectPack('__custom__');
+    activatePack('__custom__');
     statusNode.textContent = 'Custom pack loaded: ' + parsed.title + '.';
     return parsed;
   }
@@ -661,7 +662,7 @@
     }
     storeCustom(body);
     rebuildSelect('__custom__');
-    selectPack('__custom__');
+    activatePack('__custom__');
     const nav = document.querySelector('.nav[data-view="experience"]');
     if (nav) nav.click();
     $('practiceMessage').textContent = 'Custom pack "' + body.title + '" is loaded for this browser.';
@@ -677,7 +678,13 @@
   }
 
   function wire() {
-    $('packSelect').addEventListener('change', () => selectPack($('packSelect').value));
+    $('packSelect').addEventListener('change', () => {
+      activatePack($('packSelect').value);
+      if (window.LILApp && window.LILApp.onPack) {
+        const packId = customPack && pack === customPack ? 'custom' : (pack ? pack.id : '');
+        window.LILApp.onPack(packId);
+      }
+    });
     $('packUpload').addEventListener('change', () => {
       const file = $('packUpload').files && $('packUpload').files[0];
       if (!file) return;
@@ -758,12 +765,17 @@
         if (!result.ok) throw new Error(item.id + ' failed schema validation');
       });
       customPack = readStoredCustom();
+      const route = window.LILRouter ? window.LILRouter.parse(location.hash) : null;
+      const hashPack = route && route.view === 'experience' ? route.pack : '';
       const selected = sessionStorage.getItem(ACTIVE_KEY);
-      const initial = selected === '__custom__' && customPack ? '__custom__' : (shipped.some(item => item.id === selected) ? selected : shipped[0].id);
+      let initial = selected === '__custom__' && customPack ? '__custom__' : (shipped.some(item => item.id === selected) ? selected : shipped[0].id);
+      if (hashPack === 'custom' && customPack) initial = '__custom__';
+      else if (hashPack && shipped.some(item => item.id === hashPack)) initial = hashPack;
       rebuildSelect(initial);
       rebuildTemplates('problem-framing');
       adopt(shipped.find(item => item.id === 'problem-framing') || shipped[0]);
-      selectPack(initial);
+      activatePack(initial);
+      if (window.LILApp && window.LILApp.syncPack) window.LILApp.syncPack();
       setBuilderStatus('Shipped packs are templates. Edit freely, then test or download. The repository files do not change.');
     } catch (error) {
       $('packBlurb').textContent = error.message + '. Serve the docs folder over HTTP so the rubric packs can load.';
@@ -775,6 +787,20 @@
     exportVisible(which) {
       if (which === 'builder') downloadPack();
       else downloadCsv();
+    },
+    selectPack(id) {
+      if (!id) return;
+      const value = id === 'custom' ? '__custom__' : id;
+      const available = value === '__custom__' ? Boolean(customPack) : shipped.some(item => item.id === value);
+      if (!available) return;
+      const already = $('packSelect').value === value && pack && ((value === '__custom__' && pack === customPack) || (value !== '__custom__' && pack.id === value));
+      if (already) return;
+      activatePack(value);
+    },
+    getPackId() {
+      if (!pack) return '';
+      if (customPack && pack === customPack) return 'custom';
+      return pack.id;
     }
   };
   init();

@@ -29,3 +29,6 @@ jobs:
 
       - name: Test rubric engine
         run: node tests/test_rubric_engine.js
+
+      - name: Test routing, ratings, and distinct cases
+        run: node tests/test_lab_ux.js

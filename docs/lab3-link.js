@@ -1,1 +1,15 @@
-(()=>{'use strict';if(document.querySelector('[data-lil-experiments]'))return;const a=document.createElement('a');a.href='experiments.html';a.textContent='Experiment Center ↗';a.dataset.lilExperiments='true';a.setAttribute('aria-label','Open Learning Intervention Lab Experiment Center');Object.assign(a.style,{display:'inline-block',background:'#08798a',color:'#fff',padding:'10px 15px',borderRadius:'9px',textDecoration:'none',fontWeight:'700',margin:'12px'});const target=document.querySelector('.top-actions')||document.querySelector('.topbar')||document.querySelector('header')||document.body;target.append(a)})();
+(() => {
+  'use strict';
+  if (document.querySelector('[data-lil-experiments]')) return;
+  const link = document.createElement('a');
+  link.href = 'experiments.html';
+  link.className = 'nav';
+  link.dataset.lilExperiments = 'true';
+  link.setAttribute('aria-label', 'Open the Experiment Center');
+  const icon = document.createElement('span');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = '↗';
+  link.append(icon, document.createTextNode(' Experiment Center'));
+  const nav = document.querySelector('nav[aria-label="Main navigation"]');
+  if (nav) nav.append(link);
+})();
