@@ -1,12 +1,12 @@
 import pathlib,sys,unittest
-ROOT=pathlib.Path(__file__).resolve().parent
+ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from v9_feedback import load_cases,run,quality
 class Fake:
  def __init__(self,text):self.text=text
  def generate(self,case):return self.text
 class TestV9(unittest.TestCase):
- def setUp(self):self.cases=load_cases(ROOT/'v8_cases.csv')
+ def setUp(self):self.cases=load_cases(ROOT/'archive/legacy/v8_cases.csv')
  def test_reject_false_missing_audience(self):
   text='Your project has not identified a specific audience or user. Add a measurable budget constraint and specify who will use the tool. Try a clear statement with a dollar limit.'
   r=run(self.cases,Fake(text),1)[0]

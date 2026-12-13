@@ -1,0 +1,26 @@
+{
+  "dataset": "heldout_v1",
+  "labels_status": "draft - pending instructor spot-check",
+  "files": {
+    "responses.json": {
+      "sha256": "cb70d34928688272aa5d7b083a3cf77330bf97bd4d8e44da3251694483100f58",
+      "bytes": 14469
+    },
+    "explanations.json": {
+      "sha256": "d09748f7216ed964beb6517bea39ea1a8607253901100919a721d61247f30d1e",
+      "bytes": 18473
+    },
+    "loop_students.json": {
+      "sha256": "712bfbf2041c092e4b03445fac1a2f8ad9657a677f66c8c8f9c383ce0ef2abe4",
+      "bytes": 12227
+    },
+    "concept_bank.json": {
+      "sha256": "694fd9b27fce8eadbfd485d5fcac37010f68853dcc71834193ccd7210f8cac0e",
+      "bytes": 4555
+    },
+    "packs/dcf-valuation.json": {
+      "sha256": "f68a9b1f1546b0739fec23a3bab866e6c3ea6e9d2db2cd1723a42982acaddd59",
+      "bytes": 4609
+    }
+  }
+}

@@ -7,6 +7,10 @@
   'use strict';
 
   var TO_VIEW = {
+    overview: 'overview',
+    design: 'design',
+    results: 'results',
+    canvas: 'canvas',
     observatory: 'observatory',
     journey: 'journey',
     instructor: 'instructor',
@@ -16,6 +20,10 @@
     research: 'research'
   };
   var TO_HASH = {
+    overview: 'overview',
+    design: 'design',
+    results: 'results',
+    canvas: 'canvas',
     observatory: 'observatory',
     journey: 'journey',
     instructor: 'instructor',
@@ -49,13 +57,14 @@
       pack: cleanToken(params.get('pack')),
       competency: COMPETENCIES[competency] ? competency : '',
       status: STATUSES[status] ? status : '',
-      q: cleanQuery(params.get('q'))
+      q: cleanQuery(params.get('q')),
+      fixture: params.get('fixture') === 'sample' ? 'sample' : ''
     };
   }
 
   function build(state) {
     var source = state || {};
-    var view = TO_VIEW[String(source.view || '').toLowerCase()] || 'observatory';
+    var view = TO_VIEW[String(source.view || '').toLowerCase()] || 'overview';
     var params = new URLSearchParams();
     if (view === 'journey' && cleanToken(source.student)) params.set('student', cleanToken(source.student));
     if (view === 'observatory' && cleanToken(source.caseId)) params.set('case', cleanToken(source.caseId));
@@ -66,6 +75,7 @@
       var query = cleanQuery(source.q);
       if (query) params.set('q', query);
     }
+    if (source.fixture === 'sample') params.set('fixture', 'sample');
     var qs = params.toString();
     return '#' + TO_HASH[view] + (qs ? '?' + qs : '');
   }

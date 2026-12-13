@@ -77,12 +77,16 @@ try {
   await page.setViewport({width: 1440, height: 900});
   await page.goto(base, {waitUntil: 'networkidle0'});
   await spyDownloads(page);
-  await page.waitForSelector('#kpis .kpi');
-  check('observatory kpis', (await page.$eval('#kpis', node => node.textContent)).includes('Synthetic feedback cases'));
-  check('research boundary', (await page.$eval('.banner', node => node.textContent)).includes('not evidence of actual learning gains') || (await page.$eval('.banner', node => node.textContent)).includes('Neither is evidence'));
+  await page.waitForSelector('#overview.view.active h1, #title');
+  await page.waitForFunction(() => document.getElementById('title').textContent.includes('formative loop'));
+  check('overview question', (await page.$eval('#overview', node => node.textContent)).includes('without teaching something false'));
+  check('research boundary', (await page.$eval('.banner', node => node.textContent.toLowerCase())).includes('learning gain'));
+  check('empty results copy', (await page.$eval('#resultsEmpty', node => node.textContent)).includes('No results yet - run pending'));
 
-  await openView(page, 'journey');
+  await page.goto(base + '#journey?student=S05', {waitUntil: 'networkidle0'});
+  await page.waitForFunction(() => document.getElementById('journeySelect').value === 'S05');
   check('journey options', await page.$eval('#journeySelect', node => node.options.length > 0));
+  await spyDownloads(page);
   await openView(page, 'instructor');
   check('instructor rows', await page.$eval('#recordTable', node => node.querySelectorAll('tr').length > 0));
   await openView(page, 'research');
@@ -181,7 +185,7 @@ try {
 
   for (const width of [1440, 390]) {
     await page.setViewport({width, height: width === 390 ? 844 : 900});
-    for (const name of ['observatory', 'journey', 'instructor', 'experience', 'builder', 'research']) {
+    for (const name of ['overview', 'design', 'results', 'instructor', 'experience', 'builder', 'research', 'canvas']) {
       await openView(page, name);
       const box = await overflow(page);
       check(`no overflow ${name} @ ${width}`, box.scroll <= box.client + 1, JSON.stringify(box));

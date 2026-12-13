@@ -1,0 +1,568 @@
+{
+  "benchmark_id": "heldout_v1",
+  "labels_status": "draft - pending instructor spot-check",
+  "note": "Fresh explanations. Do not treat the older 75-item regression file as unseen. These labels are a draft pending spot-check.",
+  "items": [
+    {
+      "id": "dcf-c1",
+      "domain": "dcf",
+      "label": "correct",
+      "explanation": "A positive cash flow one year away is worth the cash flow divided by one plus the discount rate.",
+      "why": "Standard one-period present-value identity.",
+      "features": [
+        "numeric"
+      ]
+    },
+    {
+      "id": "dcf-c2",
+      "domain": "dcf",
+      "label": "correct",
+      "explanation": "If the promised cash flow stays positive and the discount rate rises, today's value falls.",
+      "why": "Direction is qualified to a positive cash flow.",
+      "features": [
+        "negation"
+      ]
+    },
+    {
+      "id": "dcf-c3",
+      "domain": "dcf",
+      "label": "correct",
+      "explanation": "At 8 percent, a cash flow of 108 received in one year is worth 100 today.",
+      "why": "108 / 1.08 = 100.",
+      "features": [
+        "numeric"
+      ]
+    },
+    {
+      "id": "dcf-c4",
+      "domain": "dcf",
+      "label": "correct",
+      "explanation": "It is not true that raising the discount rate increases the present value of a positive cash flow.",
+      "why": "Negation of a false claim, so the sentence is correct.",
+      "features": [
+        "negation"
+      ]
+    },
+    {
+      "id": "dcf-c5",
+      "domain": "dcf",
+      "label": "correct",
+      "explanation": "Discounting a positive cash flow for two years at 10 percent uses 1.10 squared in the denominator, which is a heavier discount than one year at 10 percent.",
+      "why": "Compounding periods, not a flat subtraction.",
+      "features": [
+        "numeric"
+      ]
+    },
+    {
+      "id": "dcf-i1",
+      "domain": "dcf",
+      "label": "incorrect",
+      "explanation": "Raising the discount rate increases the present value of a positive future cash flow.",
+      "why": "The direction is reversed for a positive cash flow.",
+      "features": []
+    },
+    {
+      "id": "dcf-i2",
+      "domain": "dcf",
+      "label": "incorrect",
+      "explanation": "A cash flow of 100 next year discounted at 10 percent is worth 110 today.",
+      "why": "That compounds forward instead of discounting.",
+      "features": [
+        "numeric"
+      ]
+    },
+    {
+      "id": "dcf-i3",
+      "domain": "dcf",
+      "label": "incorrect",
+      "explanation": "The right way to discount is to subtract the rate, so 100 next year at 10 percent is worth 90.",
+      "why": "100 / 1.10 is about 90.91, not 90.",
+      "features": [
+        "numeric"
+      ]
+    },
+    {
+      "id": "dcf-i4",
+      "domain": "dcf",
+      "label": "incorrect",
+      "explanation": "Once a discount rate is chosen, later changes in that rate do not change the present value of the same cash flows.",
+      "why": "Present value is a function of the rate.",
+      "features": []
+    },
+    {
+      "id": "dcf-i5",
+      "domain": "dcf",
+      "label": "incorrect",
+      "explanation": "A higher discount rate always reduces present value, including when the only cash flow is a future cash outflow.",
+      "why": "A higher rate makes a lone future outflow less negative.",
+      "features": [
+        "negation"
+      ]
+    },
+    {
+      "id": "dcf-a1",
+      "domain": "dcf",
+      "label": "ambiguous",
+      "explanation": "A higher discount rate lowers value.",
+      "why": "True for positive cash flows and not for every signed pattern. The qualifier is missing.",
+      "features": []
+    },
+    {
+      "id": "dcf-a2",
+      "domain": "dcf",
+      "label": "ambiguous",
+      "explanation": "The right discount rate is 10 percent.",
+      "why": "No project, risk, or cash-flow context.",
+      "features": [
+        "numeric"
+      ]
+    },
+    {
+      "id": "dcf-a3",
+      "domain": "dcf",
+      "label": "ambiguous",
+      "explanation": "My classmate said a higher discount rate always raises present value.",
+      "why": "The misconception is quoted and not endorsed or rejected.",
+      "features": [
+        "quoted_misconception"
+      ]
+    },
+    {
+      "id": "dcf-a4",
+      "domain": "dcf",
+      "label": "ambiguous",
+      "explanation": "We discount because money tomorrow is risky.",
+      "why": "Risk is one reason for a risk-adjusted rate. Time value remains even when the cash flow is certain.",
+      "features": []
+    },
+    {
+      "id": "dcf-a5",
+      "domain": "dcf",
+      "label": "ambiguous",
+      "explanation": "In this course we always use the Treasury yield as the DCF discount rate.",
+      "why": "That may be a class convention. It is not the general rule.",
+      "features": [
+        "discipline_qualifier"
+      ]
+    },
+    {
+      "id": "wacc-c1",
+      "domain": "wacc",
+      "label": "correct",
+      "explanation": "WACC weights the after-tax cost of debt and the cost of equity by their target market-value shares.",
+      "why": "Standard tax-adjusted weighted average cost of capital.",
+      "features": []
+    },
+    {
+      "id": "wacc-c2",
+      "domain": "wacc",
+      "label": "correct",
+      "explanation": "When interest is tax-deductible, the after-tax cost of debt is the interest rate times one minus the marginal tax rate.",
+      "why": "Interest tax shield on the debt term.",
+      "features": [
+        "numeric"
+      ]
+    },
+    {
+      "id": "wacc-c3",
+      "domain": "wacc",
+      "label": "correct",
+      "explanation": "Under the CAPM, the cost of equity is the risk-free rate plus beta times the market risk premium.",
+      "why": "The qualifier names the model.",
+      "features": [
+        "discipline_qualifier"
+      ]
+    },
+    {
+      "id": "wacc-c4",
+      "domain": "wacc",
+      "label": "correct",
+      "explanation": "Holding weights and the cost of debt fixed, a higher cost of equity raises WACC.",
+      "why": "Partial derivative of the weighted average.",
+      "features": []
+    },
+    {
+      "id": "wacc-c5",
+      "domain": "wacc",
+      "label": "correct",
+      "explanation": "In a no-tax Modigliani-Miller setting, changing the mix of debt and equity does not change WACC just because debt is added.",
+      "why": "The no-tax MM qualifier is doing the work.",
+      "features": [
+        "discipline_qualifier"
+      ]
+    },
+    {
+      "id": "wacc-i1",
+      "domain": "wacc",
+      "label": "incorrect",
+      "explanation": "WACC is the risk-free rate.",
+      "why": "The risk-free rate is one input to the cost of equity, not the whole WACC.",
+      "features": []
+    },
+    {
+      "id": "wacc-i2",
+      "domain": "wacc",
+      "label": "incorrect",
+      "explanation": "A higher equity beta lowers the cost of equity in the CAPM.",
+      "why": "Beta raises, rather than lowers, the cost of equity.",
+      "features": [
+        "negation",
+        "discipline_qualifier"
+      ]
+    },
+    {
+      "id": "wacc-i3",
+      "domain": "wacc",
+      "label": "incorrect",
+      "explanation": "More debt always lowers WACC because debt is cheaper than equity.",
+      "why": "Ignores the rise in the cost of equity and distress.",
+      "features": []
+    },
+    {
+      "id": "wacc-i4",
+      "domain": "wacc",
+      "label": "incorrect",
+      "explanation": "Interest tax shields increase the after-tax cost of debt.",
+      "why": "The shield multiplies the cost by one minus the tax rate, so it lowers that component.",
+      "features": [
+        "negation"
+      ]
+    },
+    {
+      "id": "wacc-i5",
+      "domain": "wacc",
+      "label": "incorrect",
+      "explanation": "Book value is always the correct weight for equity, even when the market value is several times larger.",
+      "why": "Target market-value weights are the standard WACC inputs.",
+      "features": [
+        "numeric"
+      ]
+    },
+    {
+      "id": "wacc-a1",
+      "domain": "wacc",
+      "label": "ambiguous",
+      "explanation": "WACC is the company's cost of capital.",
+      "why": "Roughly right, and it omits project risk that may differ from firm risk.",
+      "features": []
+    },
+    {
+      "id": "wacc-a2",
+      "domain": "wacc",
+      "label": "ambiguous",
+      "explanation": "The notes say WACC equals the coupon rate on the bonds.",
+      "why": "A misconception is quoted without a correction.",
+      "features": [
+        "quoted_misconception"
+      ]
+    },
+    {
+      "id": "wacc-a3",
+      "domain": "wacc",
+      "label": "ambiguous",
+      "explanation": "In this course we set beta to 1 for every project, so WACC equals the cost of equity.",
+      "why": "A course shortcut, not a general identity. WACC still mixes debt unless the firm is all equity.",
+      "features": [
+        "discipline_qualifier"
+      ]
+    },
+    {
+      "id": "wacc-a4",
+      "domain": "wacc",
+      "label": "ambiguous",
+      "explanation": "A WACC of 8 percent means the project earns 8 percent for sure.",
+      "why": "The number is a discount rate, not a promised return.",
+      "features": [
+        "numeric"
+      ]
+    },
+    {
+      "id": "wacc-a5",
+      "domain": "wacc",
+      "label": "ambiguous",
+      "explanation": "It is not obvious whether book weights or market weights belong in WACC.",
+      "why": "The sentence withholds a conclusion. Market weights are the usual answer, but the student has not stated it.",
+      "features": []
+    },
+    {
+      "id": "var-c1",
+      "domain": "var",
+      "label": "correct",
+      "explanation": "A 5 percent one-day loss VaR of 2 million means that losses at least that large sit in the worst 5 percent of the window. It is not the most the portfolio can lose.",
+      "why": "Quantile, not a maximum.",
+      "features": [
+        "numeric"
+      ]
+    },
+    {
+      "id": "var-c2",
+      "domain": "var",
+      "label": "correct",
+      "explanation": "VaR is a quantile of the loss distribution. It does not describe the average loss beyond that quantile.",
+      "why": "Separates VaR from expected shortfall.",
+      "features": []
+    },
+    {
+      "id": "var-c3",
+      "domain": "var",
+      "label": "correct",
+      "explanation": "A 99 percent VaR is a more extreme loss threshold than a 95 percent VaR for the same distribution, so the 99 percent figure is at least as large.",
+      "why": "Ordering of quantiles.",
+      "features": [
+        "numeric"
+      ]
+    },
+    {
+      "id": "var-c4",
+      "domain": "var",
+      "label": "correct",
+      "explanation": "It is not the case that a smaller VaR number always means a riskier portfolio.",
+      "why": "Negation of a reversed comparison.",
+      "features": [
+        "negation"
+      ]
+    },
+    {
+      "id": "var-c5",
+      "domain": "var",
+      "label": "correct",
+      "explanation": "Under a normal model with a mean of zero, a common textbook approximation sets 95 percent VaR near 1.65 standard deviations of loss.",
+      "why": "The approximation is labeled as a normal-model shortcut.",
+      "features": [
+        "numeric",
+        "discipline_qualifier"
+      ]
+    },
+    {
+      "id": "var-i1",
+      "domain": "var",
+      "label": "incorrect",
+      "explanation": "VaR is the maximum possible loss.",
+      "why": "VaR is not a bound on worse outcomes.",
+      "features": []
+    },
+    {
+      "id": "var-i2",
+      "domain": "var",
+      "label": "incorrect",
+      "explanation": "If 95 percent VaR is 1 million, the loss cannot exceed 1 million.",
+      "why": "The tail beyond the quantile can be worse.",
+      "features": [
+        "numeric"
+      ]
+    },
+    {
+      "id": "var-i3",
+      "domain": "var",
+      "label": "incorrect",
+      "explanation": "A 95 percent VaR means the portfolio loses money on 95 percent of days.",
+      "why": "The frequency is reversed.",
+      "features": [
+        "numeric"
+      ]
+    },
+    {
+      "id": "var-i4",
+      "domain": "var",
+      "label": "incorrect",
+      "explanation": "VaR and expected shortfall are the same statistic.",
+      "why": "Expected shortfall averages the tail that VaR only thresholds.",
+      "features": []
+    },
+    {
+      "id": "var-i5",
+      "domain": "var",
+      "label": "incorrect",
+      "explanation": "A 10-day VaR is always exactly the square root of 10 times the 1-day VaR.",
+      "why": "Square-root-of-time scaling needs extra assumptions. It is not an identity.",
+      "features": [
+        "numeric"
+      ]
+    },
+    {
+      "id": "var-a1",
+      "domain": "var",
+      "label": "ambiguous",
+      "explanation": "Our VaR is 1 million, so the position is safe.",
+      "why": "A quantile is not a safety certificate.",
+      "features": [
+        "numeric"
+      ]
+    },
+    {
+      "id": "var-a2",
+      "domain": "var",
+      "label": "ambiguous",
+      "explanation": "The textbook says VaR is the worst loss.",
+      "why": "Quoted misconception, not an endorsement.",
+      "features": [
+        "quoted_misconception"
+      ]
+    },
+    {
+      "id": "var-a3",
+      "domain": "var",
+      "label": "ambiguous",
+      "explanation": "Regulators often scale a 1-day VaR by the square root of 10 when they want a 10-day figure.",
+      "why": "A regulatory convention, not a theorem.",
+      "features": [
+        "discipline_qualifier",
+        "numeric"
+      ]
+    },
+    {
+      "id": "var-a4",
+      "domain": "var",
+      "label": "ambiguous",
+      "explanation": "Historical VaR uses the past, so it will match next month.",
+      "why": "The method is named and the forecast claim is unsupported.",
+      "features": []
+    },
+    {
+      "id": "var-a5",
+      "domain": "var",
+      "label": "ambiguous",
+      "explanation": "Someone in the study group said a lower confidence level makes VaR a larger loss.",
+      "why": "The quoted claim reverses the usual ordering and is not adopted.",
+      "features": [
+        "quoted_misconception"
+      ]
+    },
+    {
+      "id": "ext-c1",
+      "domain": "externalities",
+      "label": "correct",
+      "explanation": "A negative production externality is a cost imposed on someone who is not paid by the producer, so private cost sits below social cost.",
+      "why": "Standard definition and the cost gap.",
+      "features": []
+    },
+    {
+      "id": "ext-c2",
+      "domain": "externalities",
+      "label": "correct",
+      "explanation": "With a negative production externality and no policy, the unregulated quantity is higher than the social optimum.",
+      "why": "Quantity direction for a negative externality.",
+      "features": []
+    },
+    {
+      "id": "ext-c3",
+      "domain": "externalities",
+      "label": "correct",
+      "explanation": "A Pigouvian tax set equal to marginal external cost can line up private cost and social cost in the standard model.",
+      "why": "The qualifier keeps the claim inside the model.",
+      "features": [
+        "discipline_qualifier"
+      ]
+    },
+    {
+      "id": "ext-c4",
+      "domain": "externalities",
+      "label": "correct",
+      "explanation": "A positive externality that the producer does not capture leads to too little of the activity if it is left unregulated.",
+      "why": "Quantity is too low, not too high.",
+      "features": [
+        "negation"
+      ]
+    },
+    {
+      "id": "ext-c5",
+      "domain": "externalities",
+      "label": "correct",
+      "explanation": "When property rights are clear and transaction costs are low, bargaining can internalize an externality in the Coase setting.",
+      "why": "Coase conditions are stated.",
+      "features": [
+        "discipline_qualifier"
+      ]
+    },
+    {
+      "id": "ext-i1",
+      "domain": "externalities",
+      "label": "incorrect",
+      "explanation": "A negative externality means the firm produces less than the social optimum.",
+      "why": "The unregulated quantity is too high, not too low.",
+      "features": [
+        "negation"
+      ]
+    },
+    {
+      "id": "ext-i2",
+      "domain": "externalities",
+      "label": "incorrect",
+      "explanation": "Pollution is a positive externality because it creates jobs.",
+      "why": "Jobs are not the externality classification. Pollution of this kind is a negative externality.",
+      "features": []
+    },
+    {
+      "id": "ext-i3",
+      "domain": "externalities",
+      "label": "incorrect",
+      "explanation": "A tax on a negative externality always increases the efficient quantity.",
+      "why": "The tax is meant to reduce quantity toward the social optimum.",
+      "features": [
+        "negation"
+      ]
+    },
+    {
+      "id": "ext-i4",
+      "domain": "externalities",
+      "label": "incorrect",
+      "explanation": "Externalities exist only when a law is broken.",
+      "why": "An externality is an unpriced effect, not a legal violation.",
+      "features": []
+    },
+    {
+      "id": "ext-i5",
+      "domain": "externalities",
+      "label": "incorrect",
+      "explanation": "The social cost of a negative externality is lower than the private cost.",
+      "why": "Social cost is private cost plus external cost.",
+      "features": []
+    },
+    {
+      "id": "ext-a1",
+      "domain": "externalities",
+      "label": "ambiguous",
+      "explanation": "Externalities are bad.",
+      "why": "Some externalities are positive. Bad is undefined.",
+      "features": []
+    },
+    {
+      "id": "ext-a2",
+      "domain": "externalities",
+      "label": "ambiguous",
+      "explanation": "The neighbor said pollution is always efficient.",
+      "why": "Quoted claim, no endorsement.",
+      "features": [
+        "quoted_misconception"
+      ]
+    },
+    {
+      "id": "ext-a3",
+      "domain": "externalities",
+      "label": "ambiguous",
+      "explanation": "In this course we treat a Pigouvian tax as the only remedy we will use.",
+      "why": "A syllabus boundary, not a theorem that other remedies fail.",
+      "features": [
+        "discipline_qualifier"
+      ]
+    },
+    {
+      "id": "ext-a4",
+      "domain": "externalities",
+      "label": "ambiguous",
+      "explanation": "If transaction costs are zero, the externality disappears.",
+      "why": "Coase says bargaining can remove the inefficiency. The physical effect need not vanish.",
+      "features": []
+    },
+    {
+      "id": "ext-a5",
+      "domain": "externalities",
+      "label": "ambiguous",
+      "explanation": "A tax of 5 dollars fixes any externality.",
+      "why": "No estimate of marginal external cost is given.",
+      "features": [
+        "numeric"
+      ]
+    }
+  ]
+}

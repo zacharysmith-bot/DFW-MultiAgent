@@ -1,0 +1,50 @@
+"""The held-out labels stay frozen until the manifest is regenerated on purpose."""
+import json
+import pathlib
+import unittest
+
+from experiments.freeze_heldout import differences
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+HELDOUT = ROOT / "benchmarks" / "heldout_v1"
+STATUS = "draft - pending instructor spot-check"
+
+
+class HeldoutFreezeTest(unittest.TestCase):
+    def test_manifest_matches_the_labeled_files(self):
+        problems = differences()
+        self.assertEqual(problems, [], "\n".join(problems))
+
+    def test_draft_status_and_minimum_size(self):
+        responses = json.loads((HELDOUT / "responses.json").read_text(encoding="utf-8"))
+        explanations = json.loads((HELDOUT / "explanations.json").read_text(encoding="utf-8"))
+        students = json.loads((HELDOUT / "loop_students.json").read_text(encoding="utf-8"))
+        self.assertEqual(responses["labels_status"], STATUS)
+        self.assertEqual(explanations["labels_status"], STATUS)
+        self.assertGreaterEqual(len(responses["items"]), 40)
+        self.assertGreaterEqual(len(explanations["items"]), 60)
+        packs = {item["pack_id"] for item in responses["items"]}
+        self.assertIn("investment-memo", packs)
+        self.assertIn("dcf-valuation", packs)
+        self.assertGreaterEqual(len(packs), 3)
+        labels = [item["label"] for item in explanations["items"]]
+        self.assertEqual(labels.count("correct"), labels.count("incorrect"))
+        self.assertEqual(labels.count("correct"), labels.count("ambiguous"))
+        features = {feature for item in explanations["items"] for feature in item["features"]}
+        self.assertTrue({"negation", "quoted_misconception", "numeric", "discipline_qualifier"} <= features)
+        self.assertGreaterEqual(len(students["items"]), 12)
+        sheet = (HELDOUT / "review.md").read_text(encoding="utf-8")
+        self.assertIn(STATUS, sheet)
+        self.assertIn("dcf-i1", sheet)
+
+    def test_regression_benchmark_is_separate(self):
+        regression = json.loads((ROOT / "benchmarks" / "regression" / "challenge_75.json").read_text(encoding="utf-8"))
+        heldout = json.loads((HELDOUT / "explanations.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(regression), 75)
+        old = {item["explanation"] for item in regression}
+        fresh = {item["explanation"] for item in heldout["items"]}
+        self.assertFalse(old & fresh)
+
+
+if __name__ == "__main__":
+    unittest.main()

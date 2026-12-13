@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-intervention-lab.local/canvas-assignment.json",
+  "title": "Canvas assignment (subset)",
+  "description": "GET /api/v1/courses/:course_id/assignments/:id with include[]=rubric. rubric is the criterion array Canvas returns. rubric_settings is the sibling object.",
+  "type": "object",
+  "required": ["id", "course_id", "name", "points_possible", "submission_types", "published", "rubric", "rubric_settings"],
+  "properties": {
+    "id": {"type": "integer", "minimum": 1},
+    "course_id": {"type": "integer", "minimum": 1},
+    "name": {"type": "string", "minLength": 1},
+    "description": {"type": "string"},
+    "points_possible": {"type": "number", "minimum": 0},
+    "submission_types": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "published": {"type": "boolean"},
+    "rubric": {"type": "array", "minItems": 1},
+    "rubric_settings": {"type": "object"}
+  }
+}

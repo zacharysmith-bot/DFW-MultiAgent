@@ -1,0 +1,19 @@
+{
+  "id": 99001,
+  "user_id": 417,
+  "assignment_id": 88021,
+  "body": "<p>I recommend holding the equity index fund. Drawdown risk is real, but I have not attached a number.</p>",
+  "url": null,
+  "submission_type": "online_text_entry",
+  "workflow_state": "submitted",
+  "submitted_at": "2026-11-02T15:04:00Z",
+  "attachments": [
+    {
+      "id": 77,
+      "display_name": "notes.txt",
+      "filename": "notes.txt",
+      "content-type": "text/plain",
+      "text": "Checked the fact sheet headline only."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "status": "fixture",
+  "fixture": true,
+  "headline": "TEST FIXTURE — not a real run",
+  "run_id": "fixture-not-a-run",
+  "labels_status": "draft - pending instructor spot-check",
+  "warning": "TEST FIXTURE — not a real run. These numbers are not model output.",
+  "call_plan": {"model_calls_total": 4, "baseline_model_calls": 0},
+  "scoring": {
+    "rows": [
+      {"model": "fixture-model", "n": 4, "exact_agreement": 0.5, "within_one_agreement": 0.75, "quadratic_weighted_kappa": 0.4, "quote_validity": 1, "json_validity": 1}
+    ]
+  },
+  "feedback": {"rows": [{"model": "fixture-model", "n": 4, "valid_output_rate": 0.5, "fallback_rate": 0.5}]},
+  "verification": {"rows": [{"model": "fixture-model", "n": 4, "false_accept_rate": 0.25, "abstention_rate": 0.5, "recall_correct": 0.5}]},
+  "loop": {"rows": [{"model": "fixture-model", "n": 4, "mastery_rate": 0.75, "mean_attempts_to_mastery": 2, "escalations": 1, "invalid_feedback_reached": 0}]},
+  "latency": {"rows": [{"model": "fixture-model", "calls": 4, "mean_ms": 10, "p50_ms": 10}]}
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-intervention-lab.local/canvas-submission.json",
+  "title": "Canvas submission (subset)",
+  "description": "A submission as the Submissions API returns it. body is the online text entry. attachments[] is Canvas metadata. text and extracted_text are optional local extensions for text a future adapter has already extracted. This schema does not fetch files.",
+  "type": "object",
+  "required": ["id", "user_id", "assignment_id", "submission_type", "workflow_state"],
+  "properties": {
+    "id": {"type": "integer", "minimum": 1},
+    "user_id": {"type": "integer", "minimum": 1},
+    "assignment_id": {"type": "integer", "minimum": 1},
+    "body": {"type": ["string", "null"]},
+    "url": {"type": ["string", "null"]},
+    "submission_type": {"type": "string"},
+    "workflow_state": {"type": "string", "enum": ["submitted", "unsubmitted", "graded", "pending_review"]},
+    "submitted_at": {"type": ["string", "null"]},
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "display_name"],
+        "properties": {
+          "id": {"type": "integer"},
+          "display_name": {"type": "string"},
+          "filename": {"type": "string"},
+          "content-type": {"type": "string"},
+          "text": {"type": "string"},
+          "extracted_text": {"type": "string"}
+        }
+      }
+    }
+  }
+}

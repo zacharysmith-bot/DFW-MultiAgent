@@ -1,0 +1,23 @@
+{
+  "rubric_assessment": {
+    "_4421": {
+      "points": 4,
+      "rating_id": "_4421_4",
+      "comments": "The memo names a hold and the equity index fund."
+    },
+    "_4422": {
+      "points": 2,
+      "rating_id": "_4422_2",
+      "comments": "Drawdown is named, and no measured unit is given."
+    }
+  },
+  "comment": {
+    "text_comment": "Draft for instructor review. This comment has not been posted to Canvas."
+  },
+  "submission_comments": [
+    {
+      "comment": "Draft for instructor review. This comment has not been posted to Canvas.",
+      "group_comment": false
+    }
+  ]
+}

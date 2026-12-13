@@ -4,7 +4,7 @@ from closed_loop import run,summarize
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 class TestClosedLoop(unittest.TestCase):
  def test_twenty_trajectories(self):
-  with (ROOT/'hypothetical_responses.csv').open(newline='') as f:rows=list(csv.DictReader(f))
+  with (ROOT/'archive/legacy/hypothetical_responses.csv').open(newline='') as f:rows=list(csv.DictReader(f))
   records=run(rows,None);s=summarize(records)
   self.assertEqual(len(records),20)
   self.assertEqual(s['students'],20)

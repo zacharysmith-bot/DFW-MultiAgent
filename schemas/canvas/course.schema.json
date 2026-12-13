@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-intervention-lab.local/canvas-course.json",
+  "title": "Canvas course (subset)",
+  "description": "Fields the lab keeps from GET /api/v1/courses/:id. Extra Canvas fields are allowed.",
+  "type": "object",
+  "required": ["id", "name", "course_code", "workflow_state"],
+  "properties": {
+    "id": {"type": "integer", "minimum": 1},
+    "name": {"type": "string", "minLength": 1},
+    "course_code": {"type": "string", "minLength": 1},
+    "workflow_state": {"type": "string", "enum": ["unpublished", "available", "completed", "deleted"]},
+    "account_id": {"type": "integer"}
+  }
+}

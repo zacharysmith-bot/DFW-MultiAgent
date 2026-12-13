@@ -1,0 +1,443 @@
+{
+  "benchmark_id": "heldout_v1",
+  "labels_status": "draft - pending instructor spot-check",
+  "note": "Scripted students. Attempt text is authored. The model under test does not write the student.",
+  "items": [
+    {
+      "id": "loop-im-strong",
+      "pack_id": "investment-memo",
+      "profile": "strong",
+      "attempts": [
+        {
+          "task": "initial",
+          "response": "I recommend holding the equity index fund. Drawdown risk of 18 percent is the figure I am using. If that drawdown exceeded 40 percent I would exit. I checked the expense ratio in the prospectus as of January 2025.",
+          "gold": {
+            "thesis": "4",
+            "quantified_risk": "4",
+            "falsifier": "4",
+            "source_check": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-im-partial",
+      "pack_id": "investment-memo",
+      "profile": "partial",
+      "attempts": [
+        {
+          "task": "initial",
+          "response": "I recommend the equity index fund. Market risk matters to the club.",
+          "gold": {
+            "thesis": "4",
+            "quantified_risk": "2",
+            "falsifier": "0",
+            "source_check": "0"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "I recommend the Treasury ladder for the credit union surplus. Yield risk of 1.2 percent is the gap I measured. If the Treasury yield fell below the CD rate I would switch. I checked the quote on treasury.gov as of April 2025.",
+          "gold": {
+            "thesis": "4",
+            "quantified_risk": "4",
+            "falsifier": "4",
+            "source_check": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-im-weak",
+      "pack_id": "investment-memo",
+      "profile": "weak",
+      "attempts": [
+        {
+          "task": "initial",
+          "response": "Buy something popular.",
+          "gold": {
+            "thesis": "0",
+            "quantified_risk": "0",
+            "falsifier": "0",
+            "source_check": "0"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "I recommend the CD ladder. Interest rate risk is the concern.",
+          "gold": {
+            "thesis": "4",
+            "quantified_risk": "2",
+            "falsifier": "0",
+            "source_check": "0"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "I recommend the CD ladder over the Treasury bills. The yield gap is 0.4 percent. If that gap reversed I would revisit. I confirmed the CD rate on the credit union fact sheet as of June 2025.",
+          "gold": {
+            "thesis": "4",
+            "quantified_risk": "4",
+            "falsifier": "4",
+            "source_check": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-im-stuck",
+      "pack_id": "investment-memo",
+      "profile": "stuck",
+      "attempts": [
+        {
+          "task": "initial",
+          "response": "I like the equity index fund.",
+          "gold": {
+            "thesis": "2",
+            "quantified_risk": "0",
+            "falsifier": "0",
+            "source_check": "0"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "I recommend the Treasury bills. Risk exists.",
+          "gold": {
+            "thesis": "4",
+            "quantified_risk": "2",
+            "falsifier": "0",
+            "source_check": "0"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "I recommend the Treasury bills because the yield looks fine. I checked a website.",
+          "gold": {
+            "thesis": "4",
+            "quantified_risk": "2",
+            "falsifier": "0",
+            "source_check": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-pf-strong",
+      "pack_id": "problem-framing",
+      "profile": "strong",
+      "attempts": [
+        {
+          "task": "initial",
+          "response": "The club treasurer must close the books on a $500 event cap.",
+          "gold": {
+            "specific_user": "4",
+            "measurable_constraint": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-pf-partial",
+      "pack_id": "problem-framing",
+      "profile": "partial",
+      "attempts": [
+        {
+          "task": "initial",
+          "response": "The club treasurer needs help with the budget.",
+          "gold": {
+            "specific_user": "4",
+            "measurable_constraint": "2"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "The food pantry coordinator can book at most 8 volunteer shifts a week.",
+          "gold": {
+            "specific_user": "4",
+            "measurable_constraint": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-pf-weak",
+      "pack_id": "problem-framing",
+      "profile": "weak",
+      "attempts": [
+        {
+          "task": "initial",
+          "response": "Make it better for people.",
+          "gold": {
+            "specific_user": "2",
+            "measurable_constraint": "0"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "The pantry coordinator needs a schedule.",
+          "gold": {
+            "specific_user": "4",
+            "measurable_constraint": "0"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "The pantry coordinator must stay inside a 6 hour Saturday window.",
+          "gold": {
+            "specific_user": "4",
+            "measurable_constraint": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-pf-stuck",
+      "pack_id": "problem-framing",
+      "profile": "stuck",
+      "attempts": [
+        {
+          "task": "initial",
+          "response": "People need the app.",
+          "gold": {
+            "specific_user": "2",
+            "measurable_constraint": "0"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "Users need more time.",
+          "gold": {
+            "specific_user": "2",
+            "measurable_constraint": "2"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "The team needs a deadline.",
+          "gold": {
+            "specific_user": "2",
+            "measurable_constraint": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-rd-strong",
+      "pack_id": "readme-communication",
+      "profile": "strong",
+      "attempts": [
+        {
+          "task": "initial",
+          "response": "Open shifts.xlsx in Excel. First select the Schedule sheet and enter the date.",
+          "gold": {
+            "correct_file": "4",
+            "application": "4",
+            "first_action": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-rd-partial",
+      "pack_id": "readme-communication",
+      "profile": "partial",
+      "attempts": [
+        {
+          "task": "initial",
+          "response": "Open shifts.xlsx in Excel.",
+          "gold": {
+            "correct_file": "4",
+            "application": "4",
+            "first_action": "0"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "Open attendance.xlsx in Google Sheets. First select the Attendance sheet and type the date.",
+          "gold": {
+            "correct_file": "4",
+            "application": "4",
+            "first_action": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-rd-weak",
+      "pack_id": "readme-communication",
+      "profile": "weak",
+      "attempts": [
+        {
+          "task": "initial",
+          "response": "Look around the folder.",
+          "gold": {
+            "correct_file": "0",
+            "application": "0",
+            "first_action": "0"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "Open the attendance file in Excel.",
+          "gold": {
+            "correct_file": "2",
+            "application": "4",
+            "first_action": "0"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "Open attendance.xlsx in Excel. First click the Input sheet and enter Friday.",
+          "gold": {
+            "correct_file": "4",
+            "application": "4",
+            "first_action": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-rd-stuck",
+      "pack_id": "readme-communication",
+      "profile": "stuck",
+      "attempts": [
+        {
+          "task": "initial",
+          "response": "Open a file.",
+          "gold": {
+            "correct_file": "2",
+            "application": "0",
+            "first_action": "0"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "Use a program on the workbook.",
+          "gold": {
+            "correct_file": "2",
+            "application": "2",
+            "first_action": "0"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "Open the spreadsheet in Excel and click.",
+          "gold": {
+            "correct_file": "2",
+            "application": "4",
+            "first_action": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-dc-strong",
+      "pack_id": "dcf-valuation",
+      "profile": "strong",
+      "attempts": [
+        {
+          "task": "initial",
+          "response": "The clinic receipt is an inflow. A higher discount rate lowers today's value. Put a required return in the denominator.",
+          "gold": {
+            "discount_direction": "4",
+            "flow_sign": "4",
+            "rate_choice": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-dc-partial",
+      "pack_id": "dcf-valuation",
+      "profile": "partial",
+      "attempts": [
+        {
+          "task": "initial",
+          "response": "The $1,000 receipt is an inflow. A rate applies.",
+          "gold": {
+            "discount_direction": "0",
+            "flow_sign": "4",
+            "rate_choice": "2"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "The city payment is an outflow. A higher discount rate makes that future cost less negative today. Use a cost of capital unless the payment is risk-free.",
+          "gold": {
+            "discount_direction": "4",
+            "flow_sign": "4",
+            "rate_choice": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-dc-weak",
+      "pack_id": "dcf-valuation",
+      "profile": "weak",
+      "attempts": [
+        {
+          "task": "initial",
+          "response": "Value is value.",
+          "gold": {
+            "discount_direction": "0",
+            "flow_sign": "0",
+            "rate_choice": "0"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "The city will pay money later. A higher rate changes things.",
+          "gold": {
+            "discount_direction": "2",
+            "flow_sign": "2",
+            "rate_choice": "0"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "The city cost is an outflow. A higher discount rate lowers the present burden of that future payment. The rate I mean is a risk-free rate because the payment is contracted.",
+          "gold": {
+            "discount_direction": "4",
+            "flow_sign": "4",
+            "rate_choice": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop-dc-stuck",
+      "pack_id": "dcf-valuation",
+      "profile": "stuck",
+      "attempts": [
+        {
+          "task": "initial",
+          "response": "Use 10 percent.",
+          "gold": {
+            "discount_direction": "0",
+            "flow_sign": "0",
+            "rate_choice": "2"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "The payment is later and the rate is 6 percent.",
+          "gold": {
+            "discount_direction": "0",
+            "flow_sign": "2",
+            "rate_choice": "2"
+          }
+        },
+        {
+          "task": "transfer",
+          "response": "Discount the city number at a discount rate of 6 percent.",
+          "gold": {
+            "discount_direction": "0",
+            "flow_sign": "2",
+            "rate_choice": "4"
+          }
+        }
+      ]
+    }
+  ]
+}
