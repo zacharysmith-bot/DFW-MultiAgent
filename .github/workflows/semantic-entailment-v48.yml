@@ -1,0 +1,27 @@
+name: Learning Lab - Independent Entailment V4.8
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  challenge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test fail-closed NLI logic
+        run: python -m unittest discover -s tests -p 'test_v48.py' -v
+      - name: Install NLI model dependencies
+        run: pip install 'torch' 'transformers>=4.44,<5' 'sentencepiece' 'protobuf'
+      - name: Evaluate frozen 75 cases
+        run: python run_v48.py --out v48_output
+      - name: Upload full audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semantic-entailment-v48-results
+          path: v48_output/
+          if-no-files-found: warn
