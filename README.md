@@ -26,13 +26,7 @@ Keep your current `dfw_agents/`, `v9_feedback.py`, `v8_cases.csv`, `requirements
 | `docs/experiments.js` | `docs/` |
 | `docs/lab3-link.js` | `docs/` |
 
-Commit to `main`. To add an **Experiment Center** button to the existing Lab 2.0 dashboard, edit `docs/index.html` and add this line just before the closing `</body>` tag:
-
-```html
-<script src="lab3-link.js"></script>
-```
-
-This is the only change needed to the existing dashboard. The Experiment Center can also be opened directly at `experiments.html` relative to your published site.
+The Experiment Center is a link in the main sidebar of `docs/index.html`. `docs/lab3-link.js` adds that sidebar link only when it is missing. The Experiment Center can also be opened directly at `experiments.html` relative to your published site.
 
 ## First run: generate results
 
@@ -96,4 +90,4 @@ In the lab, set the base URL to `http://127.0.0.1:8787/v1` and the model to `qwe
 
 ## Next research phase
 
-After the integration test, evaluate the separate diverse synthetic case bank with independent instructor ratings, then develop a secure student-facing pilot with multiple equivalent transfer questions. Do not interpret changes in fabricated scores as evidence of improved learning.
+`tools/diverse_case_benchmark.py` scores all 20 statements in `data/diverse_synthetic_cases.json` with the problem-framing Rubric Pack and runs V9 in approved-instruction mode. It does not call a model and does not invent model feedback. Research & Methods shows that summary. Instructor rating mode stores accuracy, relevance, and actionability in the browser and exports a CSV. Do not read the deterministic scores, or the repeated 20-run acceptance ratios, as a model-acceptance rate or as evidence of learning. A secure student-facing pilot is still future work.
