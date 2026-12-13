@@ -1,0 +1,42 @@
+name: Learning Lab - Independent Concept Verification V4.6
+on:
+  workflow_dispatch:
+    inputs:
+      ai_enabled:
+        type: boolean
+        required: true
+        default: true
+        description: Run local Qwen candidate generation
+permissions:
+  contents: read
+jobs:
+  verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test concept verifier and fallback
+        run: python -m unittest discover -s tests -p 'test_v46.py' -v
+      - name: Install local model dependencies
+        if: ${{ inputs.ai_enabled }}
+        run: pip install -r requirements.txt
+      - name: Run five synthetic cases
+        env:
+          AI_ENABLED: ${{ inputs.ai_enabled }}
+        run: |
+          if [ "$AI_ENABLED" = "true" ]; then
+            python autonomous_v46.py --ai --out v46_output
+          else
+            python autonomous_v46.py --out v46_output
+          fi
+      - name: Upload audit records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: concept-verification-v46-results
+          path: v46_output/
+          if-no-files-found: warn
+          retention-days: 14
