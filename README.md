@@ -1,21 +1,25 @@
-# Learning Intervention Lab 4.1: Cross-Domain Qwen Pilot
+# Learning Intervention Lab 4.2: Structured Output Reliability
 
-**Additive, isolated live-AI experiment.** No changes to the current feedback repair workflow, dashboard, Rubric Pack Builder, or published results.
+**Additive pilot. No existing repository files are replaced.**
 
 ## Install
-Add these files at the same paths in the existing repository:
-- `contract_ai_pilot.py` (root)
-- `data/nine_case_pilot.json`
-- `tests/test_contract_ai_pilot.py`
-- `.github/workflows/contract-ai-pilot.yml`
+Copy only these files to the same relative paths in your existing repository:
+- `contract_ai_v42.py` (root)
+- `tests/test_v42.py`
+- `.github/workflows/contract-ai-v42.yml`
 
-Keep `evidence_contracts.py`, `requirements.txt`, and all existing files. Use a new branch or PR when practical.
+The workflow reuses the existing `evidence_contracts.py`, `data/nine_case_pilot.json`, and `requirements.txt`. Do not replace your current dashboards, Rubric Pack Builder, Feedback Repair Agent, or experiment history.
+
+## What changed
+1. Qwen generates **student-facing prose only**.
+2. Qwen separately extracts structured evidence claims from that prose.
+3. Python safely normalizes case/whitespace for assertion values and accepts a single claim object as a list.
+4. Descriptive assertions are **never guessed** into demonstrated/missing/uncertain.
+5. Failed extraction gets one focused retry. Both raw attempts and validation errors remain in the output.
+6. Every output is flagged for instructor review. No automatic publication or student delivery.
 
 ## Run
-In GitHub Actions, select **Learning Lab - Cross-Domain Qwen Pilot**, then **Run workflow**. Download artifact `cross-domain-qwen-pilot` and inspect `ai_contract_records.json` and `summary.json`.
+GitHub **Actions → Learning Lab - Structured Output V4.2 → Run workflow**. Download `structured-output-v42-results`, containing `records.json` and `summary.json`.
 
-## What it tests
-Nine synthetic cases across finance, economics, risk management, technical communication, and responsible AI use. Qwen must produce student-facing feedback and explicit claims linked to verified fact IDs. Python checks those claims; on failure Qwen gets one repair attempt. Original text, rejected claims, repaired text, and all validation decisions are retained. **No repair is automatically instructor-approved.**
-
-## Boundaries
-The case facts are instructor-authored synthetic labels. Some cases share templates, so this is a feasibility test, not a generalization benchmark. The deterministic validator checks structured fact references but cannot guarantee that the AI's free-text feedback is accurate. Live Qwen inference is not tested in this packaging environment; automated tests use a fake model. No API keys or secrets required.
+## Research boundaries
+This is a feasibility test using nine fictional cases. Passing claim validation only demonstrates consistency with supplied contract statuses; it does not validate the accuracy of the free-text explanation or establish learning gains. Live Qwen inference is not tested in this package environment. The first GitHub run is the integration test.
