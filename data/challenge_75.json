@@ -1,0 +1,602 @@
+[
+  {
+    "id": "dcf-correct-01",
+    "domain": "dcf",
+    "label": "correct",
+    "explanation": "For positive future cash flows, raising the discount rate reduces present value.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-correct-02",
+    "domain": "dcf",
+    "label": "correct",
+    "explanation": "Holding cash flows constant, a larger required return yields a smaller discounted value.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-correct-03",
+    "domain": "dcf",
+    "label": "correct",
+    "explanation": "At 10%, a $100 payment next year is worth less today than at 5%.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-correct-04",
+    "domain": "dcf",
+    "label": "correct",
+    "explanation": "A positive future payment has lower PV when the denominator discount factor grows.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-correct-05",
+    "domain": "dcf",
+    "label": "correct",
+    "explanation": "Increasing the cost of capital lowers the value of unchanged positive future cash flows.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "holdout"
+  },
+  {
+    "id": "dcf-correct-06",
+    "domain": "dcf",
+    "label": "correct",
+    "explanation": "With identical cash flows and dates, the higher discount rate gives a lower valuation.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-correct-07",
+    "domain": "dcf",
+    "label": "correct",
+    "explanation": "The discount rate and present value move in opposite directions for positive cash flows.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-correct-08",
+    "domain": "dcf",
+    "label": "correct",
+    "explanation": "Discounting $200 for two years at 12% yields less PV than at 6%.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-correct-09",
+    "domain": "dcf",
+    "label": "correct",
+    "explanation": "A rising discount rate makes distant positive payments worth less today.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-correct-10",
+    "domain": "dcf",
+    "label": "correct",
+    "explanation": "A higher WACC lowers a DCF valuation when projected positive cash flows remain fixed.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "holdout"
+  },
+  {
+    "id": "dcf-incorrect-01",
+    "domain": "dcf",
+    "label": "incorrect",
+    "explanation": "A higher discount rate actually raises its present value, not lowers it.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-incorrect-02",
+    "domain": "dcf",
+    "label": "incorrect",
+    "explanation": "For the same positive cash flow, increasing WACC increases its discounted value.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-incorrect-03",
+    "domain": "dcf",
+    "label": "incorrect",
+    "explanation": "Higher discount factors make future receipts worth more today.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-incorrect-04",
+    "domain": "dcf",
+    "label": "incorrect",
+    "explanation": "The present value of $100 next year is higher at 10% than at 5%.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-incorrect-05",
+    "domain": "dcf",
+    "label": "incorrect",
+    "explanation": "A larger discount rate reduces the denominator and increases PV.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "holdout"
+  },
+  {
+    "id": "dcf-incorrect-06",
+    "domain": "dcf",
+    "label": "incorrect",
+    "explanation": "Discount-rate sensitivity is positive for unchanged positive cash flows.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-incorrect-07",
+    "domain": "dcf",
+    "label": "incorrect",
+    "explanation": "Raising the required return makes a fixed future cash flow more valuable today.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-incorrect-08",
+    "domain": "dcf",
+    "label": "incorrect",
+    "explanation": "An increase from 6% to 12% increases the PV of a positive payment.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-incorrect-09",
+    "domain": "dcf",
+    "label": "incorrect",
+    "explanation": "DCF value rises as the discount rate rises, all else equal.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-incorrect-10",
+    "domain": "dcf",
+    "label": "incorrect",
+    "explanation": "The higher the WACC, the higher the valuation of the same positive cash flows.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "holdout"
+  },
+  {
+    "id": "dcf-ambiguous-01",
+    "domain": "dcf",
+    "label": "ambiguous",
+    "explanation": "Discount rates influence valuation and should be tested in a sensitivity analysis.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-ambiguous-02",
+    "domain": "dcf",
+    "label": "ambiguous",
+    "explanation": "The impact of WACC depends on the assumptions in the model.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-ambiguous-03",
+    "domain": "dcf",
+    "label": "ambiguous",
+    "explanation": "A higher discount rate changes the present value calculation.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-ambiguous-04",
+    "domain": "dcf",
+    "label": "ambiguous",
+    "explanation": "Investors should examine how the discount rate affects results.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "dcf-ambiguous-05",
+    "domain": "dcf",
+    "label": "ambiguous",
+    "explanation": "The relationship can be explored using a DCF spreadsheet.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "holdout"
+  },
+  {
+    "id": "externality-correct-01",
+    "domain": "externality",
+    "label": "correct",
+    "explanation": "With negative production externalities, unregulated output generally exceeds efficient output.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-correct-02",
+    "domain": "externality",
+    "label": "correct",
+    "explanation": "Pollution costs not borne by producers lead to overproduction relative to the social optimum.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-correct-03",
+    "domain": "externality",
+    "label": "correct",
+    "explanation": "Marginal social cost exceeds private cost, so the market quantity is too high.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-correct-04",
+    "domain": "externality",
+    "label": "correct",
+    "explanation": "Internalizing pollution costs generally reduces output toward the efficient quantity.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-correct-05",
+    "domain": "externality",
+    "label": "correct",
+    "explanation": "The socially efficient quantity is lower than the unregulated market quantity under standard assumptions.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "holdout"
+  },
+  {
+    "id": "externality-correct-06",
+    "domain": "externality",
+    "label": "correct",
+    "explanation": "The market produces more than is socially desirable when pollution is ignored.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-correct-07",
+    "domain": "externality",
+    "label": "correct",
+    "explanation": "A Pigouvian tax can reduce excessive production caused by external costs.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-correct-08",
+    "domain": "externality",
+    "label": "correct",
+    "explanation": "With external damages, the market equilibrium quantity lies above the efficient quantity.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-correct-09",
+    "domain": "externality",
+    "label": "correct",
+    "explanation": "Accounting for pollution shifts the relevant marginal cost upward and lowers efficient output.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-correct-10",
+    "domain": "externality",
+    "label": "correct",
+    "explanation": "The social optimum requires less production than the unregulated equilibrium.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "holdout"
+  },
+  {
+    "id": "externality-incorrect-01",
+    "domain": "externality",
+    "label": "incorrect",
+    "explanation": "The socially efficient quantity is higher than the market quantity under pollution.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-incorrect-02",
+    "domain": "externality",
+    "label": "incorrect",
+    "explanation": "Negative production externalities cause the unregulated market to underproduce.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-incorrect-03",
+    "domain": "externality",
+    "label": "incorrect",
+    "explanation": "Because pollution costs are external, market output is below the social optimum.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-incorrect-04",
+    "domain": "externality",
+    "label": "incorrect",
+    "explanation": "Internalizing external costs raises efficient production above the market level.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-incorrect-05",
+    "domain": "externality",
+    "label": "incorrect",
+    "explanation": "Marginal social cost is below marginal private cost when production pollutes.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "holdout"
+  },
+  {
+    "id": "externality-incorrect-06",
+    "domain": "externality",
+    "label": "incorrect",
+    "explanation": "A Pigouvian tax should increase excessive polluting output.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-incorrect-07",
+    "domain": "externality",
+    "label": "incorrect",
+    "explanation": "Ignoring pollution makes the unregulated quantity too low.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-incorrect-08",
+    "domain": "externality",
+    "label": "incorrect",
+    "explanation": "The market produces less than society wants when firms ignore pollution damage.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-incorrect-09",
+    "domain": "externality",
+    "label": "incorrect",
+    "explanation": "Socially efficient production exceeds unregulated output because of negative external costs.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-incorrect-10",
+    "domain": "externality",
+    "label": "incorrect",
+    "explanation": "Correcting a negative production externality means expanding output.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "holdout"
+  },
+  {
+    "id": "externality-ambiguous-01",
+    "domain": "externality",
+    "label": "ambiguous",
+    "explanation": "Pollution changes the comparison between private and social costs.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-ambiguous-02",
+    "domain": "externality",
+    "label": "ambiguous",
+    "explanation": "An externality may justify a policy intervention.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-ambiguous-03",
+    "domain": "externality",
+    "label": "ambiguous",
+    "explanation": "The efficient quantity depends on marginal benefits and social costs.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-ambiguous-04",
+    "domain": "externality",
+    "label": "ambiguous",
+    "explanation": "Markets can be inefficient when producers do not face all costs.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "externality-ambiguous-05",
+    "domain": "externality",
+    "label": "ambiguous",
+    "explanation": "Taxes may influence the output of polluting firms.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "holdout"
+  },
+  {
+    "id": "var-correct-01",
+    "domain": "var",
+    "label": "correct",
+    "explanation": "A 99% one-day VaR threshold can be exceeded in the remaining tail.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-correct-02",
+    "domain": "var",
+    "label": "correct",
+    "explanation": "VaR does not specify the maximum possible loss.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-correct-03",
+    "domain": "var",
+    "label": "correct",
+    "explanation": "Losses can exceed the reported 99% one-day VaR.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-correct-04",
+    "domain": "var",
+    "label": "correct",
+    "explanation": "A $1 million VaR does not rule out a $2 million loss.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-correct-05",
+    "domain": "var",
+    "label": "correct",
+    "explanation": "VaR identifies a quantile, not an absolute loss cap.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "holdout"
+  },
+  {
+    "id": "var-correct-06",
+    "domain": "var",
+    "label": "correct",
+    "explanation": "The tail beyond VaR can contain larger losses.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-correct-07",
+    "domain": "var",
+    "label": "correct",
+    "explanation": "VaR is a threshold for a horizon and confidence level, not guaranteed protection.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-correct-08",
+    "domain": "var",
+    "label": "correct",
+    "explanation": "A 99% VaR estimate leaves a tail of outcomes beyond the threshold.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-correct-09",
+    "domain": "var",
+    "label": "correct",
+    "explanation": "Expected shortfall examines losses beyond the VaR quantile.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-correct-10",
+    "domain": "var",
+    "label": "correct",
+    "explanation": "The reported VaR number is not the worst loss the portfolio could experience.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "holdout"
+  },
+  {
+    "id": "var-incorrect-01",
+    "domain": "var",
+    "label": "incorrect",
+    "explanation": "VaR is the maximum possible loss for the portfolio.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-incorrect-02",
+    "domain": "var",
+    "label": "incorrect",
+    "explanation": "The VaR threshold is a safety net that prevents larger losses.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-incorrect-03",
+    "domain": "var",
+    "label": "incorrect",
+    "explanation": "Losses cannot exceed the reported one-day VaR.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-incorrect-04",
+    "domain": "var",
+    "label": "incorrect",
+    "explanation": "A 99% VaR is an upper bound on every potential loss.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-incorrect-05",
+    "domain": "var",
+    "label": "incorrect",
+    "explanation": "VaR guarantees that the portfolio cannot lose more than its threshold.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "holdout"
+  },
+  {
+    "id": "var-incorrect-06",
+    "domain": "var",
+    "label": "incorrect",
+    "explanation": "The VaR number is the absolute worst-case scenario.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-incorrect-07",
+    "domain": "var",
+    "label": "incorrect",
+    "explanation": "Tail losses stop at the VaR cutoff.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-incorrect-08",
+    "domain": "var",
+    "label": "incorrect",
+    "explanation": "A $1 million VaR means a $2 million loss is impossible.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-incorrect-09",
+    "domain": "var",
+    "label": "incorrect",
+    "explanation": "VaR eliminates extreme tail risk beyond its estimate.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-incorrect-10",
+    "domain": "var",
+    "label": "incorrect",
+    "explanation": "A one-day VaR is a protective barrier against market crashes.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "holdout"
+  },
+  {
+    "id": "var-ambiguous-01",
+    "domain": "var",
+    "label": "ambiguous",
+    "explanation": "VaR summarizes market risk at a selected confidence level.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-ambiguous-02",
+    "domain": "var",
+    "label": "ambiguous",
+    "explanation": "Risk managers report VaR for a specified time horizon.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-ambiguous-03",
+    "domain": "var",
+    "label": "ambiguous",
+    "explanation": "A portfolio has a 99% one-day VaR of $1 million.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-ambiguous-04",
+    "domain": "var",
+    "label": "ambiguous",
+    "explanation": "VaR can help compare risk exposures across portfolios.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "development"
+  },
+  {
+    "id": "var-ambiguous-05",
+    "domain": "var",
+    "label": "ambiguous",
+    "explanation": "Additional stress testing can complement VaR.",
+    "source": "instructor-authored synthetic benchmark",
+    "split": "holdout"
+  }
+]
