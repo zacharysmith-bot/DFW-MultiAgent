@@ -45,19 +45,19 @@ The Results page reads `docs/data/free_ai/summary.json`. Until a real run is cop
 
 ## Run the experiment on a local machine
 
-Python 3.10 or newer. No third-party packages. Ollama's OpenAI-compatible API is `http://localhost:11434/v1`.
+Python 3.10 or newer. No third-party packages. Ollama is already at `http://localhost:11434`. Reasoning-on calls use native `/api/chat` so `num_ctx` and `think` are honored. The OpenAI-compatible `/v1` route ignores `num_ctx`.
 
-Spot-check `benchmarks/heldout_v1/review.md` first. If you change a label, run `python experiments/freeze_heldout.py` and commit the manifest.
+Spot-check `benchmarks/heldout_v1/review.md` first. If you change a label, run `python experiments/freeze_heldout.py` and commit the manifest. Do not edit the labeled JSON without that step.
 
 ```bash
-python experiments/run.py --dry-run --models gemma4:26b-a4b-it-qat,gemma4:12b,qwen3.5:9b,llama3.1:8b --suite all
-python experiments/run.py --base-url http://localhost:11434/v1 --models gemma4:26b-a4b-it-qat,gemma4:12b,qwen3.5:9b,llama3.1:8b --suite all
+python experiments/run.py --dry-run --config experiments/recommended-16gb.json --suite scoring,feedback,verification --limit 6
+python experiments/run.py --base-url http://localhost:11434/v1 --config experiments/recommended-16gb.json --suite scoring,feedback,verification --limit 6
 python experiments/publish_docs.py results/<run_id>
 ```
 
-A full run is **196 calls per model** and **784 calls** for those four models. The baseline and the ensemble add none. See `experiments/README.md` for suites, `--limit`, resume, and a rough runtime.
+`--limit 6` is a seeded stratified sample (default seed 7): correct, incorrect, and ambiguous explanations, and rubric levels 0, 2, and 4. It is not the first six rows. The command above is **126** calls (seven conditions, no loop). A full run of those conditions, including the simulated loop, is **1,372** calls. The baseline and the ensemble add none. Truncation retries and JSON repair are extra and are not in that count. See `experiments/README.md` for the model matrix, the thinking-off and thinking-on splits (72 and 54 calls), and self-consistency.
 
-Any other OpenAI-compatible free endpoint works with `--base-url` and `--api-key-env`. The key is read from the environment and is not stored in the results.
+Any other OpenAI-compatible free endpoint works with `--base-url`, `--api openai`, and `--api-key-env`. The key is read from the environment and is not stored in the results.
 
 ## Tests
 

@@ -1,0 +1,14 @@
+{
+  "source": "Reconstructed patterns from a read-only audit of the smoke run at commit 43c04c4. These are not model outputs and they are not benchmark labels.",
+  "scoring_empty_level0": 55,
+  "scoring_nonempty_verbatim_failures": 0,
+  "feedback_paraphrase": 16,
+  "normalization_rescued_paraphrases": 0,
+  "false_guarantee_attributions": 2,
+  "notes": [
+    "Every invalid scoring quote was an empty string on a criterion scored 0.",
+    "Every evidence_not_referenced feedback row had an exact student quote and a message that paraphrased instead of pasting it.",
+    "Folding case, whitespace, and quote characters did not put those quotes inside the messages.",
+    "llama3.1:8b twice selected concept no_guarantee and wrote that a plain recommend or do-not-recommend implied a guarantee."
+  ]
+}

@@ -23,10 +23,14 @@ FILES = (
 )
 
 
+def content_digest(data: bytes) -> str:
+    """Hash newline-normalized bytes so a Windows checkout with CRLF still matches."""
+    normalized = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(normalized).hexdigest()
+
+
 def file_hash(path: Path) -> str:
-    digest = hashlib.sha256()
-    digest.update(path.read_bytes())
-    return digest.hexdigest()
+    return content_digest(path.read_bytes())
 
 
 def compute() -> dict:

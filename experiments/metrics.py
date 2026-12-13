@@ -96,6 +96,39 @@ def ensemble_label(votes: list[str]) -> str:
     return "abstain"
 
 
+def aggregate_labels(labels: list[str], rule: str) -> str:
+    """Combine k verification samples.
+
+    ``unanimous`` returns a label only when every sample agrees on correct,
+    incorrect, or ambiguous. Otherwise it abstains, so one incorrect sample
+    blocks a false accept.
+
+    ``majority`` needs more than half of the samples, counting failures.
+    A correct majority still abstains when any sample says incorrect.
+    """
+    allowed = {"correct", "incorrect", "ambiguous"}
+    votes = list(labels)
+    if rule == "unanimous":
+        if votes and all(label == votes[0] for label in votes) and votes[0] in allowed:
+            return votes[0]
+        return "abstain"
+    usable = [label for label in votes if label in allowed]
+    if not votes or not usable:
+        return "abstain"
+    counts = {}
+    for label in usable:
+        counts[label] = counts.get(label, 0) + 1
+    winner = max(counts, key=lambda label: (counts[label], label))
+    if counts[winner] * 2 <= len(votes):
+        return "abstain"
+    if winner == "correct" and counts.get("incorrect", 0):
+        return "abstain"
+    tied = [label for label, count in counts.items() if count == counts[winner]]
+    if len(tied) > 1:
+        return "abstain"
+    return winner
+
+
 def verification_counts(rows) -> dict:
     """rows are (gold, decision) with decision in correct/incorrect/ambiguous/abstain."""
     incorrect = [decision for gold, decision in rows if gold == "incorrect"]

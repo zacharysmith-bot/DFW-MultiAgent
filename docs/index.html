@@ -57,18 +57,18 @@
       </article>
     </section>
     <section id="design" class="view">
-      <div class="viewintro"><span class="chip teal">Protocol</span><p>Each job returns a small JSON object. A deterministic baseline runs beside the models and does not call one. Temperature is 0.</p></div>
+      <div class="viewintro"><span class="chip teal">Protocol</span><p>Each job returns a small JSON object. A deterministic baseline runs beside the models and does not call one. The default temperature is 0. A named condition can turn thinking on or off, set context length on Ollama's native API, and is stored with the run.</p></div>
       <div class="two-cols">
-        <article class="panel"><h2>1. Rubric scoring</h2><p>For each criterion the model returns <code>criterion_id</code>, <code>level</code> (0, 2, or 4), a verbatim <code>evidence_quote</code>, and <code>missing_element</code>. Metrics: exact agreement, within-one-level agreement, quadratic-weighted kappa, quote-validity, JSON-validity.</p></article>
-        <article class="panel"><h2>2. Feedback selection</h2><p>The model picks one concept from an instructor-approved bank and writes a short message. Tier 3 rejects leaked answers, placeholders, unsupported new requirements, and quotes that are not in the student text. Invalid text is replaced by the approved concept. Metrics: valid-output rate and fallback rate.</p></article>
+        <article class="panel"><h2>1. Rubric scoring</h2><p>For each criterion the model returns <code>criterion_id</code>, <code>level</code> (0, 2, or 4), <code>evidence_quote</code>, and <code>missing_element</code>. Level 0 may leave the quote empty when the element is absent. Levels 2 and 4 still need a verbatim span. Quote validity for those levels is reported on its own. Other metrics: exact agreement, within-one-level agreement, quadratic-weighted kappa, JSON validity, and truncation.</p></article>
+        <article class="panel"><h2>2. Feedback selection</h2><p>The model picks one concept from an instructor-approved bank. The quote field must be a span of the student text. The harness shows that span to the student even when the message paraphrases. Tier 3 still rejects leaked answers, placeholders, invented requirements, accusations the student did not write, and fabricated quotes. Invalid text is replaced by the approved concept.</p></article>
         <article class="panel"><h2>3. Explanation verification</h2><p>Classify a candidate explanation as correct, incorrect, or ambiguous. An ensemble accepts "correct" only when at least two of the first three models say correct and none say incorrect. Primary metric: false-accept rate on incorrect explanations. Also abstention and recall on correct items.</p></article>
         <article class="panel"><h2>4. Simulated loop</h2><p>Scripted students at weak, partial, strong, and stuck levels use authored text, not text written by the model under test. They get a diagnosis, approved or checked instruction, then a different transfer task, for at most three attempts. Report mastery of the script, attempts, escalations, and any invalid feedback that reached the student. Mastery here is not a learning gain.</p></article>
       </div>
       <article class="panel">
         <h2>Held-out set</h2>
         <p>Labels are <strong>draft - pending instructor spot-check</strong>. Forty responses across problem framing, README communication, the investment memo, and a discounted-cash-flow pack. Sixty explanations on DCF, WACC, VaR, and externalities, balanced correct / incorrect / ambiguous, with negation, quoted misconceptions, numeric cases, and discipline qualifiers. The older 75-item file stays in <code>benchmarks/regression/</code> because it was reused while the verifiers were built.</p>
-        <p>A full run is 196 calls per model and 784 calls for the four-model command below. The baseline and the ensemble add no calls. <code>--limit</code> and <code>--suite</code> shorten a trial.</p>
-        <pre class="command">python experiments/run.py --base-url http://localhost:11434/v1 --models gemma4:26b-a4b-it-qat,gemma4:12b,qwen3.5:9b,llama3.1:8b --suite all</pre>
+        <p>A full run of the seven named conditions in <code>experiments/recommended-16gb.json</code> is 1,372 model calls. Thinking-off and thinking-on are separate conditions. <code>--limit 6</code> is a seeded sample that includes correct, incorrect, and ambiguous explanations. The commands are in <code>experiments/README.md</code>.</p>
+        <pre class="command">python experiments/run.py --base-url http://localhost:11434/v1 --config experiments/recommended-16gb.json --suite scoring,feedback,verification --limit 6</pre>
       </article>
     </section>
     <section id="results" class="view">

@@ -37,6 +37,8 @@ class LocalModel:
 class Store:
  def __init__(self,path):
   self.conn=sqlite3.connect(str(path));self.conn.execute('CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY, student TEXT, session TEXT, stage TEXT, payload TEXT, created REAL)');self.conn.commit()
+ def close(self):
+  self.conn.close()
  def add(self,student,session,stage,payload):
   self.conn.execute('INSERT INTO events VALUES (?,?,?,?,?,?)',(str(uuid.uuid4()),student,session,stage,json.dumps(payload),time.time()));self.conn.commit()
  def events(self,student=None,session=None):
