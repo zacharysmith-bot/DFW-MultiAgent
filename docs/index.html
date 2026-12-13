@@ -4,30 +4,93 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#112a43">
-  <title>Learning Intervention Lab | Observatory</title>
+  <title>Learning Intervention Lab</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="rubric.css">
   <link rel="stylesheet" href="ux.css">
+  <link rel="stylesheet" href="story.css">
 </head>
 <body>
 <div class="shell">
   <aside class="sidebar">
-    <div class="brand"><div class="mark">L<span>✦</span></div><div><strong>Learning<br>Intervention Lab</strong><small>RESEARCH OBSERVATORY</small></div></div>
+    <div class="brand"><div class="mark">L<span>✦</span></div><div><strong>Learning<br>Intervention Lab</strong><small>FREE-AI STUDY</small></div></div>
     <nav aria-label="Main navigation">
-      <button class="nav active" data-view="observatory" type="button"><span>◫</span> Observatory</button>
-      <button class="nav" data-view="journey" type="button"><span>◎</span> Student Journey</button>
-      <button class="nav" data-view="instructor" type="button"><span>▥</span> Instructor Intelligence</button>
-      <button class="nav" data-view="experience" type="button"><span>✧</span> Experience the Lab</button>
-      <button class="nav" data-view="builder" type="button"><span>✎</span> Rubric Pack Builder</button>
-      <button class="nav" data-view="research" type="button"><span>◈</span> Research &amp; Methods</button>
-      <a class="nav" href="experiments.html" data-lil-experiments="true"><span aria-hidden="true">↗</span> Experiment Center</a>
+      <button class="nav active" data-view="overview" type="button">Overview</button>
+      <button class="nav" data-view="design" type="button">Experiment design</button>
+      <button class="nav" data-view="results" type="button">Results</button>
+      <button class="nav" data-view="experience" type="button">Try it</button>
+      <button class="nav" data-view="builder" type="button">Builder</button>
+      <button class="nav" data-view="instructor" type="button">Instructor tools</button>
+      <button class="nav" data-view="research" type="button">Methods</button>
+      <button class="nav" data-view="canvas" type="button">Canvas roadmap</button>
     </nav>
     <div class="sidebar-foot"><div class="status-dot"></div> Synthetic demonstration<br><span>Local browser interaction</span></div>
   </aside>
   <main class="main">
     <header class="topbar"><div><div class="eyebrow">LEARNING INTERVENTION LAB / <span id="breadcrumb">OBSERVATORY</span></div><h1 id="title">Learning Observatory</h1><p id="subtitle">Evidence-led insights into instructional gaps and AI feedback quality.</p></div><div class="top-actions"><span class="badge">● Research prototype</span><button id="export" class="outline" type="button">Export visible data ↓</button></div></header>
-    <div class="banner"><strong>Important research boundary</strong> <span>V9 feedback results are precomputed model outputs. Student trajectories are separately constructed illustrations. Neither is evidence of actual learning gains.</span></div>
-    <section id="observatory" class="view active">
+    <div class="banner"><strong>Research boundary</strong> <span>No result on this site is a learning gain. Model text is not delivered to a student unless it passes a check, and even then this build is a study, not a grade.</span></div>
+    <section id="overview" class="view active">
+      <section class="start-here" aria-labelledby="startHereTitle">
+        <h2 id="startHereTitle">The question</h2>
+        <p>Can free, local AI automate a formative loop — assessment, evidence-based diagnosis, personalized instruction, content verification, a different transfer task, adaptation, and instructor oversight — without teaching something false?</p>
+        <div class="start-grid">
+          <button type="button" class="start-card" data-entry="design"><span class="start-kicker">Design</span><strong>How the test is split</strong><span>Four narrow jobs, not one open-ended essay the model grades itself.</span></button>
+          <button type="button" class="start-card" data-entry="results"><span class="start-kicker">Results</span><strong>What was measured</strong><span>Empty until a local Ollama run is published. No placeholder scores.</span></button>
+          <button type="button" class="start-card" data-entry="practice"><span class="start-kicker">Practice</span><strong>Student Practice</strong><span>Open the adaptive Rubric Pack lab.</span></button>
+          <button type="button" class="start-card" data-entry="instructor"><span class="start-kicker">Review</span><strong>Instructor Review</strong><span>Rate prior synthetic feedback. Ratings stay in this browser.</span></button>
+        </div>
+      </section>
+      <h2>The loop</h2>
+      <ol class="loop-steps">
+        <li class="loop-step"><span class="n">1</span><strong>Assessment</strong><span>Score each rubric criterion from the student's own words.</span></li>
+        <li class="loop-step"><span class="n">2</span><strong>Diagnosis</strong><span>Name the gap that is observable. Do not invent a misconception.</span></li>
+        <li class="loop-step"><span class="n">3</span><strong>Instruction</strong><span>Choose an instructor-approved concept and personalize it.</span></li>
+        <li class="loop-step"><span class="n">4</span><strong>Verification</strong><span>Accept an explanation only when the check is willing to stand behind it.</span></li>
+        <li class="loop-step"><span class="n">5</span><strong>Transfer</strong><span>Ask a different question. Do not regrade the same sentence.</span></li>
+        <li class="loop-step"><span class="n">6</span><strong>Adaptation</strong><span>Up to three attempts, then stop.</span></li>
+        <li class="loop-step"><span class="n">7</span><strong>Oversight</strong><span>Escalate. The instructor is not in the routine path, and is not removed.</span></li>
+      </ol>
+      <article class="panel">
+        <h2>Honest status</h2>
+        <p>Earlier runs used a small Qwen model on CPU inside GitHub Actions. They showed that local inference is possible. They did not show that free AI produces feedback safe to teach. On a 75-explanation set that was reused during development, version 4.7 falsely accepted 13 of 30 incorrect explanations. Version 4.8, a separate NLI classifier, had zero false accepts and abstained on most items. That set is now a regression file, not an unseen test.</p>
+        <p>The next measurement is a fresh held-out set, run on a local machine with Ollama. Those numbers are not on this page yet.</p>
+      </article>
+    </section>
+    <section id="design" class="view">
+      <div class="viewintro"><span class="chip teal">Protocol</span><p>Each job returns a small JSON object. A deterministic baseline runs beside the models and does not call one. Temperature is 0.</p></div>
+      <div class="two-cols">
+        <article class="panel"><h2>1. Rubric scoring</h2><p>For each criterion the model returns <code>criterion_id</code>, <code>level</code> (0, 2, or 4), a verbatim <code>evidence_quote</code>, and <code>missing_element</code>. Metrics: exact agreement, within-one-level agreement, quadratic-weighted kappa, quote-validity, JSON-validity.</p></article>
+        <article class="panel"><h2>2. Feedback selection</h2><p>The model picks one concept from an instructor-approved bank and writes a short message. Tier 3 rejects leaked answers, placeholders, unsupported new requirements, and quotes that are not in the student text. Invalid text is replaced by the approved concept. Metrics: valid-output rate and fallback rate.</p></article>
+        <article class="panel"><h2>3. Explanation verification</h2><p>Classify a candidate explanation as correct, incorrect, or ambiguous. An ensemble accepts "correct" only when at least two of the first three models say correct and none say incorrect. Primary metric: false-accept rate on incorrect explanations. Also abstention and recall on correct items.</p></article>
+        <article class="panel"><h2>4. Simulated loop</h2><p>Scripted students at weak, partial, strong, and stuck levels use authored text, not text written by the model under test. They get a diagnosis, approved or checked instruction, then a different transfer task, for at most three attempts. Report mastery of the script, attempts, escalations, and any invalid feedback that reached the student. Mastery here is not a learning gain.</p></article>
+      </div>
+      <article class="panel">
+        <h2>Held-out set</h2>
+        <p>Labels are <strong>draft - pending instructor spot-check</strong>. Forty responses across problem framing, README communication, the investment memo, and a discounted-cash-flow pack. Sixty explanations on DCF, WACC, VaR, and externalities, balanced correct / incorrect / ambiguous, with negation, quoted misconceptions, numeric cases, and discipline qualifiers. The older 75-item file stays in <code>benchmarks/regression/</code> because it was reused while the verifiers were built.</p>
+        <p>A full run is 196 calls per model and 784 calls for the four-model command below. The baseline and the ensemble add no calls. <code>--limit</code> and <code>--suite</code> shorten a trial.</p>
+        <pre class="command">python experiments/run.py --base-url http://localhost:11434/v1 --models gemma4:26b-a4b-it-qat,gemma4:12b,qwen3.5:9b,llama3.1:8b --suite all</pre>
+      </article>
+    </section>
+    <section id="results" class="view">
+      <div class="viewintro"><span class="chip blue">Published summaries only</span><p>This view reads <code>docs/data/free_ai/summary.json</code>. It does not estimate a score when that file says the run is still pending.</p></div>
+      <p id="fixtureBanner" class="sample-disclosure" hidden>TEST FIXTURE — not a real run. These numbers were written for a layout check. They are not model output and they are not on the public results file.</p>
+      <p id="resultsEmpty" class="empty-state" role="status">No results yet - run pending</p>
+      <p id="resultsWarning" class="muted"></p>
+      <div id="resultsBody"></div>
+    </section>
+    <section id="canvas" class="view">
+      <div class="viewintro"><span class="chip violet">Not connected</span><p>A later course can plug in behind <code>adapters/canvas/</code>. This site does not call Canvas and does not store a token.</p></div>
+      <article class="panel">
+        <h2>What the adapter will do</h2>
+        <ol class="roadmap">
+          <li><strong>Fetch the assignment and rubric</strong><span>Course, assignment, the <code>rubric</code> array, and <code>rubric_settings</code>, in the shapes Canvas returns.</span></li>
+          <li><strong>Fetch submissions</strong><span><code>body</code> plus attachment text that a future adapter has already extracted. This build does not download files.</span></li>
+          <li><strong>Post a draft</strong><span><code>rubric_assessment</code> keyed by criterion id, plus <code>comment.text_comment</code>. <code>submission_comments</code> repeats that comment with <code>group_comment</code> false. An instructor would still publish it.</span></li>
+        </ol>
+        <p>The converter maps Canvas ratings onto Rubric Pack levels 0, 2, and 4. Imported signals and exemplars are placeholders until someone authors them in the Builder. The stub raises an error and makes no network call.</p>
+      </article>
+    </section>
+    <section id="observatory" class="view">
       <section class="start-here" aria-labelledby="startHereTitle">
         <h2 id="startHereTitle">Start here</h2>
         <p>Choose a path before reading the research figures.</p>
@@ -136,7 +199,7 @@
         <div class="rp-actions"><button type="button" id="downloadPack" class="outline">Download JSON</button><button type="button" id="testPack" class="primary">Test in Practice Lab</button></div>
       </div>
     </section>
-    <section id="research" class="view"><div class="viewintro"><span class="chip blue">Methods &amp; transparency</span><p>What has been implemented, what has been measured, and what remains to be validated.</p></div><div class="three-cols"><article class="panel"><div class="big-number" id="researchCases">—</div><h3>V9 feedback cases</h3><p id="researchCaseNote">Precomputed Qwen outputs across repeated synthetic competency patterns.</p></article><article class="panel"><div class="big-number" id="researchJourneys">—</div><h3>Illustrative trajectories</h3><p>Manually constructed examples to demonstrate the user interface, not observed improvement.</p></article><article class="panel"><div class="big-number">0</div><h3>Real students</h3><p>No protected education records, real-student assessments, or empirical learning outcomes are included.</p></article></div><div class="panel"><h2>Evidence provenance</h2><div class="method-grid"><div><h3>Model-generated</h3><p>V9 raw instructional feedback generated with a local Qwen model on GitHub Actions. Some outputs were rejected by contradiction, placeholder, or constraint checks. Raw model text is unchanged; rejected cases show the approved fallback.</p></div><div><h3>Deterministic</h3><p>Observable evidence checks, validation flags, approved fallback instruction, and browser-only rubric-pack scoring. Optional AI coaching stays off unless this browser is pointed at a local or free endpoint, and rejected model text is discarded.</p></div><div><h3>Instructor-authored / illustrative</h3><p>Competency definitions, approved examples, transfer tasks, and fictional learning trajectories.</p></div></div></div><div class="panel" id="diversePanel"><h2>Diverse synthetic cases</h2><p id="diverseSummary" class="muted">Loading the deterministic diverse-case check…</p><div id="diverseDetail"></div></div><div class="panel"><h2>Research roadmap</h2><ol class="roadmap"><li><strong>Independent instructor review</strong><span>Rate accepted and rejected feedback for accuracy, relevance, and actionability in Instructor rating mode, then export the CSV.</span></li><li><strong>Diverse synthetic challenge set</strong><span id="diverseRoadmap">The deterministic check scores all 20 varied statements with the rubric pack and the V9 approved-instruction path. It does not call a model. The summary above is that check, not a model-acceptance rate.</span></li><li><strong>Secure student pilot</strong><span>Use institution-approved authentication and data storage, not a public GitHub repository.</span></li><li><strong>Learning evaluation</strong><span>Compare instructional conditions with unseen transfer items and delayed reassessment.</span></li></ol></div></section>
+    <section id="research" class="view"><div class="viewintro"><span class="chip blue">Methods &amp; limitations</span><p>What has been implemented, what has been measured, and what remains unproven. Prior views stay available because they hold the V9 record.</p><p><button type="button" class="outline" data-open-view="observatory">Prior V9 evidence</button> <button type="button" class="outline" data-open-view="journey">Illustrative journeys</button> <a href="experiments.html" data-lil-experiments="true">Legacy experiment record</a></p></div><div class="panel"><h2>Prior contaminated benchmark</h2><p>December 2026 project record for the 75-explanation file. It was reused while the verifiers were built, so these figures are not an unseen estimate. Version 4.7 falsely accepted 13 incorrect explanations. Version 4.8 accepted none and abstained on most.</p><div class="tablewrap"><table><thead><tr><th>Measure</th><th>V4.6</th><th>V4.7</th><th>V4.8</th></tr></thead><tbody><tr><td>Overall accuracy</td><td>21.3%</td><td>44.0%</td><td>29.3%</td></tr><tr><td>Incorrect detected</td><td>1/30</td><td>8/30</td><td>3/30</td></tr><tr><td>Incorrect accepted as correct</td><td>0</td><td>13</td><td>0</td></tr><tr><td>Correct recognized</td><td>0/30</td><td>17/30</td><td>4/30</td></tr><tr><td>Correct falsely rejected</td><td>0</td><td>3</td><td>0</td></tr><tr><td>Ambiguous recognized</td><td>15/15</td><td>8/15</td><td>15/15</td></tr></tbody></table></div></div><div class="three-cols"><article class="panel"><div class="big-number" id="researchCases">—</div><h3>V9 feedback cases</h3><p id="researchCaseNote">Precomputed Qwen outputs across repeated synthetic competency patterns.</p></article><article class="panel"><div class="big-number" id="researchJourneys">—</div><h3>Illustrative trajectories</h3><p>Manually constructed examples to demonstrate the user interface, not observed improvement.</p></article><article class="panel"><div class="big-number">0</div><h3>Real students</h3><p>No protected education records, real-student assessments, or empirical learning outcomes are included.</p></article></div><div class="panel"><h2>Evidence provenance</h2><div class="method-grid"><div><h3>Model-generated</h3><p>V9 raw instructional feedback generated with a local Qwen model on GitHub Actions. Some outputs were rejected by contradiction, placeholder, or constraint checks. Raw model text is unchanged; rejected cases show the approved fallback.</p></div><div><h3>Deterministic</h3><p>Observable evidence checks, validation flags, approved fallback instruction, and browser-only rubric-pack scoring. Optional AI coaching stays off unless this browser is pointed at a local or free endpoint, and rejected model text is discarded.</p></div><div><h3>Instructor-authored / illustrative</h3><p>Competency definitions, approved examples, transfer tasks, and fictional learning trajectories.</p></div></div></div><div class="panel" id="diversePanel"><h2>Diverse synthetic cases</h2><p id="diverseSummary" class="muted">Loading the deterministic diverse-case check…</p><div id="diverseDetail"></div></div><div class="panel"><h2>Research roadmap</h2><ol class="roadmap"><li><strong>Independent instructor review</strong><span>Rate accepted and rejected feedback for accuracy, relevance, and actionability in Instructor rating mode, then export the CSV.</span></li><li><strong>Diverse synthetic challenge set</strong><span id="diverseRoadmap">The deterministic check scores all 20 varied statements with the rubric pack and the V9 approved-instruction path. It does not call a model. The summary above is that check, not a model-acceptance rate.</span></li><li><strong>Secure student pilot</strong><span>Use institution-approved authentication and data storage, not a public GitHub repository.</span></li><li><strong>Learning evaluation</strong><span>Compare instructional conditions with unseen transfer items and delayed reassessment.</span></li></ol></div></section>
     
     <dialog id="aiDialog" aria-labelledby="aiDialogTitle">
       <h2 id="aiDialogTitle">AI Evaluator (Free / Local)</h2>
@@ -151,7 +214,7 @@
       <p id="aiStatus" class="muted" role="status"></p>
       <div class="rp-actions"><button type="button" id="aiSave" class="primary">Save in this tab</button><button type="button" id="aiForget" class="outline">Forget key</button><button type="button" id="aiClose" class="outline">Close</button></div>
     </dialog>
-    <footer>Learning Intervention Lab 3.0 · Research demonstration · Optional AI calls only an endpoint you configure in this browser · No personal data collection by this site</footer>
+    <footer>Learning Intervention Lab · Research demonstration · Optional AI calls only an endpoint you configure in this browser · No personal data collection by this site</footer>
   </main>
 </div>
 <script src="router.js"></script>
@@ -162,5 +225,6 @@
 <script src="app.js"></script>
 <script src="rubric_lab.js"></script>
 <script src="lab3-link.js"></script>
+<script src="results.js"></script>
 </body>
 </html>

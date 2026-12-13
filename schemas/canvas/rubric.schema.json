@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-intervention-lab.local/canvas-rubric.json",
+  "title": "Canvas rubric criterion array",
+  "description": "The rubric array Canvas returns on an assignment. Each criterion has ratings with points. Ids are often strings.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["id", "description", "points", "ratings"],
+    "properties": {
+      "id": {"type": ["string", "integer"]},
+      "description": {"type": "string", "minLength": 1},
+      "long_description": {"type": "string"},
+      "points": {"type": "number", "minimum": 0},
+      "criterion_use_range": {"type": "boolean"},
+      "ratings": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["id", "description", "points"],
+          "properties": {
+            "id": {"type": ["string", "integer"]},
+            "description": {"type": "string"},
+            "long_description": {"type": "string"},
+            "points": {"type": "number"}
+          }
+        }
+      }
+    }
+  }
+}

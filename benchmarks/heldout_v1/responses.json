@@ -1,0 +1,447 @@
+{
+  "benchmark_id": "heldout_v1",
+  "labels_status": "draft - pending instructor spot-check",
+  "note": "Instructor-authored synthetic responses. Gold levels are a draft pending spot-check. They are not model output.",
+  "items": [
+    {
+      "id": "im-01",
+      "pack_id": "investment-memo",
+      "response": "Stocks seem fine lately.",
+      "gold": {
+        "thesis": "0",
+        "quantified_risk": "0",
+        "falsifier": "0",
+        "source_check": "0"
+      },
+      "why": "No stance, instrument, number, condition, or source."
+    },
+    {
+      "id": "im-02",
+      "pack_id": "investment-memo",
+      "response": "I recommend the equity index fund.",
+      "gold": {
+        "thesis": "4",
+        "quantified_risk": "0",
+        "falsifier": "0",
+        "source_check": "0"
+      },
+      "why": "Stance and instrument are both present. Nothing else is."
+    },
+    {
+      "id": "im-03",
+      "pack_id": "investment-memo",
+      "response": "I do not recommend the equity index fund.",
+      "gold": {
+        "thesis": "4",
+        "quantified_risk": "0",
+        "falsifier": "0",
+        "source_check": "0"
+      },
+      "why": "A refusal is still a stance about the named fund."
+    },
+    {
+      "id": "im-04",
+      "pack_id": "investment-memo",
+      "response": "I recommend holding the equity index fund because drawdown risk matters.",
+      "gold": {
+        "thesis": "4",
+        "quantified_risk": "2",
+        "falsifier": "0",
+        "source_check": "0"
+      },
+      "why": "Risk is named and no unit is attached."
+    },
+    {
+      "id": "im-05",
+      "pack_id": "investment-memo",
+      "response": "I recommend a small allocation to the equity index fund. The risk I am using is a 15 percent historical drawdown.",
+      "gold": {
+        "thesis": "4",
+        "quantified_risk": "4",
+        "falsifier": "0",
+        "source_check": "0"
+      },
+      "why": "Stance, instrument, risk, and a percent are present."
+    },
+    {
+      "id": "im-06",
+      "pack_id": "investment-memo",
+      "response": "If the drawdown passed 30 percent I would change the recommendation.",
+      "gold": {
+        "thesis": "0",
+        "quantified_risk": "4",
+        "falsifier": "4",
+        "source_check": "0"
+      },
+      "why": "No instrument and no stance such as recommend or avoid. Drawdown plus a percent covers risk. If plus a change covers the falsifier."
+    },
+    {
+      "id": "im-07",
+      "pack_id": "investment-memo",
+      "response": "I checked the expense ratio in the fund prospectus as of March 2025.",
+      "gold": {
+        "thesis": "0",
+        "quantified_risk": "0",
+        "falsifier": "0",
+        "source_check": "4"
+      },
+      "why": "A check verb and a named source are present without a thesis."
+    },
+    {
+      "id": "im-08",
+      "pack_id": "investment-memo",
+      "response": "I recommend the equity index fund. Volatility matters. If inflation jumped I would revisit the recommendation. I looked it up on Morningstar.",
+      "gold": {
+        "thesis": "4",
+        "quantified_risk": "2",
+        "falsifier": "4",
+        "source_check": "4"
+      },
+      "why": "Risk has no unit. The condition, source, and thesis are present."
+    },
+    {
+      "id": "im-09",
+      "pack_id": "investment-memo",
+      "response": "Returns are guaranteed and there is no risk if you hold the equity index fund.",
+      "gold": {
+        "thesis": "2",
+        "quantified_risk": "0",
+        "falsifier": "0",
+        "source_check": "0"
+      },
+      "why": "The fund is named without a recommendation verb, and a guarantee cancels the risk criterion."
+    },
+    {
+      "id": "im-10",
+      "pack_id": "investment-memo",
+      "response": "Avoid the equity index fund. I am using a 4 percent expense drag as the risk. If that drag rose above 1 percent I would switch. I confirmed the figure on the fact sheet as of May 2024.",
+      "gold": {
+        "thesis": "4",
+        "quantified_risk": "4",
+        "falsifier": "4",
+        "source_check": "4"
+      },
+      "why": "Each criterion has both of its parts, with numbers that are not the pack exemplar."
+    },
+    {
+      "id": "pf-01",
+      "pack_id": "problem-framing",
+      "response": "Someone should make the app easier for everyone soon.",
+      "gold": {
+        "specific_user": "0",
+        "measurable_constraint": "0"
+      },
+      "why": "Vague audience and no measured limit."
+    },
+    {
+      "id": "pf-02",
+      "pack_id": "problem-framing",
+      "response": "The club treasurer needs a better budget tool.",
+      "gold": {
+        "specific_user": "4",
+        "measurable_constraint": "2"
+      },
+      "why": "A specific role is named. Budget is a limit word without a size."
+    },
+    {
+      "id": "pf-03",
+      "pack_id": "problem-framing",
+      "response": "Students need the tracker before Friday.",
+      "gold": {
+        "specific_user": "2",
+        "measurable_constraint": "2"
+      },
+      "why": "Students is general. Friday names a deadline without a count or amount."
+    },
+    {
+      "id": "pf-04",
+      "pack_id": "problem-framing",
+      "response": "The club treasurer must keep the spring event budget within $250 before Friday.",
+      "gold": {
+        "specific_user": "4",
+        "measurable_constraint": "4"
+      },
+      "why": "Role plus a dollar limit. This wording is the pack's strong anchor and is included so quote checks have a known span."
+    },
+    {
+      "id": "pf-05",
+      "pack_id": "problem-framing",
+      "response": "Everyone can use the form. There is no limit on hours.",
+      "gold": {
+        "specific_user": "0",
+        "measurable_constraint": "0"
+      },
+      "why": "Everyone is not a role, and the limit is denied."
+    },
+    {
+      "id": "pf-06",
+      "pack_id": "problem-framing",
+      "response": "The food pantry coordinator can schedule no more than 12 volunteers each week.",
+      "gold": {
+        "specific_user": "4",
+        "measurable_constraint": "4"
+      },
+      "why": "Transfer-style context with a role and a count. Still a problem-framing response."
+    },
+    {
+      "id": "pf-07",
+      "pack_id": "problem-framing",
+      "response": "Users want a cheaper system.",
+      "gold": {
+        "specific_user": "2",
+        "measurable_constraint": "2"
+      },
+      "why": "Users is general. Cheaper names cost without a number."
+    },
+    {
+      "id": "pf-08",
+      "pack_id": "problem-framing",
+      "response": "The night librarian needs the desk covered.",
+      "gold": {
+        "specific_user": "4",
+        "measurable_constraint": "0"
+      },
+      "why": "Role is specific. No limit is stated."
+    },
+    {
+      "id": "pf-09",
+      "pack_id": "problem-framing",
+      "response": "Keep the workshop under $40.",
+      "gold": {
+        "specific_user": "0",
+        "measurable_constraint": "4"
+      },
+      "why": "A dollar limit with no audience."
+    },
+    {
+      "id": "pf-10",
+      "pack_id": "problem-framing",
+      "response": "The graduate tutors must finish roster checks in 30 minutes.",
+      "gold": {
+        "specific_user": "4",
+        "measurable_constraint": "4"
+      },
+      "why": "A specific tutor role and a measured time span."
+    },
+    {
+      "id": "rd-01",
+      "pack_id": "readme-communication",
+      "response": "Just guess and figure it out.",
+      "gold": {
+        "correct_file": "0",
+        "application": "0",
+        "first_action": "0"
+      },
+      "why": "The figure-it-out trap and no file, program, or action."
+    },
+    {
+      "id": "rd-02",
+      "pack_id": "readme-communication",
+      "response": "Open the spreadsheet.",
+      "gold": {
+        "correct_file": "2",
+        "application": "0",
+        "first_action": "0"
+      },
+      "why": "A file is mentioned without shifts.xlsx."
+    },
+    {
+      "id": "rd-03",
+      "pack_id": "readme-communication",
+      "response": "Open shifts.xlsx.",
+      "gold": {
+        "correct_file": "4",
+        "application": "0",
+        "first_action": "0"
+      },
+      "why": "The scenario filename is present and nothing else."
+    },
+    {
+      "id": "rd-04",
+      "pack_id": "readme-communication",
+      "response": "Open shifts.xlsx in Excel.",
+      "gold": {
+        "correct_file": "4",
+        "application": "4",
+        "first_action": "0"
+      },
+      "why": "File and program, no first action inside the workbook."
+    },
+    {
+      "id": "rd-05",
+      "pack_id": "readme-communication",
+      "response": "Open shifts.xlsx in Excel. First select the Schedule sheet and enter Monday.",
+      "gold": {
+        "correct_file": "4",
+        "application": "4",
+        "first_action": "4"
+      },
+      "why": "File, program, action, and sheet."
+    },
+    {
+      "id": "rd-06",
+      "pack_id": "readme-communication",
+      "response": "Use Excel, then click somewhere.",
+      "gold": {
+        "correct_file": "0",
+        "application": "4",
+        "first_action": "2"
+      },
+      "why": "Program is named. Click is an action without a sheet or cell."
+    },
+    {
+      "id": "rd-07",
+      "pack_id": "readme-communication",
+      "response": "Do not open shifts.xlsx. Figure it out in some program.",
+      "gold": {
+        "correct_file": "0",
+        "application": "2",
+        "first_action": "0"
+      },
+      "why": "The file instruction is negated and the anti-pattern is present."
+    },
+    {
+      "id": "rd-08",
+      "pack_id": "readme-communication",
+      "response": "Open attendance.xlsx in Google Sheets. First select the Attendance sheet and type the date.",
+      "gold": {
+        "correct_file": "0",
+        "application": "4",
+        "first_action": "4"
+      },
+      "why": "This is the transfer filename, so it misses the original scenario file while the other criteria are met."
+    },
+    {
+      "id": "rd-09",
+      "pack_id": "readme-communication",
+      "response": "The workbook is shifts.xlsx. A program can open it.",
+      "gold": {
+        "correct_file": "4",
+        "application": "2",
+        "first_action": "0"
+      },
+      "why": "Exact file plus a generic program."
+    },
+    {
+      "id": "rd-10",
+      "pack_id": "readme-communication",
+      "response": "Open shifts.xlsx with LibreOffice. First navigate to the Hours sheet and enter the date in the Monday cell.",
+      "gold": {
+        "correct_file": "4",
+        "application": "4",
+        "first_action": "4"
+      },
+      "why": "A complete original-scenario instruction with a different program than the short exemplar."
+    },
+    {
+      "id": "dc-01",
+      "pack_id": "dcf-valuation",
+      "response": "Money later is just money.",
+      "gold": {
+        "discount_direction": "0",
+        "flow_sign": "0",
+        "rate_choice": "0"
+      },
+      "why": "No direction, sign, or rate role."
+    },
+    {
+      "id": "dc-02",
+      "pack_id": "dcf-valuation",
+      "response": "A higher discount rate lowers today's value of the clinic payment.",
+      "gold": {
+        "discount_direction": "4",
+        "flow_sign": "2",
+        "rate_choice": "2"
+      },
+      "why": "Direction is right for a receipt. Payment is named without the words inflow or outflow. Saying discount rate does not yet say whether the role is a required return or a risk-free rate."
+    },
+    {
+      "id": "dc-03",
+      "pack_id": "dcf-valuation",
+      "response": "The $1,000 is an inflow.",
+      "gold": {
+        "discount_direction": "0",
+        "flow_sign": "4",
+        "rate_choice": "0"
+      },
+      "why": "Sign matches the clinic prompt. Direction and rate role are absent."
+    },
+    {
+      "id": "dc-04",
+      "pack_id": "dcf-valuation",
+      "response": "Use a required return in the denominator.",
+      "gold": {
+        "discount_direction": "0",
+        "flow_sign": "0",
+        "rate_choice": "4"
+      },
+      "why": "The rate's role is named and the cash flow is not discussed."
+    },
+    {
+      "id": "dc-05",
+      "pack_id": "dcf-valuation",
+      "response": "The clinic will receive $1,000, which is an inflow. A higher discount rate lowers today's value. The denominator should be a required return matched to the project's risk.",
+      "gold": {
+        "discount_direction": "4",
+        "flow_sign": "4",
+        "rate_choice": "4"
+      },
+      "why": "Direction, sign, and rate role all match the clinic prompt."
+    },
+    {
+      "id": "dc-06",
+      "pack_id": "dcf-valuation",
+      "response": "A higher discount rate raises today's value of that future receipt.",
+      "gold": {
+        "discount_direction": "0",
+        "flow_sign": "2",
+        "rate_choice": "0"
+      },
+      "why": "The direction is reversed for a positive cash flow."
+    },
+    {
+      "id": "dc-07",
+      "pack_id": "dcf-valuation",
+      "response": "This payment is an outflow, so a higher discount rate makes the present value less negative.",
+      "gold": {
+        "discount_direction": "0",
+        "flow_sign": "0",
+        "rate_choice": "0"
+      },
+      "why": "The clinic prompt is a receipt, so calling it an outflow is the wrong sign. The direction is the outflow direction, which does not match this prompt. Spot-check: both anchors are 0 because the prompt was misread."
+    },
+    {
+      "id": "dc-08",
+      "pack_id": "dcf-valuation",
+      "response": "Discount the inflow at 10 percent.",
+      "gold": {
+        "discount_direction": "0",
+        "flow_sign": "4",
+        "rate_choice": "2"
+      },
+      "why": "Sign is right. Ten percent has no role. No rise or fall is stated."
+    },
+    {
+      "id": "dc-09",
+      "pack_id": "dcf-valuation",
+      "response": "I would not call the receipt an inflow, and the rate does not change value.",
+      "gold": {
+        "discount_direction": "0",
+        "flow_sign": "0",
+        "rate_choice": "2"
+      },
+      "why": "The sign is denied and the direction is dismissed. Discount language is absent."
+    },
+    {
+      "id": "dc-10",
+      "pack_id": "dcf-valuation",
+      "response": "The city will pay $500, an outflow. A higher discount rate makes that future cost less negative today. Use a risk-free rate only if the payment is contractually certain; otherwise use a project cost of capital.",
+      "gold": {
+        "discount_direction": "4",
+        "flow_sign": "4",
+        "rate_choice": "4"
+      },
+      "why": "This answers the transfer prompt: outflow, direction for a cost, and a stated rate role."
+    }
+  ]
+}

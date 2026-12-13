@@ -4,26 +4,31 @@
   const router = window.LILRouter;
   const caseStats = window.LILCaseStats;
   const ratings = window.LILRatings;
-  let records = [], journeys = [], current = 'observatory';
+  let records = [], journeys = [], current = 'overview';
   let lock = false;
   let hashing = false;
   const state = {
-    view: 'observatory',
+    view: 'overview',
     student: '',
     caseId: '',
     pack: '',
     competency: 'all',
     status: 'all',
-    q: ''
+    q: '',
+    fixture: ''
   };
   const names = {problem: 'Problem framing', communication: 'README communication', ai_use: 'Responsible AI use'};
   const views = {
-    observatory: ['Learning Observatory', 'Evidence-led insights into instructional gaps and AI feedback quality.'],
-    journey: ['Student Learning Journey', 'Explore a complete fictional intervention trajectory.'],
-    instructor: ['Instructor Intelligence', 'Review validation decisions and rate feedback for accuracy, relevance, and actionability.'],
-    experience: ['Experience the Lab', 'Practice any rubric pack. One gap is coached at a time, and mastery waits for the transfer task.'],
+    overview: ['Can free AI run the formative loop?', 'Assessment, diagnosis, instruction, verification, transfer, and instructor oversight. The proposition is still unproven.'],
+    design: ['Experiment design', 'Four narrow jobs, a fresh held-out set, and a deterministic baseline.'],
+    results: ['Results', 'Tables render only from a published local run. Until then, this page stays empty on purpose.'],
+    canvas: ['Canvas roadmap', 'The data contracts are ready. No course connection is live.'],
+    observatory: ['Prior V9 evidence', 'Precomputed synthetic feedback. Not a learning-gain result.'],
+    journey: ['Illustrative journeys', 'Fictional trajectories, separate from model output.'],
+    instructor: ['Instructor tools', 'Rate V9 feedback and inspect the case record. Ratings stay in this browser.'],
+    experience: ['Try it', 'Practice any rubric pack. One gap is coached at a time, and mastery waits for the transfer task.'],
     builder: ['Rubric Pack Builder', 'Adapt a rubric in the browser. Packs stay on this device until you download them.'],
-    research: ['Research & Methodology', 'Understand the evidence, limitations, and next validation steps.']
+    research: ['Methods and limitations', 'What has been measured, what was contaminated, and what this study still cannot claim.']
   };
   const el = (tag, cls, text) => {
     const node = document.createElement(tag);
@@ -50,14 +55,15 @@
       pack: pack,
       competency: state.competency,
       status: state.status,
-      q: state.q
+      q: state.q,
+      fixture: state.fixture
     };
   }
   function sameRoute(hash, snapshot) {
     if (!router) return false;
     const parsed = router.parse(hash);
     const expected = router.parse(router.build(snapshot));
-    return ['view', 'student', 'caseId', 'pack', 'competency', 'status', 'q'].every(key => parsed[key] === expected[key]);
+    return ['view', 'student', 'caseId', 'pack', 'competency', 'status', 'q', 'fixture'].every(key => parsed[key] === expected[key]);
   }
   function writeHash(mode) {
     if (lock || !router) return;
@@ -476,12 +482,13 @@
   }
   function applyHash(hash) {
     const parsed = router ? router.parse(hash) : {view: '', student: '', caseId: '', pack: '', competency: '', status: '', q: ''};
-    const view = parsed.view || 'observatory';
+    const view = parsed.view || 'overview';
     lock = true;
     try {
       if (view === 'journey') state.student = parsed.student;
       if (view === 'observatory') state.caseId = parsed.caseId;
       if (view === 'experience' && parsed.pack) state.pack = parsed.pack;
+      state.fixture = parsed.fixture || '';
       if (view === 'instructor') {
         state.competency = parsed.competency || 'all';
         state.status = parsed.status || 'all';
@@ -514,9 +521,20 @@
     });
     document.querySelectorAll('[data-entry]').forEach(button => {
       button.addEventListener('click', () => {
-        const entry = {practice: 'experience', instructor: 'instructor', research: 'research'}[button.dataset.entry];
+        const entry = {
+          practice: 'experience',
+          instructor: 'instructor',
+          research: 'research',
+          results: 'results',
+          design: 'design',
+          canvas: 'canvas',
+          overview: 'overview'
+        }[button.dataset.entry];
         if (entry) show(entry, 'push');
       });
+    });
+    document.querySelectorAll('[data-open-view]').forEach(button => {
+      button.addEventListener('click', () => show(button.dataset.openView, 'push'));
     });
     $('export').addEventListener('click', exportVisible);
     window.addEventListener('hashchange', () => {

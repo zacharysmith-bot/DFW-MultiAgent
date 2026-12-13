@@ -79,6 +79,9 @@ def mismatch_text(gap, user, limit, user_evidence, constraint_evidence):
 
 
 def run_benchmark():
+    legacy = ROOT / "archive" / "legacy"
+    if str(legacy) not in sys.path:
+        sys.path.insert(0, str(legacy))
     import v9_feedback
 
     source = json.loads(SOURCE.read_text(encoding='utf-8'))

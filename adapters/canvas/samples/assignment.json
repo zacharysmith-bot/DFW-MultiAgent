@@ -1,0 +1,44 @@
+{
+  "id": 88021,
+  "course_id": 24011,
+  "name": "Index fund memo",
+  "description": "<p>Write a short memo on a broad U.S. equity index fund. State a recommendation, one quantified risk, a falsifiable assumption, and how you checked one figure.</p>",
+  "points_possible": 16,
+  "grading_type": "points",
+  "submission_types": ["online_text_entry", "online_upload"],
+  "published": true,
+  "rubric_settings": {
+    "id": 5510,
+    "title": "Index fund memo",
+    "points_possible": 16,
+    "free_form_criterion_comments": true,
+    "hide_score_total": false,
+    "hide_points": false
+  },
+  "rubric": [
+    {
+      "id": "_4421",
+      "description": "Recommendation",
+      "long_description": "States a stance and names the index fund.",
+      "points": 4,
+      "criterion_use_range": false,
+      "ratings": [
+        {"id": "_4421_0", "description": "No recommendation is stated.", "long_description": "", "points": 0},
+        {"id": "_4421_2", "description": "A stance or the fund is present, but not both.", "long_description": "", "points": 2},
+        {"id": "_4421_4", "description": "A clear stance and the index fund are both stated.", "long_description": "", "points": 4}
+      ]
+    },
+    {
+      "id": "_4422",
+      "description": "Quantified risk",
+      "long_description": "Pairs a risk with a measured unit.",
+      "points": 4,
+      "criterion_use_range": false,
+      "ratings": [
+        {"id": "_4422_0", "description": "No measured risk is stated.", "long_description": "", "points": 0},
+        {"id": "_4422_2", "description": "A risk is named without a unit.", "long_description": "", "points": 2},
+        {"id": "_4422_4", "description": "A risk is paired with a percent or similar unit.", "long_description": "", "points": 4}
+      ]
+    }
+  ]
+}

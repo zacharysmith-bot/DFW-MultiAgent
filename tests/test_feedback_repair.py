@@ -9,7 +9,7 @@ class Fake:
 class Bad:
  def generate_repair(self,case,raw,issues):return 'You have not identified the audience. Add a budget.'
 class TestRepair(unittest.TestCase):
- def setUp(self):self.case=load_cases(ROOT/'v8_cases.csv')[0];self.raw='Your project lacks a specific audience. Add a measurable budget constraint and specify who will use the tool.'
+ def setUp(self):self.case=load_cases(ROOT/'archive/legacy/v8_cases.csv')[0];self.raw='Your project lacks a specific audience. Add a measurable budget constraint and specify who will use the tool.'
  def test_repair_proposal_is_never_auto_approved(self):
   r=propose(self.case,self.raw,quality(self.raw,self.case),Fake(),quality)
   self.assertEqual(r['status'],'proposed_for_instructor_review');self.assertTrue(r['instructor_review_required']);self.assertTrue(r['validation']['passed'])

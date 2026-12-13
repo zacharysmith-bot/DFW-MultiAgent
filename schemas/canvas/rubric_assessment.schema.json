@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-intervention-lab.local/canvas-rubric-assessment.json",
+  "title": "Outbound draft rubric assessment",
+  "description": "Body the lab would send to PUT /api/v1/courses/:course_id/assignments/:assignment_id/submissions/:user_id. rubric_assessment is keyed by Canvas criterion id. comment.text_comment is the SpeedGrader comment parameter. submission_comments repeats that comment in the list shape the API returns. group_comment stays false. This file is a draft contract, not a live request.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rubric_assessment", "comment", "submission_comments"],
+  "properties": {
+    "rubric_assessment": {"type": "object"},
+    "comment": {
+      "type": "object",
+      "required": ["text_comment"],
+      "properties": {"text_comment": {"type": "string", "minLength": 1}}
+    },
+    "submission_comments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["comment", "group_comment"],
+        "properties": {
+          "comment": {"type": "string", "minLength": 1},
+          "group_comment": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

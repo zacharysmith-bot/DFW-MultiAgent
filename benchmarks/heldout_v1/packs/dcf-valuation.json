@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "id": "dcf-valuation",
+  "title": "Discounted cash flow",
+  "domain": "finance",
+  "version": "1.0.0",
+  "description": "Explain how a discount rate changes today's value of one stated cash flow, including the sign of that flow and what kind of rate is in the denominator.",
+  "initial_prompt": "A clinic will receive $1,000 in one year. Explain whether a higher discount rate raises or lowers today's value, whether this cash flow is an inflow, and what kind of rate belongs in the denominator.",
+  "transfer_prompt": "A city will pay $500 in two years. Explain the discount-rate direction for that future payment, the sign of the cash flow, and whether you mean a risk-free rate or a rate that matches the project's risk.",
+  "criteria": [
+    {
+      "id": "discount_direction",
+      "name": "Discount direction",
+      "description": "States how the discount rate moves today's value for the signed cash flow in the prompt.",
+      "levels": {
+        "0": "The direction is missing or reversed for this cash flow.",
+        "2": "A rate or a value is mentioned without a clear direction.",
+        "4": "The direction matches the sign of the cash flow in the prompt."
+      },
+      "required_signals": [
+        {
+          "id": "direction_word",
+          "label": "Direction",
+          "kind": "keyword",
+          "pattern": "higher|lower|falls|rises|reduces|increases"
+        }
+      ],
+      "anti_patterns": [],
+      "worked_micro_example": "A bakery values a promised payment and says a higher rate lowers today's value.",
+      "guiding_question": "Does a higher discount rate raise or lower today's value of this cash flow?",
+      "revision_nudge": "State the direction for this cash flow. Naming a rate without saying whether value rises or falls is only partial.",
+      "fallback_feedback": "Say whether a higher discount rate raises or lowers today's value, and keep the sign of the cash flow in view."
+    },
+    {
+      "id": "flow_sign",
+      "name": "Cash-flow sign",
+      "description": "Identifies the cash flow as money coming in or money going out.",
+      "levels": {
+        "0": "The sign of the cash flow is missing or denied.",
+        "2": "The payment is named without saying whether it is an inflow or an outflow.",
+        "4": "The response calls the cash flow an inflow or an outflow, matching the prompt."
+      },
+      "required_signals": [
+        {
+          "id": "sign_word",
+          "label": "Sign",
+          "kind": "keyword",
+          "pattern": "inflow|outflow|receive|receives|pay|pays|payment"
+        }
+      ],
+      "anti_patterns": [],
+      "worked_micro_example": "A library fine collected next month is an inflow to the library.",
+      "guiding_question": "Is this cash flow money in or money out?",
+      "revision_nudge": "Name the cash flow as an inflow or an outflow. A bare amount does not show the sign.",
+      "fallback_feedback": "State whether the cash flow is an inflow or an outflow. Do not leave the sign implied."
+    },
+    {
+      "id": "rate_choice",
+      "name": "Rate meaning",
+      "description": "Says what kind of rate is being used, such as a required return or a risk-free rate, instead of a bare percentage with no role.",
+      "levels": {
+        "0": "No rate role is named.",
+        "2": "A percentage is given without saying what economic role it plays.",
+        "4": "The response names the role of the rate, such as required return, cost of capital, or risk-free rate."
+      },
+      "required_signals": [
+        {
+          "id": "rate_role",
+          "label": "Rate role",
+          "kind": "keyword",
+          "pattern": "required return|cost of capital|risk-free|discount rate|wacc"
+        }
+      ],
+      "anti_patterns": [],
+      "worked_micro_example": "A co-op might discount a member refund at its required return.",
+      "guiding_question": "What kind of rate is in the denominator, not just the percent?",
+      "revision_nudge": "Name the role of the rate. A percent by itself does not say whether it is a required return or a risk-free rate.",
+      "fallback_feedback": "Name the kind of rate in the denominator, such as a required return or a risk-free rate."
+    }
+  ],
+  "exemplars": {
+    "0": "Money later is the same as money now, so the rate does not matter.",
+    "2": "The clinic's payment is in one year and a rate applies, but I am not saying which way value moves.",
+    "4": "The $1,000 is an inflow. A higher discount rate lowers today's value. I would use a required return that matches the clinic project's risk, not a guess."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "status": "no_results",
+  "fixture": false,
+  "headline": "No results yet - run pending",
+  "run_id": null,
+  "labels_status": "draft - pending instructor spot-check",
+  "note": "Replace this file by running experiments/publish_docs.py on a finished local run. Do not type scores in by hand.",
+  "scoring": {"rows": []},
+  "feedback": {"rows": []},
+  "verification": {"rows": []},
+  "loop": {"rows": [], "reading": "Mastery in a published run is scripted-student progress after safe instruction, not a learning gain."},
+  "latency": {"rows": []}
+}
