@@ -4,7 +4,7 @@
     "competency": "problem",
     "submitted_evidence": "This project helps student club treasurers organize activities for event 1.",
     "observed_gap": "Specific audience is identified but no measurable constraint appears.",
-    "approved_instruction": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "approved_instruction": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "synthetic": true,
     "mode": "ai_generated",
     "ai_status": "evidence_rejected",
@@ -16,7 +16,8 @@
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": true
       },
       "evidence_consistency": {
         "passed": false,
@@ -25,9 +26,12 @@
         ],
         "review_required": true
       },
+      "issues": [
+        "Claims the audience is missing although student club treasurers are identified"
+      ],
       "reason": "Claims the audience is missing although student club treasurers are identified"
     },
-    "feedback": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "feedback": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "instructor_review_required": true
   },
   {
@@ -35,7 +39,7 @@
     "competency": "communication",
     "submitted_evidence": "Open the file.",
     "observed_gap": "The README does not name a file or first action.",
-    "approved_instruction": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "approved_instruction": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "synthetic": true,
     "mode": "ai_generated",
     "ai_status": "evidence_rejected",
@@ -47,7 +51,8 @@
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": true
       },
       "evidence_consistency": {
         "passed": false,
@@ -56,9 +61,12 @@
         ],
         "review_required": true
       },
+      "issues": [
+        "Overstates the clarity of \"Open the file\""
+      ],
       "reason": "Overstates the clarity of \"Open the file\""
     },
-    "feedback": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "feedback": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "instructor_review_required": true
   },
   {
@@ -66,28 +74,32 @@
     "competency": "ai_use",
     "submitted_evidence": "Asked AI to make a chart for the report.",
     "observed_gap": "The log does not say what the student independently checked or changed.",
-    "approved_instruction": "The missing element is: The AI log identifies a task but does not document a human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
+    "approved_instruction": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
     "synthetic": true,
     "mode": "ai_generated",
-    "ai_status": "accepted",
+    "ai_status": "quality_rejected",
     "raw_ai_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
     "ai_quality": {
-      "passed": true,
+      "passed": false,
       "checks": {
         "nonempty": true,
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": false
       },
       "evidence_consistency": {
         "passed": true,
         "contradictions": [],
         "review_required": false
       },
-      "reason": ""
+      "issues": [
+        "Contains an unfilled template placeholder"
+      ],
+      "reason": "Contains an unfilled template placeholder"
     },
-    "feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
+    "feedback": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
     "instructor_review_required": true
   },
   {
@@ -95,7 +107,7 @@
     "competency": "problem",
     "submitted_evidence": "This project helps student club treasurers organize activities for event 4.",
     "observed_gap": "Specific audience is identified but no measurable constraint appears.",
-    "approved_instruction": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "approved_instruction": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "synthetic": true,
     "mode": "ai_generated",
     "ai_status": "evidence_rejected",
@@ -107,7 +119,8 @@
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": true
       },
       "evidence_consistency": {
         "passed": false,
@@ -116,9 +129,12 @@
         ],
         "review_required": true
       },
+      "issues": [
+        "Claims the audience is missing although student club treasurers are identified"
+      ],
       "reason": "Claims the audience is missing although student club treasurers are identified"
     },
-    "feedback": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "feedback": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "instructor_review_required": true
   },
   {
@@ -126,7 +142,7 @@
     "competency": "communication",
     "submitted_evidence": "Open the file.",
     "observed_gap": "The README does not name a file or first action.",
-    "approved_instruction": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "approved_instruction": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "synthetic": true,
     "mode": "ai_generated",
     "ai_status": "evidence_rejected",
@@ -138,7 +154,8 @@
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": true
       },
       "evidence_consistency": {
         "passed": false,
@@ -147,9 +164,12 @@
         ],
         "review_required": true
       },
+      "issues": [
+        "Overstates the clarity of \"Open the file\""
+      ],
       "reason": "Overstates the clarity of \"Open the file\""
     },
-    "feedback": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "feedback": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "instructor_review_required": true
   },
   {
@@ -157,28 +177,32 @@
     "competency": "ai_use",
     "submitted_evidence": "Asked AI to make a chart for the report.",
     "observed_gap": "The log does not say what the student independently checked or changed.",
-    "approved_instruction": "The missing element is: The AI log identifies a task but does not document a human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
+    "approved_instruction": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
     "synthetic": true,
     "mode": "ai_generated",
-    "ai_status": "accepted",
+    "ai_status": "quality_rejected",
     "raw_ai_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
     "ai_quality": {
-      "passed": true,
+      "passed": false,
       "checks": {
         "nonempty": true,
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": false
       },
       "evidence_consistency": {
         "passed": true,
         "contradictions": [],
         "review_required": false
       },
-      "reason": ""
+      "issues": [
+        "Contains an unfilled template placeholder"
+      ],
+      "reason": "Contains an unfilled template placeholder"
     },
-    "feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
+    "feedback": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
     "instructor_review_required": true
   },
   {
@@ -186,7 +210,7 @@
     "competency": "problem",
     "submitted_evidence": "This project helps student club treasurers organize activities for event 7.",
     "observed_gap": "Specific audience is identified but no measurable constraint appears.",
-    "approved_instruction": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "approved_instruction": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "synthetic": true,
     "mode": "ai_generated",
     "ai_status": "evidence_rejected",
@@ -198,7 +222,8 @@
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": true
       },
       "evidence_consistency": {
         "passed": false,
@@ -207,9 +232,12 @@
         ],
         "review_required": true
       },
+      "issues": [
+        "Claims the audience is missing although student club treasurers are identified"
+      ],
       "reason": "Claims the audience is missing although student club treasurers are identified"
     },
-    "feedback": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "feedback": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "instructor_review_required": true
   },
   {
@@ -217,7 +245,7 @@
     "competency": "communication",
     "submitted_evidence": "Open the file.",
     "observed_gap": "The README does not name a file or first action.",
-    "approved_instruction": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "approved_instruction": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "synthetic": true,
     "mode": "ai_generated",
     "ai_status": "evidence_rejected",
@@ -229,7 +257,8 @@
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": true
       },
       "evidence_consistency": {
         "passed": false,
@@ -238,9 +267,12 @@
         ],
         "review_required": true
       },
+      "issues": [
+        "Overstates the clarity of \"Open the file\""
+      ],
       "reason": "Overstates the clarity of \"Open the file\""
     },
-    "feedback": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "feedback": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "instructor_review_required": true
   },
   {
@@ -248,28 +280,32 @@
     "competency": "ai_use",
     "submitted_evidence": "Asked AI to make a chart for the report.",
     "observed_gap": "The log does not say what the student independently checked or changed.",
-    "approved_instruction": "The missing element is: The AI log identifies a task but does not document a human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
+    "approved_instruction": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
     "synthetic": true,
     "mode": "ai_generated",
-    "ai_status": "accepted",
+    "ai_status": "quality_rejected",
     "raw_ai_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
     "ai_quality": {
-      "passed": true,
+      "passed": false,
       "checks": {
         "nonempty": true,
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": false
       },
       "evidence_consistency": {
         "passed": true,
         "contradictions": [],
         "review_required": false
       },
-      "reason": ""
+      "issues": [
+        "Contains an unfilled template placeholder"
+      ],
+      "reason": "Contains an unfilled template placeholder"
     },
-    "feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
+    "feedback": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
     "instructor_review_required": true
   },
   {
@@ -277,7 +313,7 @@
     "competency": "problem",
     "submitted_evidence": "This project helps student club treasurers organize activities for event 10.",
     "observed_gap": "Specific audience is identified but no measurable constraint appears.",
-    "approved_instruction": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "approved_instruction": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "synthetic": true,
     "mode": "ai_generated",
     "ai_status": "accepted",
@@ -289,13 +325,15 @@
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": true
       },
       "evidence_consistency": {
         "passed": true,
         "contradictions": [],
         "review_required": false
       },
+      "issues": [],
       "reason": ""
     },
     "feedback": "Your excerpt effectively identifies the audience as student club treasurers, which is crucial. However, it lacks a clear measurable constraint that defines what needs to be achieved or how success will be measured. To improve your problem statement, consider adding a specific constraint such as \"A student club treasurer must ensure all expenses related to event 10 do not exceed $250 by Friday.\" This addition would make your problem more actionable and easier to solve.",
@@ -306,7 +344,7 @@
     "competency": "communication",
     "submitted_evidence": "Open the file.",
     "observed_gap": "The README does not name a file or first action.",
-    "approved_instruction": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "approved_instruction": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "synthetic": true,
     "mode": "ai_generated",
     "ai_status": "evidence_rejected",
@@ -318,7 +356,8 @@
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": true
       },
       "evidence_consistency": {
         "passed": false,
@@ -327,9 +366,12 @@
         ],
         "review_required": true
       },
+      "issues": [
+        "Overstates the clarity of \"Open the file\""
+      ],
       "reason": "Overstates the clarity of \"Open the file\""
     },
-    "feedback": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "feedback": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "instructor_review_required": true
   },
   {
@@ -337,28 +379,32 @@
     "competency": "ai_use",
     "submitted_evidence": "Asked AI to make a chart for the report.",
     "observed_gap": "The log does not say what the student independently checked or changed.",
-    "approved_instruction": "The missing element is: The AI log identifies a task but does not document a human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
+    "approved_instruction": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
     "synthetic": true,
     "mode": "ai_generated",
-    "ai_status": "accepted",
+    "ai_status": "quality_rejected",
     "raw_ai_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
     "ai_quality": {
-      "passed": true,
+      "passed": false,
       "checks": {
         "nonempty": true,
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": false
       },
       "evidence_consistency": {
         "passed": true,
         "contradictions": [],
         "review_required": false
       },
-      "reason": ""
+      "issues": [
+        "Contains an unfilled template placeholder"
+      ],
+      "reason": "Contains an unfilled template placeholder"
     },
-    "feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
+    "feedback": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
     "instructor_review_required": true
   },
   {
@@ -366,7 +412,7 @@
     "competency": "problem",
     "submitted_evidence": "This project helps student club treasurers organize activities for event 13.",
     "observed_gap": "Specific audience is identified but no measurable constraint appears.",
-    "approved_instruction": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "approved_instruction": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "synthetic": true,
     "mode": "ai_generated",
     "ai_status": "evidence_rejected",
@@ -378,7 +424,8 @@
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": true
       },
       "evidence_consistency": {
         "passed": false,
@@ -387,9 +434,12 @@
         ],
         "review_required": true
       },
+      "issues": [
+        "Claims the audience is missing although student club treasurers are identified"
+      ],
       "reason": "Claims the audience is missing although student club treasurers are identified"
     },
-    "feedback": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "feedback": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "instructor_review_required": true
   },
   {
@@ -397,7 +447,7 @@
     "competency": "communication",
     "submitted_evidence": "Open the file.",
     "observed_gap": "The README does not name a file or first action.",
-    "approved_instruction": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "approved_instruction": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "synthetic": true,
     "mode": "ai_generated",
     "ai_status": "evidence_rejected",
@@ -409,7 +459,8 @@
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": true
       },
       "evidence_consistency": {
         "passed": false,
@@ -418,9 +469,12 @@
         ],
         "review_required": true
       },
+      "issues": [
+        "Overstates the clarity of \"Open the file\""
+      ],
       "reason": "Overstates the clarity of \"Open the file\""
     },
-    "feedback": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "feedback": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "instructor_review_required": true
   },
   {
@@ -428,28 +482,32 @@
     "competency": "ai_use",
     "submitted_evidence": "Asked AI to make a chart for the report.",
     "observed_gap": "The log does not say what the student independently checked or changed.",
-    "approved_instruction": "The missing element is: The AI log identifies a task but does not document a human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
+    "approved_instruction": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
     "synthetic": true,
     "mode": "ai_generated",
-    "ai_status": "accepted",
+    "ai_status": "quality_rejected",
     "raw_ai_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
     "ai_quality": {
-      "passed": true,
+      "passed": false,
       "checks": {
         "nonempty": true,
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": false
       },
       "evidence_consistency": {
         "passed": true,
         "contradictions": [],
         "review_required": false
       },
-      "reason": ""
+      "issues": [
+        "Contains an unfilled template placeholder"
+      ],
+      "reason": "Contains an unfilled template placeholder"
     },
-    "feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
+    "feedback": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
     "instructor_review_required": true
   },
   {
@@ -457,28 +515,36 @@
     "competency": "problem",
     "submitted_evidence": "This project helps student club treasurers organize activities for event 16.",
     "observed_gap": "Specific audience is identified but no measurable constraint appears.",
-    "approved_instruction": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "approved_instruction": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "synthetic": true,
     "mode": "ai_generated",
-    "ai_status": "accepted",
+    "ai_status": "evidence_rejected",
     "raw_ai_feedback": "Your excerpt effectively identifies the audience as \"student club treasurers,\" which is crucial. However, it lacks a clear measurable constraint that defines what success looks like for your project. To improve, consider specifying a realistic goal such as ensuring all events have their budgets tracked within a week of the event date. This will help you create more actionable problems for students to tackle.",
     "ai_quality": {
-      "passed": true,
+      "passed": false,
       "checks": {
         "nonempty": true,
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": true
       },
       "evidence_consistency": {
-        "passed": true,
-        "contradictions": [],
-        "review_required": false
+        "passed": false,
+        "contradictions": [
+          "Weakens the required measurable constraint by replacing it with a looser goal",
+          "Replaces the identified audience with a generic student audience"
+        ],
+        "review_required": true
       },
-      "reason": ""
+      "issues": [
+        "Weakens the required measurable constraint by replacing it with a looser goal",
+        "Replaces the identified audience with a generic student audience"
+      ],
+      "reason": "Weakens the required measurable constraint by replacing it with a looser goal, Replaces the identified audience with a generic student audience"
     },
-    "feedback": "Your excerpt effectively identifies the audience as \"student club treasurers,\" which is crucial. However, it lacks a clear measurable constraint that defines what success looks like for your project. To improve, consider specifying a realistic goal such as ensuring all events have their budgets tracked within a week of the event date. This will help you create more actionable problems for students to tackle.",
+    "feedback": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "instructor_review_required": true
   },
   {
@@ -486,7 +552,7 @@
     "competency": "communication",
     "submitted_evidence": "Open the file.",
     "observed_gap": "The README does not name a file or first action.",
-    "approved_instruction": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "approved_instruction": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "synthetic": true,
     "mode": "ai_generated",
     "ai_status": "evidence_rejected",
@@ -498,7 +564,8 @@
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": true
       },
       "evidence_consistency": {
         "passed": false,
@@ -507,9 +574,12 @@
         ],
         "review_required": true
       },
+      "issues": [
+        "Overstates the clarity of \"Open the file\""
+      ],
       "reason": "Overstates the clarity of \"Open the file\""
     },
-    "feedback": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "feedback": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "instructor_review_required": true
   },
   {
@@ -517,28 +587,32 @@
     "competency": "ai_use",
     "submitted_evidence": "Asked AI to make a chart for the report.",
     "observed_gap": "The log does not say what the student independently checked or changed.",
-    "approved_instruction": "The missing element is: The AI log identifies a task but does not document a human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
+    "approved_instruction": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
     "synthetic": true,
     "mode": "ai_generated",
-    "ai_status": "accepted",
+    "ai_status": "quality_rejected",
     "raw_ai_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
     "ai_quality": {
-      "passed": true,
+      "passed": false,
       "checks": {
         "nonempty": true,
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": false
       },
       "evidence_consistency": {
         "passed": true,
         "contradictions": [],
         "review_required": false
       },
-      "reason": ""
+      "issues": [
+        "Contains an unfilled template placeholder"
+      ],
+      "reason": "Contains an unfilled template placeholder"
     },
-    "feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
+    "feedback": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
     "instructor_review_required": true
   },
   {
@@ -546,7 +620,7 @@
     "competency": "problem",
     "submitted_evidence": "This project helps student club treasurers organize activities for event 19.",
     "observed_gap": "Specific audience is identified but no measurable constraint appears.",
-    "approved_instruction": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "approved_instruction": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "synthetic": true,
     "mode": "ai_generated",
     "ai_status": "evidence_rejected",
@@ -558,7 +632,8 @@
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": true
       },
       "evidence_consistency": {
         "passed": false,
@@ -567,9 +642,12 @@
         ],
         "review_required": true
       },
+      "issues": [
+        "Claims the audience is missing although student club treasurers are identified"
+      ],
       "reason": "Claims the audience is missing although student club treasurers are identified"
     },
-    "feedback": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "feedback": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "instructor_review_required": true
   },
   {
@@ -577,7 +655,7 @@
     "competency": "communication",
     "submitted_evidence": "Open the file.",
     "observed_gap": "The README does not name a file or first action.",
-    "approved_instruction": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "approved_instruction": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "synthetic": true,
     "mode": "ai_generated",
     "ai_status": "evidence_rejected",
@@ -589,7 +667,8 @@
         "addresses_target": true,
         "actionable": true,
         "not_rubric_commentary": true,
-        "no_unfounded_mastery": true
+        "no_unfounded_mastery": true,
+        "no_unfilled_placeholder": true
       },
       "evidence_consistency": {
         "passed": false,
@@ -598,9 +677,12 @@
         ],
         "review_required": true
       },
+      "issues": [
+        "Overstates the clarity of \"Open the file\""
+      ],
       "reason": "Overstates the clarity of \"Open the file\""
     },
-    "feedback": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "feedback": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "instructor_review_required": true
   }
 ]

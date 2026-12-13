@@ -5,13 +5,13 @@
     "evidence": "This project helps student club treasurers organize activities for event 1.",
     "gap": "Specific audience is identified but no measurable constraint appears.",
     "raw_feedback": "Your excerpt effectively identifies that the project aims to help student club treasurers organize activities for an upcoming event. However, it lacks a clear specification of who will be using this system (the \"real user\") and what specific constraints need to be met (a \"measurable constraint\"). To improve your problem statement, consider specifying a real user such as \"A high school student treasurer\" and a measurable constraint like \"Ensure all activity funds are accounted for by noon on the day of the event.\" This addition would make your problem more actionable and easier to solve.",
-    "final_feedback": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "final_feedback": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "validation": "evidence_rejected",
     "reasons": [
       "Claims the audience is missing although student club treasurers are identified"
     ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S02",
@@ -19,13 +19,13 @@
     "evidence": "Open the file.",
     "gap": "The README does not name a file or first action.",
     "raw_feedback": "Your submission is on track with giving clear, actionable instructions but could benefit from more specificity regarding what exactly needs to be done next after opening the file. Here\u2019s an example of how you might revise it:\n\n---\n\nOpen the file named \"shifts.xlsx\" in Excel. Next, select the \"Schedule\" sheet and enter a date.\n\n---\n\nThis revision provides clearer guidance by specifying that the next step should involve selecting the \"Schedule\" sheet within the \"shifts.xlsx\" file.",
-    "final_feedback": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "final_feedback": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "validation": "evidence_rejected",
     "reasons": [
       "Overstates the clarity of \"Open the file\""
     ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S03",
@@ -33,11 +33,13 @@
     "evidence": "Asked AI to make a chart for the report.",
     "gap": "The log does not say what the student independently checked or changed.",
     "raw_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
-    "final_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
-    "validation": "accepted",
-    "reasons": [],
+    "final_feedback": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
+    "validation": "quality_rejected",
+    "reasons": [
+      "Contains an unfilled template placeholder"
+    ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S04",
@@ -45,13 +47,13 @@
     "evidence": "This project helps student club treasurers organize activities for event 4.",
     "gap": "Specific audience is identified but no measurable constraint appears.",
     "raw_feedback": "Your excerpt effectively identifies that the project aims to help student club treasurers organize activities for an upcoming event. However, it lacks a clear specification of who will benefit from these organized activities (the \"real user\") and what specific constraints need to be met (a \"measurable constraint\"). To improve your problem statement, consider specifying a particular group of users who would benefit most from better organization, such as students involved in various clubs, and outline a key metric they aim to achieve through improved planning, like reducing last-minute stress or increasing event success rates. For example:\nA student club treasurer must ensure all events meet their fundraising goals by organizing efficient activity schedules before the deadline.",
-    "final_feedback": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "final_feedback": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "validation": "evidence_rejected",
     "reasons": [
       "Claims the audience is missing although student club treasurers are identified"
     ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S05",
@@ -59,13 +61,13 @@
     "evidence": "Open the file.",
     "gap": "The README does not name a file or first action.",
     "raw_feedback": "Your submission is on track with giving clear, actionable instructions but could benefit from more specificity regarding what exactly needs to be done next after opening the file. Here\u2019s an example of how you might revise it:\n\n---\n\nOpen the file named \"shifts.xlsx\" in Excel. Next, select the \"Schedule\" sheet and enter a date.\n\n---\n\nThis revision provides clearer guidance by specifying that the next step should involve selecting the \"Schedule\" sheet within the \"shifts.xlsx\" file.",
-    "final_feedback": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "final_feedback": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "validation": "evidence_rejected",
     "reasons": [
       "Overstates the clarity of \"Open the file\""
     ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S06",
@@ -73,11 +75,13 @@
     "evidence": "Asked AI to make a chart for the report.",
     "gap": "The log does not say what the student independently checked or changed.",
     "raw_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
-    "final_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
-    "validation": "accepted",
-    "reasons": [],
+    "final_feedback": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
+    "validation": "quality_rejected",
+    "reasons": [
+      "Contains an unfilled template placeholder"
+    ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S07",
@@ -85,13 +89,13 @@
     "evidence": "This project helps student club treasurers organize activities for event 7.",
     "gap": "Specific audience is identified but no measurable constraint appears.",
     "raw_feedback": "Your excerpt effectively identifies that the project aims to help student club treasurers organize activities for Event 7. However, it lacks a clear specification of who will benefit from these organized activities (the \"real user\") and what specific constraints need to be met (a \"measurable constraint\"). To improve your problem statement, consider specifying a real user such as \"student club members\" and a measurable constraint like \"ensure all events are completed by the end of the semester.\" This would make your problem more actionable and easier to solve.",
-    "final_feedback": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "final_feedback": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "validation": "evidence_rejected",
     "reasons": [
       "Claims the audience is missing although student club treasurers are identified"
     ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S08",
@@ -99,13 +103,13 @@
     "evidence": "Open the file.",
     "gap": "The README does not name a file or first action.",
     "raw_feedback": "Your submission is on track with giving clear, actionable instructions but could benefit from more specificity regarding what exactly needs to be done next after opening the file. Here\u2019s an example of how you might revise it:\n\n---\n\nOpen the file named \"shifts.xlsx\" in Excel. Next, select the \"Schedule\" sheet and enter a date.\n\n---\n\nThis revision provides clearer guidance by specifying that the next step should involve selecting the \"Schedule\" sheet within the \"shifts.xlsx\" file.",
-    "final_feedback": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "final_feedback": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "validation": "evidence_rejected",
     "reasons": [
       "Overstates the clarity of \"Open the file\""
     ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S09",
@@ -113,11 +117,13 @@
     "evidence": "Asked AI to make a chart for the report.",
     "gap": "The log does not say what the student independently checked or changed.",
     "raw_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
-    "final_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
-    "validation": "accepted",
-    "reasons": [],
+    "final_feedback": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
+    "validation": "quality_rejected",
+    "reasons": [
+      "Contains an unfilled template placeholder"
+    ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S10",
@@ -129,7 +135,7 @@
     "validation": "accepted",
     "reasons": [],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S11",
@@ -137,13 +143,13 @@
     "evidence": "Open the file.",
     "gap": "The README does not name a file or first action.",
     "raw_feedback": "Your submission is on track with giving clear, actionable instructions but could benefit from more specificity regarding what exactly needs to be done next after opening the file. Here\u2019s an example of how you might revise it:\n\n---\n\nOpen the file named \"shifts.xlsx\" in Excel. Next, select the \"Schedule\" sheet and enter a date.\n\n---\n\nThis revision provides clearer guidance by specifying that the next step should involve selecting the \"Schedule\" sheet within the \"shifts.xlsx\" file.",
-    "final_feedback": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "final_feedback": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "validation": "evidence_rejected",
     "reasons": [
       "Overstates the clarity of \"Open the file\""
     ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S12",
@@ -151,11 +157,13 @@
     "evidence": "Asked AI to make a chart for the report.",
     "gap": "The log does not say what the student independently checked or changed.",
     "raw_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
-    "final_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
-    "validation": "accepted",
-    "reasons": [],
+    "final_feedback": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
+    "validation": "quality_rejected",
+    "reasons": [
+      "Contains an unfilled template placeholder"
+    ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S13",
@@ -163,13 +171,13 @@
     "evidence": "This project helps student club treasurers organize activities for event 13.",
     "gap": "Specific audience is identified but no measurable constraint appears.",
     "raw_feedback": "Your excerpt effectively identifies that the project aims to help student club treasurers organize activities for Event 13. However, it lacks a clear specification of who will benefit from these organized activities (the \"real user\") and what specific constraints need to be met (a \"measurable constraint\"). To improve your problem statement, consider specifying a real user such as \"student club members\" and a measurable constraint like \"ensure all events are completed by the end of the semester.\" This would make your problem more actionable and easier to solve.",
-    "final_feedback": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "final_feedback": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "validation": "evidence_rejected",
     "reasons": [
       "Claims the audience is missing although student club treasurers are identified"
     ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S14",
@@ -177,13 +185,13 @@
     "evidence": "Open the file.",
     "gap": "The README does not name a file or first action.",
     "raw_feedback": "Your submission is on track with giving clear, actionable instructions but could benefit from more specificity regarding what exactly needs to be done next after opening the file. Here\u2019s an example of how you might revise it:\n\n---\n\nOpen the file named \"shifts.xlsx\" in Excel. Next, select the \"Schedule\" sheet and enter a date.\n\n---\n\nThis revision provides clearer guidance by specifying that the next step should involve selecting the \"Schedule\" sheet within the \"shifts.xlsx\" file.",
-    "final_feedback": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "final_feedback": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "validation": "evidence_rejected",
     "reasons": [
       "Overstates the clarity of \"Open the file\""
     ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S15",
@@ -191,11 +199,13 @@
     "evidence": "Asked AI to make a chart for the report.",
     "gap": "The log does not say what the student independently checked or changed.",
     "raw_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
-    "final_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
-    "validation": "accepted",
-    "reasons": [],
+    "final_feedback": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
+    "validation": "quality_rejected",
+    "reasons": [
+      "Contains an unfilled template placeholder"
+    ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S16",
@@ -203,11 +213,14 @@
     "evidence": "This project helps student club treasurers organize activities for event 16.",
     "gap": "Specific audience is identified but no measurable constraint appears.",
     "raw_feedback": "Your excerpt effectively identifies the audience as \"student club treasurers,\" which is crucial. However, it lacks a clear measurable constraint that defines what success looks like for your project. To improve, consider specifying a realistic goal such as ensuring all events have their budgets tracked within a week of the event date. This will help you create more actionable problems for students to tackle.",
-    "final_feedback": "Your excerpt effectively identifies the audience as \"student club treasurers,\" which is crucial. However, it lacks a clear measurable constraint that defines what success looks like for your project. To improve, consider specifying a realistic goal such as ensuring all events have their budgets tracked within a week of the event date. This will help you create more actionable problems for students to tackle.",
-    "validation": "accepted",
-    "reasons": [],
+    "final_feedback": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "validation": "evidence_rejected",
+    "reasons": [
+      "Weakens the required measurable constraint by replacing it with a looser goal",
+      "Replaces the identified audience with a generic student audience"
+    ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S17",
@@ -215,13 +228,13 @@
     "evidence": "Open the file.",
     "gap": "The README does not name a file or first action.",
     "raw_feedback": "Your submission is on track with giving clear, actionable instructions but could benefit from more specificity regarding what exactly needs to be done next after opening the file. Here\u2019s an example of how you might revise it:\n\n---\n\nOpen the file named \"shifts.xlsx\" in Excel. Next, select the \"Schedule\" sheet and enter a date.\n\n---\n\nThis revision provides clearer guidance by specifying that the next step should involve selecting the \"Schedule\" sheet within the \"shifts.xlsx\" file.",
-    "final_feedback": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "final_feedback": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "validation": "evidence_rejected",
     "reasons": [
       "Overstates the clarity of \"Open the file\""
     ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S18",
@@ -229,11 +242,13 @@
     "evidence": "Asked AI to make a chart for the report.",
     "gap": "The log does not say what the student independently checked or changed.",
     "raw_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
-    "final_feedback": "Your submission demonstrates an attempt to describe an AI-assisted task and what you did independently. However, it lacks clarity in specifying exactly what you verified (missing element) and what changes were made. To improve, consider adding more detail about your independent actions such as checking data accuracy, changing formatting, or rejecting suggestions before finalizing the chart. This will help ensure that the AI's output is aligned with your expectations and enhances the quality of the report.",
-    "validation": "accepted",
-    "reasons": [],
+    "final_feedback": "The missing element is: a documented human verification decision. Describe a genuine AI task and what was checked, changed, rejected, or kept. For example: Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels. Your next practice task: Write an honest AI log entry for a chart recommendation, including the check you actually performed.",
+    "validation": "quality_rejected",
+    "reasons": [
+      "Contains an unfilled template placeholder"
+    ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S19",
@@ -241,13 +256,13 @@
     "evidence": "This project helps student club treasurers organize activities for event 19.",
     "gap": "Specific audience is identified but no measurable constraint appears.",
     "raw_feedback": "Your excerpt effectively identifies that the project aims to help student club treasurers organize activities for event 19. However, it lacks a clear specification of who will benefit from these organized activities (the \"real user\") and what specific constraints need to be met (a \"measurable constraint\"). To improve your problem statement, consider specifying a real user such as \"student club members\" and a measurable constraint like \"ensure all events are completed by the end of the semester.\" This would make your problem more actionable and easier to solve.",
-    "final_feedback": "The missing element is: A specific audience without a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
+    "final_feedback": "The missing element is: a measurable time, budget, or capacity limit. Specify a real user and a measurable constraint in one problem statement. For example: A student club treasurer must track a $250 event budget before Friday. Your next practice task: A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.",
     "validation": "evidence_rejected",
     "reasons": [
       "Claims the audience is missing although student club treasurers are identified"
     ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   },
   {
     "student_id": "S20",
@@ -255,12 +270,12 @@
     "evidence": "Open the file.",
     "gap": "The README does not name a file or first action.",
     "raw_feedback": "Your submission is on track with giving clear, actionable instructions but could benefit from more specificity regarding what exactly needs to be done next after opening the file. Here\u2019s an example of how you might revise it:\n\n---\n\nOpen the file named \"shifts.xlsx\" in Excel. Next, select the \"Schedule\" sheet and enter a date.\n\n---\n\nThis revision provides clearer guidance by specifying that the next step should involve selecting the \"Schedule\" sheet within the \"shifts.xlsx\" file.",
-    "final_feedback": "The missing element is: The README says only \"Open the file\" and does not identify what to open or do first. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
+    "final_feedback": "The missing element is: the exact file or tool to open and the first action. Give reproducible instructions naming the file or tool and the first action. For example: Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date. Your next practice task: Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.",
     "validation": "evidence_rejected",
     "reasons": [
       "Overstates the clarity of \"Open the file\""
     ],
     "instructor_review": true,
-    "provenance": "V9 synthetic feedback experiment"
+    "provenance": "V9 synthetic feedback experiment. Raw model text preserved; validation reapplied with the current checker and no new model run."
   }
 ]

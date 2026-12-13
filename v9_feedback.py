@@ -4,9 +4,18 @@ Uses synthetic cases. Optional local Qwen inference, with raw output diagnostics
 import argparse,csv,json,pathlib,re,collections
 ROOT=pathlib.Path(__file__).resolve().parent
 CONTRACTS={
- 'problem':{'target':'Specify a real user and a measurable constraint in one problem statement.','evidence':'A specific audience without a measurable time, budget, or capacity limit.','example':'A student club treasurer must track a $250 event budget before Friday.','practice':'A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.','terms':['audience','user','constraint','budget','time','limit','measurable']},
- 'communication':{'target':'Give reproducible instructions naming the file or tool and the first action.','evidence':'The README says only "Open the file" and does not identify what to open or do first.','example':'Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date.','practice':'Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.','terms':['file','open','first','excel','tool','step','instruction']},
- 'ai_use':{'target':'Describe a genuine AI task and what was checked, changed, rejected, or kept.','evidence':'The AI log identifies a task but does not document a human verification decision.','example':'Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels.','practice':'Write an honest AI log entry for a chart recommendation, including the check you actually performed.','terms':['ai','checked','verified','changed','rejected','task','data']}}
+ 'problem':{'target':'Specify a real user and a measurable constraint in one problem statement.','missing':'a measurable time, budget, or capacity limit','evidence':'A specific audience without a measurable time, budget, or capacity limit.','example':'A student club treasurer must track a $250 event budget before Friday.','practice':'A library wants a room-booking tool. Name the exact user, a numeric constraint, and connect them in one sentence.','terms':['audience','user','constraint','budget','time','limit','measurable']},
+ 'communication':{'target':'Give reproducible instructions naming the file or tool and the first action.','missing':'the exact file or tool to open and the first action','evidence':'The README says only "Open the file" and does not identify what to open or do first.','example':'Open shifts.xlsx in Excel. First select the Schedule sheet and enter a date.','practice':'Write two steps for opening a new volunteer scheduling workbook, naming the file, tool, and first action.','terms':['file','open','first','excel','tool','step','instruction']},
+ 'ai_use':{'target':'Describe a genuine AI task and what was checked, changed, rejected, or kept.','missing':'a documented human verification decision','evidence':'The AI log identifies a task but does not document a human verification decision.','example':'Asked AI to suggest a chart; checked totals against the spreadsheet and corrected its labels.','practice':'Write an honest AI log entry for a chart recommendation, including the check you actually performed.','terms':['ai','checked','verified','changed','rejected','task','data']}}
+# Bracketed slots the model sometimes echoes instead of writing the omission in words.
+PLACEHOLDER=re.compile(r'(?i)\(\s*missing(?:\s+element)?\s*\)|\[\s*missing(?:\s+element)?\s*\]|\{\{\s*[^}]+\}|\{\s*missing(?:\s+element|_element)?\s*\}|<\s*missing(?:\s+element)?\s*>|\[\s*(?:TODO|INSERT|PLACEHOLDER)\b[^\]]*\]|<\s*(?:TODO|INSERT|PLACEHOLDER)\b[^>]*>')
+CHECK_REASONS={
+ 'nonempty':'Feedback is too short to be instructional',
+ 'addresses_target':'Does not address the learning target',
+ 'actionable':'Does not suggest a concrete next action',
+ 'not_rubric_commentary':'Discusses rubric design instead of the student work',
+ 'no_unfounded_mastery':'Claims unfounded mastery',
+ 'no_unfilled_placeholder':'Contains an unfilled template placeholder'}
 
 def load_cases(path):
  with open(path,encoding='utf-8-sig',newline='') as f:rows=list(csv.DictReader(f))
@@ -24,6 +33,11 @@ def consistency(feedback,case):
    issues.append('Claims the audience is missing although student club treasurers are identified')
   if re.search(r'(?:you (?:have|already) (?:included|specified|identified)|your statement (?:includes|contains)).{0,70}(?:measurable|budget|numeric|constraint)',text):
    issues.append('Claims a measurable constraint is present although none appears')
+  # A "realistic goal" or a handoff to generic students lowers the required measurable constraint.
+  if re.search(r'\b(?:realistic|softer|approximate|rough|flexible|looser|weaker)\s+(?:goal|target|constraint|limit)\b',text):
+   issues.append('Weakens the required measurable constraint by replacing it with a looser goal')
+  if re.search(r'\bproblems for students\b|\bfor students to (?:tackle|solve|complete)\b',text):
+   issues.append('Replaces the identified audience with a generic student audience')
  elif key=='communication':
   if re.search(r'(?:on track|already|currently|sufficiently|effectively).{0,65}(?:clear|actionable|specific|reproducible)',text) or re.search(r'(?:clear|actionable|reproducible).{0,40}(?:instructions|steps).{0,20}(?:already|provided)',text):
    issues.append('Overstates the clarity of "Open the file"')
@@ -43,13 +57,16 @@ def quality(feedback,case):
          'addresses_target':any(t in low for t in contract['terms']),
          'actionable':bool(re.search(r'\b(?:try|write|identify|add|specify|check|checking|compare|comparing|revise|revision|name|include|consider|suggest|recommend|could|should|verify|verification|reject|correct|change|changing)\b',low)),
          'not_rubric_commentary':not bool(re.search(r'\b(?:rubric design|grading criteria are|teacher should change the rubric)\b',low)),
-         'no_unfounded_mastery':not bool(re.search(r'\b(?:you have mastered|definitely understand|guaranteed to pass)\b',low))}
+         'no_unfounded_mastery':not bool(re.search(r'\b(?:you have mastered|definitely understand|guaranteed to pass)\b',low)),
+         'no_unfilled_placeholder':not bool(PLACEHOLDER.search(text))}
  evidence=consistency(text,case)
- return {'passed':all(checks.values()) and evidence['passed'],'checks':checks,'evidence_consistency':evidence,'reason':', '.join([k for k,v in checks.items() if not v]+evidence['contradictions'])}
+ issues=[CHECK_REASONS[k] for k,v in checks.items() if not v]+evidence['contradictions']
+ return {'passed':all(checks.values()) and evidence['passed'],'checks':checks,'evidence_consistency':evidence,'issues':issues,'reason':', '.join(issues)}
 
 def approved_feedback(competency):
  c=CONTRACTS[competency]
- return f'The missing element is: {c["evidence"]} {c["target"]} For example: {c["example"]} Your next practice task: {c["practice"]}'
+ # Name the omission itself. The evidence string describes the submission and is not the missing piece.
+ return f'The missing element is: {c["missing"]}. {c["target"]} For example: {c["example"]} Your next practice task: {c["practice"]}'
 
 class QwenFeedback:
  def __init__(self,model_id='Qwen/Qwen2.5-1.5B-Instruct'):
