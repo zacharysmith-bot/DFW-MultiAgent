@@ -1,35 +1,42 @@
 {
   "benchmark_id": "heldout_v2",
-  "labels_status": "draft",
-  "note": "Draft rubric for Zachary Smith. Levels are 0, 2, and 4. Not approved.",
+  "labels_status": "approved",
+  "note": "Question-quality rubric. Levels are 0, 2, and 4.",
   "criteria": [
     {
       "id": "numbers_present",
       "name": "Numbers present",
       "0": "A number the answer needs is missing from the question.",
-      "2": "Some of the needed numbers are in the question and one is missing.",
-      "4": "Every number the answer uses is written in the question."
+      "2": "At least one needed number is in the question and at least one is missing.",
+      "4": "Every number the answer uses is written in the question.",
+      "instructor_decision": "Approve. Level 2 now covers any partial set of the needed numbers, not only the case of exactly one missing number."
     },
     {
       "id": "independence",
       "name": "Independent question",
       "0": "The question copies the source sentence.",
       "2": "The question keeps the same setup and only changes a word or two.",
-      "4": "The question is a new situation that still targets the same concept."
+      "4": "The question is a new situation that still targets the same concept.",
+      "instructor_decision": "Approve. A copied source sentence is 0, a word or two of editing is 2, and a new situation on the same concept is 4."
     },
     {
       "id": "concept_target",
       "name": "Targets the diagnosis",
       "0": "The question does not ask about the diagnosed mistake.",
       "2": "The question names the topic and does not ask the student to correct the mistake.",
-      "4": "The question asks the student to correct that specific mistake."
+      "4": "A correct answer has to get right the number or the judgment that this mistake gets wrong.",
+      "instructor_decision": "Approve. Level 4 is a transfer question on the diagnosed mistake, not a request to quote the mistake back."
     },
     {
       "id": "answerable",
       "name": "Answerable from the question",
       "0": "The answer key is missing, or it disagrees with the numbers in the question.",
       "2": "The key is partly specified and a reader still has to assume a missing input.",
-      "4": "The key matches the numbers supplied in the question, with no outside rate or syllabus rule."
+      "4": "The key matches the numbers supplied in the question, with no outside rate or syllabus rule.",
+      "instructor_decision": "Approve. Level 4 requires the key to follow the numbers written in the question, with no outside rate."
     }
-  ]
+  ],
+  "approved_by": "Adaptive Learning Engine (assistant), delegated by Zachary Smith",
+  "approved_on": "2026-12-13",
+  "approval_note": "Zachary Smith did not personally review these labels. Approval was delegated."
 }

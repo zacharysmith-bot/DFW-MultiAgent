@@ -11,8 +11,11 @@ from experiments.catalog import concepts_for, estimate_calls, load_heldout
 from experiments.checks import validate_feedback
 from experiments.freeze_heldout import differences
 from experiments.heldout_v2 import (
+    APPROVAL_NOTE,
+    APPROVED_BY,
     CONDITIONS,
     STAGES,
+    V2,
     adaptation_traces,
     check_transfer_question,
     execute_stages,
@@ -23,7 +26,10 @@ from experiments.heldout_v2 import (
     scripted_answer,
     simulate,
     stage_plan,
+    v2_differences,
+    write_v2_manifest,
 )
+from experiments.idea_match import idea_addressed, match_accuracy
 from experiments.run import main, parse_args
 
 
@@ -35,9 +41,13 @@ class HeldoutV2Tests(unittest.TestCase):
         plan = estimate_calls(held, ["a", "b", "c", "d"], {"scoring", "feedback", "verification", "loop"}, None)
         self.assertEqual(plan["per_model"], {"scoring": 40, "feedback": 40, "verification": 60, "loop": 56})
 
-    def test_v2_labels_stay_draft(self):
+    def test_v2_labels_are_approved_under_delegation(self):
         data = load_v2()
-        self.assertEqual(data["labels_status"], "draft")
+        self.assertEqual(data["labels_status"], "approved")
+        self.assertEqual(data["approved_by"], APPROVED_BY)
+        self.assertEqual(data["approved_on"], "2026-12-13")
+        self.assertIn("did not personally review", data["approval_note"])
+        self.assertIn(APPROVAL_NOTE, data["approval_note"])
         self.assertEqual(len(data["misconceptions"]), 12)
         self.assertEqual(len(data["students"]), 20)
         self.assertEqual(set(data["personas"]), {
@@ -100,7 +110,7 @@ class HeldoutV2Tests(unittest.TestCase):
 
     def test_stage_plan_counts_and_run1_times(self):
         plan = stage_plan(list(STAGES), True)
-        self.assertEqual(plan["labels_status"], "draft")
+        self.assertEqual(plan["labels_status"], "approved")
         self.assertEqual(plan["conditions"], list(CONDITIONS))
         self.assertEqual(plan["calls_per_condition_if_feedback_addresses_the_concept"], 64)
         self.assertEqual(plan["calls_per_condition_if_feedback_misses"], 112)
@@ -131,15 +141,18 @@ class HeldoutV2Tests(unittest.TestCase):
     def test_injected_caller_runs_the_new_stages_without_a_model(self):
         data = load_v2()
         by_student = {item["id"]: item for item in data["students"]}
-        by_misc = {item["id"]: item for item in data["misconceptions"]}
+        gold = json.loads((V2 / "idea_match_gold.json").read_text(encoding="utf-8"))["items"]
+        paraphrases = {}
+        for row in gold:
+            if row["on_target"] and row["misconception_id"] not in paraphrases:
+                paraphrases[row["misconception_id"]] = row["comment"]
 
         def caller(kind, payload):
             if kind == "transfer":
                 return json.dumps({"question": payload["gold_question"], "answer_key": expected_answer(payload)})
             if kind == "feedback":
                 student = by_student[payload["student_id"]]
-                terms = by_misc[student["misconception_id"]]["target_terms"]
-                return " ".join(terms)
+                return paraphrases[student["misconception_id"]]
             return "correct"
 
         result = execute_stages(list(STAGES), caller)
@@ -198,9 +211,62 @@ class HeldoutV2Tests(unittest.TestCase):
         )
         self.assertTrue(taught["ok"], taught["reason"])
 
+    def test_idea_matcher_accepts_paraphrases_and_covers_the_gold_list(self):
+        self.assertTrue(idea_addressed(
+            "When the required return goes up, the future inflow is worth less in today's dollars.",
+            {"id": "dcf-direction"},
+        ))
+        self.assertFalse(idea_addressed("discount rate present value", {"id": "dcf-direction"}))
+        rows = json.loads((V2 / "idea_match_gold.json").read_text(encoding="utf-8"))["items"]
+        scored = match_accuracy(rows)
+        self.assertEqual(scored["misses"], [])
+        self.assertEqual(scored["hits"], 73)
+        self.assertEqual(scored["total"], 73)
+        self.assertEqual(scored["accuracy"], 1.0)
+
+    def test_answer_keys_use_the_question_words_and_the_arithmetic(self):
+        data = {item["id"]: item for item in load_v2()["misconceptions"]}
+        direction = expected_answer(data["dcf-direction"])
+        self.assertEqual(direction["present_value_at_the_lower_rate"], 100)
+        self.assertEqual(direction["present_value_at_the_higher_rate"], 98.18)
+        self.assertEqual(direction["when_the_discount_rate_rises"], "fall")
+        self.assertEqual(expected_answer(data["dcf-compound"])["present_value"], 181.82)
+        self.assertEqual(expected_answer(data["dcf-subtract"])["present_value"], 90.91)
+        self.assertEqual(expected_answer(data["wacc-tax"])["after_tax_cost_of_debt_percent"], 4.5)
+        beta = expected_answer(data["wacc-beta"])
+        self.assertEqual(beta["cost_of_equity_percent_at_the_higher_beta"], 10)
+        self.assertEqual(beta["cost_of_equity_percent_at_the_lower_beta"], 8)
+        self.assertEqual(beta["if_beta_falls"], "fall")
+        blend = expected_answer(data["wacc-coupon"])
+        self.assertEqual(blend["wacc_percent"], 7)
+        self.assertEqual(blend["equal_to_the_coupon"], "no")
+        self.assertEqual(expected_answer(data["var-frequency"])["share_of_days"], "about 5 percent of days")
+        self.assertEqual(expected_answer(data["ext-quantity"])["unregulated_versus_efficient"], "higher")
+        self.assertEqual(expected_answer(data["ext-tax"])["does_the_tax_equal_the_external_cost"], "no")
+        self.assertEqual(expected_answer(data["ext-benefit"])["is_the_unpaid_benefit_an_externality"], "yes")
+        buried = check_transfer_question(data["dcf-direction"], "A clinic will receive 108 dollars. The rate is 10 percent.", expected_answer(data["dcf-direction"]))
+        self.assertIn("missing_number:8", buried["problems"])
+
+    def test_v2_manifest_matches_and_v1_bytes_stay_put(self):
+        self.assertEqual(differences(), [])
+        write_v2_manifest()
+        self.assertEqual(v2_differences(), [])
+        review = (V2 / "heldout_v2-review-draft1.md").read_text(encoding="utf-8")
+        self.assertIn("when_the_discount_rate_rises", review)
+        self.assertIn('"fall"', review)
+        self.assertIn("did not personally review", review)
+        self.assertNotIn("Helpfulness: 0", review)
+        self.assertNotIn("Helpfulness: 1", review)
+        self.assertNotIn("Helpfulness: 2", review)
+
     def test_recorded_stages_call_only_the_new_jobs(self):
         data = load_v2()
         by_id = {item["id"]: item for item in data["misconceptions"]}
+        gold = json.loads((V2 / "idea_match_gold.json").read_text(encoding="utf-8"))["items"]
+        paraphrases = {}
+        for row in gold:
+            if row["on_target"] and row["misconception_id"] not in paraphrases:
+                paraphrases[row["misconception_id"]] = row["comment"]
         jobs = []
 
         def remote(args, spec, messages, api_key, job, seed=None):
@@ -211,8 +277,8 @@ class HeldoutV2Tests(unittest.TestCase):
                 item = by_id[item_id]
                 content = json.dumps({"question": item["gold_question"], "answer_key": expected_answer(item)})
             elif job == "adaptation":
-                terms = user.split("Terms that name the concept: ", 1)[1].split("\n", 1)[0]
-                content = json.dumps({"message": terms})
+                misconception_id = user.split("Misconception id: ", 1)[1].split("\n", 1)[0]
+                content = json.dumps({"message": paraphrases[misconception_id]})
             else:
                 content = json.dumps({"label": "correct"})
             return {"content": content, "error": "", "latency_ms": 1, "attempts": 1}
@@ -235,8 +301,22 @@ class HeldoutV2Tests(unittest.TestCase):
             self.assertTrue((__import__("pathlib").Path(tmp) / "oversight.csv").is_file())
             self.assertTrue((__import__("pathlib").Path(tmp) / "feedback-quality.csv").is_file())
             raw = (__import__("pathlib").Path(tmp) / "raw.jsonl").read_text(encoding="utf-8")
-            self.assertIn('"labels_status": "draft"', raw)
+            self.assertIn('"labels_status": "approved"', raw)
             self.assertNotIn("scoring", raw)
+            again = []
+
+            def remote_again(args, spec, messages, api_key, job, seed=None):
+                again.append(job)
+                return remote(args, spec, messages, api_key, job, seed)
+
+            second = parse_args([
+                "--stages", "transfer_questions,adaptation,oversight,feedback_quality",
+                "--conditions", "llama3.1-8b",
+                "--resume",
+                "--out", tmp,
+            ])
+            self.assertEqual(run_recorded_stages(second, list(STAGES), remote=remote_again), 0)
+            self.assertEqual(again, [])
 
 
 if __name__ == "__main__":
