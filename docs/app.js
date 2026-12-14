@@ -19,7 +19,7 @@
   };
   const names = {problem: 'Problem framing', communication: 'README communication', ai_use: 'Responsible AI use'};
   const views = {
-    overview: ['Official Run 1', 'Can free, local AI handle the formative assessment loop safely?'],
+    overview: ['Official Run 1', 'Scoring, explanation checks, and the held-out loop.'],
     design: ['Methods', 'Four narrow jobs, the approved held-out set, and a deterministic baseline.'],
     results: ['Full tables', 'Every figure on this page is read from the published summary.'],
     canvas: ['Canvas roadmap', 'The data contracts are ready. No course connection is live.'],

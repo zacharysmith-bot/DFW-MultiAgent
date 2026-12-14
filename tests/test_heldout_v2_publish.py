@@ -54,3 +54,25 @@ class HeldoutV2PublishTest(unittest.TestCase):
         self.assertIn("13 of 20", page)
         self.assertIn("not an instructor review", page)
         self.assertIn("not real learning", page)
+
+    def test_verified_question_writing_matches_the_hand_check(self):
+        folder = ROOT / "results" / "heldout-v2-verified"
+        summary = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(summary["stage_counts"]["llama3.1-8b"]["accepted_first_try"], 1)
+        self.assertEqual(summary["stage_counts"]["qwen3.5-9b-off"]["total_calls"], 41)
+        self.assertEqual(summary["stage_counts"]["gemma4-12b-off"]["escalated"], 4)
+        self.assertEqual(summary["hand_check_good"], {"llama3.1-8b": 3, "qwen3.5-9b-off": 6, "gemma4-12b-off": 8})
+        self.assertEqual(summary["false_accepts"]["gemma4-12b-off"], [])
+        self.assertFalse(summary["hand_check"]["instructor_approved"])
+        question = summary["example_good_question"]["question"]
+        review = (folder / "heldout-v2-verified-gemma" / "gemma4-12b-off" / "review.md").read_text(encoding="utf-8")
+        self.assertIn(question, review)
+        page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="questionWriting"', page)
+        self.assertIn('id="questionWritingResults"', page)
+        self.assertIn("8 of 12", page)
+        self.assertIn(question, page)
+        self.assertIn("4 good and 5 false accepts", page)
+        self.assertIn("2 of 7", page)
+        self.assertEqual(page.count('id="startHereTitle"'), 1)
+        self.assertEqual(page.count("Can free, local AI handle the formative assessment loop safely?"), 1)

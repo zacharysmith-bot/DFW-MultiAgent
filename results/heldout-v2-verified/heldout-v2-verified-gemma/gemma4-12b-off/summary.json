@@ -1,0 +1,11 @@
+{
+  "condition": "gemma4-12b-off",
+  "model": "gemma4:12b",
+  "accepted_first_try": 8,
+  "accepted_after_repair": 0,
+  "escalated": 4,
+  "total_calls": 37,
+  "mean_latency_ms": 2638.6,
+  "items": 12,
+  "model_judged_items": 5
+}

@@ -33,8 +33,7 @@
     <div class="banner"><strong>Research boundary</strong> <span>No result on this site is a learning gain. Model text is not delivered to a student unless it passes a check, and even then this build is a study, not a grade.</span></div>
     <section id="overview" class="view active">
       <header class="run-lead">
-        <p class="run-kicker">Official Run 1</p>
-        <h2 id="startHereTitle">Can free, local AI handle the formative assessment loop safely?</h2>
+        <h2 id="runQuestion">Can free, local AI handle the formative assessment loop safely?</h2>
         <p>Three free models checked student work on the held-out set Zachary Smith approved on 2026-12-13. The figures below are read from the published summary.</p>
       </header>
       <div class="stat-grid" id="statGrid">
@@ -163,10 +162,125 @@
         </ul>
         <p class="stat-caption">The numbers above match <code>docs/data/free_ai/summary.json</code>. If that file loads, the page fills the cards and the table from it.</p>
       </article>
+      <header class="run-lead" id="questionWriting">
+        <p class="run-kicker">Question writing</p>
+        <h2>Solve-and-repair is the best question-writing design tested</h2>
+        <p>gemma4 12B wrote 8 of 12 good questions, and the hand-check found 0 false accepts. llama3.1 8B wrote 3 of 12 good questions, and qwen3.5 9B wrote 6 of 12. The check is the assistant's, on 14 December 2026, at commit 1356ecc. It is not an instructor review. Twelve items.</p>
+      </header>
+      <div class="tablewrap">
+        <table class="compare" id="verifiedTable">
+          <caption>Solve-and-repair (<code>transfer_questions_verified</code>). Stage counts are from each condition's summary.json. Good and false-accept counts are the assistant hand-check.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Good questions</th>
+              <th scope="col">False accepts</th>
+              <th scope="col">Accepted first try</th>
+              <th scope="col">Accepted after repair</th>
+              <th scope="col">Escalated to the instructor</th>
+              <th scope="col">Calls</th>
+              <th scope="col">Mean seconds</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">llama3.1 8B</th>
+              <td>3 of 12</td>
+              <td>2 (wacc-beta, wacc-coupon)</td>
+              <td>1 of 12</td>
+              <td>4 of 12</td>
+              <td>7 of 12</td>
+              <td>52</td>
+              <td>2.41</td>
+            </tr>
+            <tr>
+              <th scope="row">qwen3.5 9B</th>
+              <td>6 of 12</td>
+              <td>3 (dcf-compound, wacc-coupon, var-max)</td>
+              <td>6 of 12</td>
+              <td>3 of 12</td>
+              <td>3 of 12</td>
+              <td>41</td>
+              <td>2.64</td>
+            </tr>
+            <tr>
+              <th scope="row">gemma4 12B</th>
+              <td>8 of 12</td>
+              <td>0</td>
+              <td>8 of 12</td>
+              <td>0 of 12</td>
+              <td>4 of 12</td>
+              <td>37</td>
+              <td>2.64</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="two-cols">
+        <article class="panel">
+          <h2>One accepted question</h2>
+          <p>gemma4 12B, item var-frequency, accepted on the first try. The model answered "2 percent". The blind solve answered "2%". The hand-check calls that correct: a 98 percent VaR is exceeded on about 2 percent of days.</p>
+          <blockquote>
+            <p>A hedge fund calculates its 98 percent one-day Value at Risk (VaR) to be $500,000. This figure indicates that there is a probability of at least $500,000 in losses on approximately what percentage of trading days?</p>
+          </blockquote>
+          <p class="stat-caption">Quoted from <code>results/heldout-v2-verified/heldout-v2-verified-gemma/gemma4-12b-off/review.md</code>.</p>
+        </article>
+        <article class="panel" id="verifiedLimits">
+          <h2>Limits of this question-writing run</h2>
+          <ul>
+            <li>The hand-check is the assistant's. Zachary has not reviewed it. The set is 12 items.</li>
+            <li>qwen's 6 good questions include dcf-subtract and wacc-tax, and each has a minor hint. A strict reading counts those two as flawed, which makes qwen 4 good and 5 false accepts.</li>
+            <li>Many escalations were unneeded. Good questions that were escalated: llama 2 of 7, qwen 3 of 3, gemma 4 of 4. The comparison cannot match a yes/no or other word answer, it compares only the last number, and the blind solver sometimes gets the math wrong when the writer was right.</li>
+            <li>A bad question reaches a student only when the writer and the solver make the same error. That happened 5 times, all on llama or qwen. gemma had 0 false accepts.</li>
+            <li>Each run exited 0 between 6:48 and 6:57 AM ET on 14 December 2026. stderr was empty. Mean call time was 2.41 s, 2.64 s, and 2.64 s (2412.6 ms, 2635.1 ms, and 2638.6 ms).</li>
+          </ul>
+        </article>
+      </div>
+      <div class="tablewrap">
+        <table class="compare">
+          <caption>Question writing, good of 12. Free-form is checker v2. Computed-key is usable questions from the same hand-check note. Verified is the assistant hand-check above.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Design</th>
+              <th scope="col">llama3.1 8B</th>
+              <th scope="col">qwen3.5 9B</th>
+              <th scope="col">gemma4 12B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Free-form, checker v2</th>
+              <td>3 of 12</td>
+              <td>6 of 12</td>
+              <td>7 of 12</td>
+            </tr>
+            <tr>
+              <th scope="row">Computed-key, usable</th>
+              <td>2 of 12</td>
+              <td>0 of 12</td>
+              <td>1 of 12</td>
+            </tr>
+            <tr>
+              <th scope="row">Verified, solve-and-repair</th>
+              <td>3 of 12</td>
+              <td>6 of 12</td>
+              <td>8 of 12</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="file-links">
+        <li><a href="https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/heldout-v2-verified/summary.json">verified summary.json</a></li>
+        <li><a href="https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/heldout-v2-verified/summary.md">verified summary.md</a></li>
+        <li><a href="https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/heldout-v2-verified/handcheck.md">verified hand-check</a></li>
+        <li><a href="https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/heldout-v2-verified/heldout-v2-verified-llama/llama3.1-8b/raw.jsonl">llama raw.jsonl</a></li>
+        <li><a href="https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/heldout-v2-verified/heldout-v2-verified-qwen/qwen3.5-9b-off/raw.jsonl">qwen raw.jsonl</a></li>
+        <li><a href="https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/heldout-v2-verified/heldout-v2-verified-gemma/gemma4-12b-off/raw.jsonl">gemma raw.jsonl</a></li>
+      </ul>
       <header class="run-lead" id="fullLoop">
-        <p class="run-kicker">Full loop (heldout_v2)</p>
-        <h2>The same three models, on the rest of the loop</h2>
-        <p>Question writing, a simulated student's next answer, and an instructor queue. Under the corrected checker, transfer questions passed 3 of 12, 6 of 12, and 7 of 12. Counts match <code>results/heldout-v2/summary.json</code>.</p>
+        <p class="run-kicker">Adaptation and oversight</p>
+        <h2>Simulated students and the instructor queue</h2>
+        <p>This is the earlier full-loop run. Free-form transfer questions, scored by checker v2, passed 3 of 12, 6 of 12, and 7 of 12. Those counts stay here as context. Adaptation and oversight match <code>results/heldout-v2/summary.json</code>.</p>
       </header>
       <div class="tablewrap">
         <table class="compare" id="loopTable">
@@ -267,7 +381,21 @@
       </article>
     </section>
     <section id="results" class="view">
-      <div class="viewintro"><span class="chip blue">Official Run 1</span><p>This view reads <code>docs/data/free_ai/summary.json</code>. Counts in the reading below are taken from that file. It does not estimate a score when that file says the run is still pending.</p></div>
+      <div class="viewintro"><span class="chip blue">Official Run 1</span><p>This view reads <code>docs/data/free_ai/summary.json</code>. Counts in the reading below are taken from that file. It does not estimate a score when that file says the run is still pending. Question writing is the panel under this note.</p></div>
+      <article class="panel" id="questionWritingResults">
+        <h2>Question writing: solve-and-repair</h2>
+        <p>gemma4 12B wrote 8 of 12 good questions, with 0 false accepts on the assistant hand-check. That is the best of the three designs tested. llama3.1 8B wrote 3 of 12 good questions, and qwen3.5 9B wrote 6 of 12. The hand-check is not an instructor review, and the set is 12 items.</p>
+        <p>Stage counts, of 12: accepted first try 1, 6, and 8; after repair 4, 3, and 0; escalated 7, 3, and 4. Calls were 52, 41, and 37. Mean time was 2.41 s, 2.64 s, and 2.64 s.</p>
+        <p>qwen dcf-subtract and wacc-tax are inside the 6 and each has a minor hint. A strict reading is 4 good and 5 false accepts. False accepts on the primary tally are llama wacc-beta and wacc-coupon, and qwen dcf-compound, wacc-coupon, and var-max. A bad question reaches a student only when the writer and the solver share an error: 5 cases, all on llama or qwen.</p>
+        <p>Good questions that were escalated: llama 2 of 7, qwen 3 of 3, gemma 4 of 4. The comparison misses word answers such as yes and no, it compares only the last number, and the blind solver is sometimes wrong when the writer was right.</p>
+        <p>Earlier designs, good of 12: free-form with checker v2, 3, 6, and 7; computed-key usable questions, 2, 0, and 1. The Official Run 1 tables below are unchanged.</p>
+        <p>gemma4 12B, var-frequency: “A hedge fund calculates its 98 percent one-day Value at Risk (VaR) to be $500,000. This figure indicates that there is a probability of at least $500,000 in losses on approximately what percentage of trading days?” The model answered “2 percent” and the blind solve answered “2%”.</p>
+        <ul class="file-links">
+          <li><a href="https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/heldout-v2-verified/handcheck.md">verified hand-check</a></li>
+          <li><a href="https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/heldout-v2-verified/summary.json">verified summary.json</a></li>
+          <li><a href="#questionWriting">Question writing on the results home</a></li>
+        </ul>
+      </article>
       <p id="fixtureBanner" class="sample-disclosure" hidden>TEST FIXTURE — not a real run. These numbers were written for a layout check. They are not model output and they are not on the public results file.</p>
       <p id="resultsEmpty" class="empty-state" role="status">No results yet - run pending</p>
       <p id="resultsWarning" class="muted"></p>

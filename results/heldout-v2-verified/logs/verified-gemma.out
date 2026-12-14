@@ -1,0 +1,25 @@
+=== condition gemma4-12b-off 2026-12-14T06:55:33.7281195-05:00
+{
+  "run_id": "heldout-v2-verified-gemma",
+  "out": "results\\heldout-v2-verified-gemma",
+  "labels_status": "approved",
+  "calls": 12,
+  "conditions": [
+    "gemma4-12b-off"
+  ],
+  "note": "Stage run recorded. Not an official scored result.",
+  "verified": [
+    {
+      "condition": "gemma4-12b-off",
+      "model": "gemma4:12b",
+      "accepted_first_try": 8,
+      "accepted_after_repair": 0,
+      "escalated": 4,
+      "total_calls": 37,
+      "mean_latency_ms": 2638.6,
+      "items": 12,
+      "model_judged_items": 5
+    }
+  ]
+}
+=== exit gemma4-12b-off code=0 2026-12-14T06:57:11.5205879-05:00

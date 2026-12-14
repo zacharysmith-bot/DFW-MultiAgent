@@ -1,0 +1,8 @@
+item_id,concept,question,model_answer,blind_answer,status,model_judged
+wacc-beta,capm_beta,"The risk-free rate is 3.5 percent and the market risk premium is 4.2 percent. A company's beta is 1.5. What is the cost of equity, and will it increase or decrease if the beta falls to 1.1?","Cost of equity: 14.35%
+Decrease","Cost of equity: 14.35%
+Decrease",accepted_after_repair,no
+wacc-coupon,wacc_blend,A company has a cost of equity of 12 percent and an after-tax cost of debt of 6 percent. The company's target market value is divided equally between equity and debt. The bonds issued by the company have a coupon rate of 8 percent. What is the weighted average cost of capital (WACC) of this company?,8.4%,8.4%,accepted_after_repair,no
+var-max,var_quantile,A hedge fund has a 99 percent one-week VaR of 5 million euros. Can a one-week loss of 7 million euros still occur?,yes,Yes.,accepted_first_try,yes
+ext-tax,pigouvian_tax,A city's marginal external cost of air pollution is 8 dollars per ton. A proposed tax of 4 dollars per ton is levied on polluters. Does this tax bring the negative externality to the efficient quantity?,No.,No.,accepted_after_repair,yes
+ext-benefit,positive_externality,"A new highway reduces traffic congestion for drivers on a nearby highway, saving them an average of 15 minutes per day. The drivers on the nearby highway do not pay for the construction of the new highway. Is this reduction in travel time a positive externality?",Yes.,Yes.,accepted_after_repair,yes

@@ -1,0 +1,11 @@
+{
+  "condition": "qwen3.5-9b-off",
+  "model": "qwen3.5:9b",
+  "accepted_first_try": 6,
+  "accepted_after_repair": 3,
+  "escalated": 3,
+  "total_calls": 41,
+  "mean_latency_ms": 2635.1,
+  "items": 12,
+  "model_judged_items": 5
+}
