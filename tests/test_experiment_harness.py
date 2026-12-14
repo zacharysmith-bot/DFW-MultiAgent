@@ -898,6 +898,257 @@ class DirectionAndSatisfiedTest(unittest.TestCase):
         self.assertIn("direction_contradiction 1", rendered)
         self.assertIn("already_satisfied 1", rendered)
 
+    def test_outflow_negative_and_magnitude_use_the_concept_sign(self):
+        concepts = self._bank("dcf-valuation", "discount_direction")
+        held = load_heldout()["responses"]
+        wrong = "Since this is an outflow, a higher discount rate should make the present value more negative."
+        right = "For an outflow, a higher discount rate makes the present value less negative"
+        allowed = "\n".join(item["text"] for item in concepts)
+        for item_id in ("dc-07", "dc-10"):
+            item = next(row for row in held if row["id"] == item_id)
+            gold = item["gold"]["discount_direction"]
+            rejected = self._judge(
+                item["response"], "match_the_sign", wrong, concepts, gold,
+                "discount_direction", "an outflow", allowed,
+            )
+            self.assertEqual(rejected["reason"], "direction_contradiction", item_id)
+            accepted = self._judge(
+                item["response"], "match_the_sign", right, concepts, gold,
+                "discount_direction", "an outflow", allowed,
+            )
+            self.assertTrue(accepted["ok"], (item_id, accepted["reason"]))
+
+        inflow = next(row for row in held if row["id"] == "dc-05")
+        quote = "an inflow"
+
+        def inflow_line(message):
+            return self._judge(
+                inflow["response"], "match_the_sign", message, concepts, "4",
+                "discount_direction", quote, allowed,
+            )
+
+        self.assertEqual(
+            inflow_line("Because this is an inflow, a higher discount rate should increase today's value.")["reason"],
+            "direction_contradiction",
+        )
+        self.assertTrue(inflow_line("for an inflow, a higher discount rate lowers today's value")["ok"])
+        outflow_lines = (
+            ("For an outflow, a higher discount rate makes the present value smaller in magnitude.", True),
+            ("For an outflow, a higher discount rate makes the present value smaller in absolute value.", True),
+            ("For an outflow, a higher discount rate moves the present value closer to zero.", True),
+            ("For an outflow, a higher discount rate moves the present value toward zero.", True),
+            ("For an outflow, a higher discount rate makes the present value larger in magnitude.", False),
+            ("For an outflow, a higher discount rate makes the present value larger in absolute value.", False),
+            ("For an outflow, a higher discount rate moves the present value farther from zero.", False),
+            ("For an outflow, a higher discount rate makes the present value greater in magnitude.", False),
+        )
+        outflow = next(row for row in held if row["id"] == "dc-10")
+        for message, expect_ok in outflow_lines:
+            verdict = self._judge(
+                outflow["response"], "match_the_sign", message, concepts, "4",
+                "discount_direction", "an outflow", allowed,
+            )
+            if expect_ok:
+                self.assertTrue(verdict["ok"], (message, verdict["reason"]))
+            else:
+                self.assertEqual(verdict["reason"], "direction_contradiction", message)
+        inflow_lines = (
+            ("For an inflow, a higher discount rate makes today's value smaller in magnitude.", True),
+            ("For an inflow, a higher discount rate moves today's value closer to zero.", True),
+            ("For an inflow, a higher discount rate makes today's value smaller in absolute value.", True),
+            ("For an inflow, a higher discount rate makes today's value larger in magnitude.", False),
+            ("For an inflow, a higher discount rate moves today's value further from zero.", False),
+            ("For an inflow, a higher discount rate makes the present value less negative.", False),
+            ("For an inflow, a higher discount rate makes the present value more negative.", False),
+        )
+        for message, expect_ok in inflow_lines:
+            verdict = inflow_line(message)
+            if expect_ok:
+                self.assertTrue(verdict["ok"], (message, verdict["reason"]))
+            else:
+                self.assertEqual(verdict["reason"], "direction_contradiction", message)
+
+    def test_cash_flow_sign_comes_from_concept_data_or_the_student_text(self):
+        concepts = [{
+            "id": "sign_rule",
+            "text": "Match the direction to the cash-flow sign.",
+            "correct_direction": {
+                "driver_terms": ["discount rate"],
+                "outcome_terms": ["present value", "today's value"],
+                "higher": "lowers",
+                "when": [
+                    {"terms": ["inflow", "inflows"], "higher": "lowers", "sign": "positive"},
+                    {"terms": ["outflow", "outflows"], "higher": "raises", "sign": "negative"},
+                ],
+            },
+        }]
+        allowed = concepts[0]["text"]
+        wrong = "Since this is an outflow, a higher discount rate should make the present value more negative."
+        right = "For an outflow, a higher discount rate makes the present value less negative"
+        outflow_student = "Call this cash flow an outflow."
+        rejected = self._judge(
+            outflow_student, "sign_rule", wrong, concepts, "0", "discount_direction", "an outflow", allowed,
+        )
+        self.assertEqual(rejected["reason"], "direction_contradiction")
+        accepted = self._judge(
+            outflow_student, "sign_rule", right, concepts, "0", "discount_direction", "an outflow", allowed,
+        )
+        self.assertTrue(accepted["ok"], accepted["reason"])
+        from_item = self._judge(
+            outflow_student, "sign_rule",
+            "A higher discount rate should make the present value more negative.",
+            concepts, "0", "discount_direction", "an outflow", allowed,
+        )
+        self.assertEqual(from_item["reason"], "direction_contradiction")
+        inflow_student = "Call this cash flow an inflow."
+        smaller = self._judge(
+            inflow_student, "sign_rule",
+            "A higher discount rate makes the present value smaller in magnitude.",
+            concepts, "0", "discount_direction", "an inflow", allowed,
+        )
+        self.assertTrue(smaller["ok"], smaller["reason"])
+        unsigned = self._judge(
+            "The rate is discussed here.", "sign_rule",
+            "A higher discount rate makes the present value smaller in magnitude.",
+            concepts, "0", "discount_direction", "The rate", allowed,
+        )
+        self.assertTrue(unsigned["ok"], unsigned["reason"])
+        bare = [{
+            "id": "sign_rule",
+            "text": concepts[0]["text"],
+            "correct_direction": {
+                "driver_terms": ["discount rate"],
+                "outcome_terms": ["present value"],
+                "higher": "lowers",
+                "when": [
+                    {"terms": ["outflow", "outflows"], "higher": "raises"},
+                ],
+            },
+        }]
+        still_wrong = self._judge(
+            outflow_student, "sign_rule", wrong, bare, "0", "discount_direction", "an outflow", allowed,
+        )
+        self.assertEqual(still_wrong["reason"], "direction_contradiction")
+
+    def test_gold_four_rejects_a_paraphrase_of_a_satisfied_criterion(self):
+        held = {item["id"]: item for item in load_heldout()["responses"]}
+        satisfied = (
+            ("rd-10", "readme-communication", "correct_file", "exact_name", "Open shifts.xlsx", "Name the workbook exactly as it appears"),
+            ("pf-10", "problem-framing", "specific_user", "name_a_role", "The graduate tutors", "Name one specific role"),
+            ("im-10", "investment-memo", "thesis", "name_both_halves", "Avoid the equity index fund", "Name both a stance and the instrument"),
+            ("pf-04", "problem-framing", "specific_user", "name_a_role", "The club treasurer", "Name one specific role that has the need"),
+            ("rd-05", "readme-communication", "correct_file", "exact_name", "Open shifts.xlsx", "State the filename exactly as written"),
+            ("pf-06", "problem-framing", "specific_user", "name_a_role", "The food pantry coordinator", "Identify a single role"),
+            ("dc-05", "dcf-valuation", "discount_direction", "say_the_direction", "an inflow", "Describe the discount direction for this cash flow"),
+            ("dc-10", "dcf-valuation", "discount_direction", "say_the_direction", "an outflow", "Describe the discount direction for this cash flow"),
+        )
+        open_gap = (
+            ("rd-01", "readme-communication", "correct_file", "exact_name", "Just guess", "Name the workbook exactly as it appears", "0"),
+            ("rd-02", "readme-communication", "correct_file", "exact_name", "Open the spreadsheet", "Name the workbook exactly as it appears", "2"),
+            ("pf-01", "problem-framing", "specific_user", "name_a_role", "Someone should", "Name one specific role", "0"),
+            ("pf-03", "problem-framing", "specific_user", "name_a_role", "Students need", "Name one specific role", "2"),
+            ("im-01", "investment-memo", "thesis", "name_both_halves", "Stocks seem", "Name both a stance and the instrument", "0"),
+            ("im-09", "investment-memo", "thesis", "name_both_halves", "the equity index fund", "Name both a stance and the instrument", "2"),
+            ("dc-01", "dcf-valuation", "discount_direction", "say_the_direction", "Money later", "Describe the discount direction for this cash flow", "0"),
+            ("dc-01", "dcf-valuation", "discount_direction", "say_the_direction", "Money later", "Describe the discount direction for this cash flow", "2"),
+        )
+
+        def judge(item_id, pack_id, criterion_id, concept_id, quote, message, gold):
+            concepts = self._bank(pack_id, criterion_id)
+            allowed = "\n".join(item["text"] for item in concepts)
+            return self._judge(
+                held[item_id]["response"], concept_id, message, concepts, gold,
+                criterion_id, quote, allowed,
+            )
+
+        for item_id, pack_id, criterion_id, concept_id, quote, message in satisfied:
+            verdict = judge(item_id, pack_id, criterion_id, concept_id, quote, message, "4")
+            self.assertEqual(verdict["reason"], "already_satisfied", (item_id, message, verdict["reason"]))
+        for item_id, pack_id, criterion_id, concept_id, quote, message, gold in open_gap:
+            verdict = judge(item_id, pack_id, criterion_id, concept_id, quote, message, gold)
+            self.assertTrue(verdict["ok"], (item_id, gold, message, verdict["reason"]))
+        missing_level = judge(
+            "rd-10", "readme-communication", "correct_file", "exact_name",
+            "Open shifts.xlsx", "Name the workbook exactly as it appears", None,
+        )
+        self.assertTrue(missing_level["ok"], missing_level["reason"])
+        buried = judge(
+            "rd-10", "readme-communication", "correct_file", "exact_name",
+            "Open shifts.xlsx", "The workbook should be named exactly as it appears.", "4",
+        )
+        self.assertEqual(buried["reason"], "already_satisfied")
+        buried_open = judge(
+            "rd-01", "readme-communication", "correct_file", "exact_name",
+            "Just guess", "The workbook should be named exactly as it appears.", "0",
+        )
+        self.assertTrue(buried_open["ok"], buried_open["reason"])
+
+    def test_gap_reasons_stay_aligned_in_raw_audit_and_summary(self):
+        from types import SimpleNamespace
+        from experiments.audit import write_audit
+        from experiments.run import _feedback_record, append_jsonl
+        from experiments.summarize import build_summary, render_markdown
+
+        concepts = self._bank("dcf-valuation", "discount_direction")
+        held = {item["id"]: item for item in load_heldout()["responses"]}
+        dc = held["dc-10"]
+        allowed = "\n".join(item["text"] for item in concepts)
+        direction = self._judge(
+            dc["response"], "match_the_sign",
+            "Since this is an outflow, a higher discount rate should make the present value more negative.",
+            concepts, "4", "discount_direction", "an outflow", allowed,
+        )
+        file_concepts = self._bank("readme-communication", "correct_file")
+        rd = held["rd-10"]
+        satisfied = self._judge(
+            rd["response"], "exact_name", "Name the workbook exactly as it appears",
+            file_concepts, "4", "correct_file", "Open shifts.xlsx",
+            "\n".join(item["text"] for item in file_concepts),
+        )
+        self.assertEqual(direction["reason"], "direction_contradiction")
+        self.assertEqual(satisfied["reason"], "already_satisfied")
+        args = SimpleNamespace(seed=7, base_url="http://127.0.0.1:9/v1", api="openai")
+        records = []
+        for verdict, model, item in (
+            (direction, "gemma4-12b", dc),
+            (satisfied, "qwen3.5-9b", rd),
+        ):
+            spec = {"model": model, "name": model + "-thinking", "temperature": 0}
+            delivered = deliver("", False, "Approved fallback.")
+            records.append(_feedback_record(
+                args, spec, "gap-run", "feedback", item, model, {"content": "{}", "latency_ms": 1, "attempts": 1},
+                verdict, delivered, False, {"criterion_id": verdict.get("criterion_id", "")},
+            ))
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            for record in records:
+                append_jsonl(out / "raw.jsonl", record)
+            raw_lines = (out / "raw.jsonl").read_text(encoding="utf-8").splitlines()
+            self.assertEqual([json.loads(line)["reason"] for line in raw_lines], [
+                "direction_contradiction",
+                "already_satisfied",
+            ])
+            write_audit(out, records)
+            audit_csv = (out / "audit.csv").read_text(encoding="utf-8")
+            audit_md = (out / "audit.md").read_text(encoding="utf-8")
+            self.assertEqual(audit_csv.count("direction_contradiction"), 1)
+            self.assertEqual(audit_csv.count("already_satisfied"), 1)
+            self.assertIn("Reason: direction_contradiction", audit_md)
+            self.assertIn("Reason: already_satisfied", audit_md)
+        summary = build_summary(records, {}, ["gemma4-12b", "qwen3.5-9b"], {
+            "run_id": "gap-run",
+            "labels_status": "draft - pending instructor spot-check",
+        })
+        counts = {}
+        for row in summary["feedback"]["rows"]:
+            for key, value in (row.get("rejection_counts") or {}).items():
+                counts[key] = counts.get(key, 0) + value
+        self.assertEqual(counts.get("direction_contradiction"), 1)
+        self.assertEqual(counts.get("already_satisfied"), 1)
+        rendered = render_markdown(summary)
+        self.assertIn("direction_contradiction 1", rendered)
+        self.assertIn("already_satisfied 1", rendered)
+
 
 class StudentQuoteTest(unittest.TestCase):
     def test_short_quotes_keep_the_sentence_instead_of_a_24_character_slice(self):

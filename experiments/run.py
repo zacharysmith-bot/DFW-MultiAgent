@@ -381,10 +381,14 @@ def _feedback_record(args, spec, run_id, job, item, key, remote, verdict, delive
 def _judge_feedback(args, spec, item, criterion, concepts, exemplar, allowed, api_key, gold_level=""):
     """Model feedback is judged against the authored gold level. The baseline is not.
 
-    Gold ``"4"`` means that criterion is already met, so a model message that
-    only repeats the ask is already_satisfied. The baseline is that approved
-    ask, and it is the fallback, so it is not rejected for repeating itself.
-    direction_contradiction does not depend on the gold level.
+    Gold ``"4"`` means that criterion is already met, so a model ask on it
+    is already_satisfied even when the wording is not the concept's. A
+    declarative claim is not that ask. A settled correct_direction is
+    judged by direction_contradiction instead. The baseline is the approved
+    ask, and it is the fallback, so it is not rejected for repeating
+    itself. direction_contradiction does not depend on the gold level.
+    The cash-flow sign comes from the concept's when entries, matched in
+    the claim or the student text, not from an item id.
     """
     shown = present_student_quote(item["response"], exemplar, concepts[0]["text"])
     fallback = concepts[0]["text"] if not shown["lead"] else shown["lead"] + " " + concepts[0]["text"]
