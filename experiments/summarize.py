@@ -239,6 +239,8 @@ def build_summary(records: list, plan: dict, remote_models: list[str], meta: dic
         "headline": "Local free-AI run " + str(meta.get("run_id")),
         "run_id": meta.get("run_id"),
         "labels_status": meta.get("labels_status"),
+        "approved_by": meta.get("approved_by") or "",
+        "approved_on": meta.get("approved_on") or "",
         "warning": "Held-out labels are still a draft until the instructor spot-check is recorded."
         if "draft" in str(meta.get("labels_status") or "") else "",
         "base_url": meta.get("base_url"),
@@ -271,6 +273,12 @@ def render_markdown(summary: dict) -> str:
         "Labels: " + str(summary.get("labels_status") or "unspecified"),
         "",
     ]
+    if summary.get("approved_by") or summary.get("approved_on"):
+        lines.extend([
+            "Approved by " + str(summary.get("approved_by") or "unspecified")
+            + " on " + str(summary.get("approved_on") or "unspecified") + ".",
+            "",
+        ])
     if summary.get("warning"):
         lines.extend([summary["warning"], ""])
     if summary.get("prompt_version"):

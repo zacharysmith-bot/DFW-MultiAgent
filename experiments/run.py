@@ -695,6 +695,8 @@ def main(argv=None) -> int:
     summary = build_summary(records, plan, [spec["model"] for spec in conditions], {
         "run_id": run_id,
         "labels_status": heldout["labels_status"],
+        "approved_by": heldout.get("approved_by"),
+        "approved_on": heldout.get("approved_on"),
         "base_url": args.base_url,
         "temperature": args.temperature,
         "seed": args.seed,

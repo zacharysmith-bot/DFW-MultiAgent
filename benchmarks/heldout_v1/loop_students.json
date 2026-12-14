@@ -1,6 +1,8 @@
 {
   "benchmark_id": "heldout_v1",
-  "labels_status": "draft - pending instructor spot-check",
+  "labels_status": "approved",
+  "approved_by": "Zachary Smith",
+  "approved_on": "2026-12-13",
   "note": "Scripted students. Attempt text is authored. The model under test does not write the student.",
   "items": [
     {

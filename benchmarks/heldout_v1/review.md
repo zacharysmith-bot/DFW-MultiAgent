@@ -1,8 +1,8 @@
 # Held-out v1 review for the instructor
 
-Status: **draft - pending instructor spot-check**.
+Status: **approved**.
 
-Every label on this sheet is a **draft**. Nothing here is approved. Reply by number (V12, S4) if a label should change. Editing this sheet does not change what the runner scores. Change `explanations.json` or `responses.json`, then refresh the manifest. Refreshing the manifest does not approve the labels.
+Approved by Zachary Smith on 2026-12-13. These labels are the frozen official set. Editing this sheet does not change what the runner scores.
 
 Design principle: the set should look like ordinary course work. Students are assumed to hand in coherent answers. Most verification items are clearly correct or clearly incorrect claims, including common misconceptions. Ambiguous items are a smaller share, about 15 to 20 percent, and they are underspecified answers a student might actually write. Scoring answers are mostly good-faith attempts, with a natural spread from strong to partial to a typical mistake, plus a few short or off-prompt answers. Items are not written to trick a model.
 
@@ -22,7 +22,7 @@ Design principle: the set should look like ordinary course work. Students are as
 
 ## What changed from the previous draft
 
-Labels below are still a draft. Reply by number if a call should move.
+Zachary Smith approved these labels on 2026-12-13. The notes below record the draft decisions that were locked.
 
 ### Relabeled
 

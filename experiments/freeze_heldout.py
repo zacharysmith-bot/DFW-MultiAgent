@@ -21,6 +21,9 @@ FILES = (
     "concept_bank.json",
     "packs/dcf-valuation.json",
 )
+LABELS_STATUS = "approved"
+APPROVED_BY = "Zachary Smith"
+APPROVED_ON = "2026-12-13"
 
 
 def content_digest(data: bytes) -> str:
@@ -40,7 +43,9 @@ def compute() -> dict:
         files[name] = {"sha256": file_hash(path), "bytes": path.stat().st_size}
     return {
         "dataset": "heldout_v1",
-        "labels_status": "draft - pending instructor spot-check",
+        "labels_status": LABELS_STATUS,
+        "approved_by": APPROVED_BY,
+        "approved_on": APPROVED_ON,
         "files": files,
     }
 
@@ -60,6 +65,10 @@ def differences() -> list[str]:
     problems = []
     if locked.get("labels_status") != current["labels_status"]:
         problems.append("labels_status in the manifest does not match the freeze script")
+    if locked.get("approved_by") != current["approved_by"]:
+        problems.append("approved_by in the manifest does not match the freeze script")
+    if locked.get("approved_on") != current["approved_on"]:
+        problems.append("approved_on in the manifest does not match the freeze script")
     locked_files = locked.get("files") or {}
     for name, info in current["files"].items():
         previous = (locked_files.get(name) or {}).get("sha256")

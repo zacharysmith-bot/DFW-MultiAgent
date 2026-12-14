@@ -4,7 +4,7 @@ Stdlib only. Python 3.10 or newer. No pip packages.
 
 The question is whether a free local model can score a rubric with verbatim evidence, choose an approved concept, and verify an explanation without accepting a wrong one. The primary metric is the false-accept rate on incorrect explanations, next to abstention. Temperature defaults to 0. Seed defaults to 7. Prompt version `v3` is stored on every row.
 
-Labels in `benchmarks/heldout_v1/` are still **draft - pending instructor spot-check**. Do not edit those JSON files. `publish_docs.py` copies a finished `summary.json` only, and it refuses a summary that omits conditions, truncation, abstention, or the false-accept rate.
+Labels in `benchmarks/heldout_v1/` are **approved** by Zachary Smith on 2026-12-13. A run against that set is an official run: the summary does not carry the draft warning. Do not edit those JSON files. `publish_docs.py` copies a finished `summary.json` only, and it refuses a summary that omits conditions, truncation, abstention, or the false-accept rate.
 
 ## What a condition is
 

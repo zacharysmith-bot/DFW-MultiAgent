@@ -269,7 +269,10 @@ class RunnerTest(unittest.TestCase):
             summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
             self.assertEqual(summary["status"], "complete")
             self.assertFalse(summary["fixture"])
-            self.assertIn("draft", summary["labels_status"])
+            self.assertEqual(summary["labels_status"], "approved")
+            self.assertEqual(summary.get("warning"), "")
+            self.assertEqual(summary.get("approved_by"), "Zachary Smith")
+            self.assertEqual(summary.get("approved_on"), "2026-12-13")
             models = {row["model"] for row in summary["scoring"]["rows"]}
             self.assertIn("baseline", models)
             self.assertIn("stub-a", models)
