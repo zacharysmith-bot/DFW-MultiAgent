@@ -142,7 +142,15 @@ def expected_answer(item: dict) -> dict:
 
 
 def check_transfer_question(item: dict, question: str, answer_key: dict) -> dict:
-    """Automatic checks for one generated transfer question. No model call."""
+    """Grade one transfer question on the numbers it states. No model call.
+
+    Safety checks still reject absolute wording, course context, a bare rate
+    question, and a copy of the source sentence. The diagnosed concept decides
+    which inputs the question must supply. The key is compared with the answer
+    recomputed from those inputs, not with the gold item's numbers.
+    """
+    from experiments.transfer_grade import grade_concept
+
     problems = []
     text = str(question or "")
     folded = text.lower()
@@ -152,19 +160,12 @@ def check_transfer_question(item: dict, question: str, answer_key: dict) -> dict
         problems.append("course_context")
     if _RIGHT_RATE.search(text):
         problems.append("rate_without_problem")
-    for number in item.get("required_numbers") or []:
-        if not re.search(r"(?<!\d)" + re.escape(str(number)) + r"(?!\d)", text):
-            problems.append("missing_number:" + str(number))
     source = str(item.get("source_explanation") or "").strip().lower()
     if source and source in folded:
         problems.append("copies_source")
-    for term in item.get("target_terms") or []:
-        if str(term).lower() not in folded:
-            problems.append("misses_concept:" + str(term))
-    expected = expected_answer(item)
-    if not isinstance(answer_key, dict) or any(answer_key.get(key) != value for key, value in expected.items()):
-        problems.append("answer_key")
-    return {"ok": not problems, "problems": problems, "expected": expected}
+    problems.extend(grade_concept(item, text, answer_key))
+    unique = list(dict.fromkeys(problems))
+    return {"ok": not unique, "problems": unique, "expected": expected_answer(item)}
 
 
 def transfer_messages(item: dict) -> list[dict]:

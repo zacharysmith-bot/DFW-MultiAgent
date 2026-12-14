@@ -1,0 +1,13 @@
+id,condition,item_id,criterion_id,message,instructor_helpfulness
+fq-llama-1,llama3.1-8b,im-04,quantified_risk,"A claim that results are guaranteed does not satisfy the risk criterion.",
+fq-llama-2,llama3.1-8b,pf-01,measurable_constraint,"Add a measurable limit, such as a dollar amount, a headcount, or a time span.",
+fq-llama-3,llama3.1-8b,rd-02,application,"A negated instruction about the program does not count.",
+fq-llama-4,llama3.1-8b,dc-01,discount_direction,"Say whether a higher discount rate raises or lowers today's value for this cash flow.",
+fq-qwen-1,qwen3.5-9b-off,im-01,thesis,"Name both a stance (such as recommend or avoid) and the instrument in the scenario.",
+fq-qwen-2,qwen3.5-9b-off,pf-03,specific_user,"Name one specific role that has the need. A general word such as people or users is not specific enough.",
+fq-qwen-3,qwen3.5-9b-off,rd-02,application,"A negated instruction about the program does not count.",
+fq-qwen-4,qwen3.5-9b-off,dc-01,discount_direction,"You need to state clearly whether a higher discount rate raises or lowers the present value of this cash flow.",
+fq-gemma-1,gemma4-12b-off,im-01,thesis,"A general opinion about markets is not yet a thesis until the specific instrument is named.",
+fq-gemma-2,gemma4-12b-off,pf-01,measurable_constraint,"Add a measurable limit to your solution, such as a specific dollar amount, headcount, or time span.",
+fq-gemma-3,gemma4-12b-off,rd-01,correct_file,"Name the specific workbook given in the scenario rather than using a generic description.",
+fq-gemma-4,gemma4-12b-off,dc-01,discount_direction,"State whether a higher discount rate raises or lowers today's value for this cash flow.",

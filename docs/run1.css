@@ -7,6 +7,7 @@
 .stat-kicker{margin:0;font-size:12px;font-weight:750;color:#3e556b}
 .stat-value{margin:6px 0;font-size:clamp(32px,4vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1;color:#0a3f4c}
 .stat-caption{margin:0;font-size:14px;line-height:1.4;color:#3e556b}
+#overview .tablewrap{overflow-x:auto}
 .compare{min-width:720px}
 .compare caption{text-align:left;font-weight:750;color:#16344c;padding:0 0 8px}
 .compare th,.compare td{font-size:14px}
@@ -19,8 +20,8 @@
 .bar-fill.kappa{background:#1d6b4f}
 .file-links{display:flex;flex-wrap:wrap;gap:10px 16px;padding:0;margin:0 0 8px;list-style:none}
 .file-links a{font-weight:750}
-#runLimits ul{margin:8px 0 0;padding-left:18px}
-#runLimits li{margin:8px 0;line-height:1.45}
+#runLimits ul,#loopLimits ul{margin:8px 0 0;padding-left:18px}
+#runLimits li,#loopLimits li{margin:8px 0;line-height:1.45}
 @media(max-width:900px){
   .stat-grid,.chart-grid{grid-template-columns:1fr 1fr}
 }

@@ -163,6 +163,83 @@
         </ul>
         <p class="stat-caption">The numbers above match <code>docs/data/free_ai/summary.json</code>. If that file loads, the page fills the cards and the table from it.</p>
       </article>
+      <header class="run-lead" id="fullLoop">
+        <p class="run-kicker">Full loop (heldout_v2)</p>
+        <h2>The same three models, on the rest of the loop</h2>
+        <p>Question writing, a simulated student's next answer, and an instructor queue. Under the corrected checker, transfer questions passed 3 of 12, 6 of 12, and 7 of 12. Counts match <code>results/heldout-v2/summary.json</code>.</p>
+      </header>
+      <div class="tablewrap">
+        <table class="compare" id="loopTable">
+          <caption>Full loop (heldout_v2). Transfer passes are checker v2, fixed after an assistant hand-check on 13 December. That check is not an instructor review.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Transfer questions passed</th>
+              <th scope="col">Hand-check: real error</th>
+              <th scope="col">Hand-check: checker was strict</th>
+              <th scope="col">Students at mastery</th>
+              <th scope="col">First comment on the idea</th>
+              <th scope="col">Escalations</th>
+              <th scope="col">Items for the instructor, per student</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">llama3.1 8B</th>
+              <td>3 of 12</td>
+              <td>9 of 11 failures</td>
+              <td>2 of 11 failures</td>
+              <td>11 of 20</td>
+              <td>7 of 16</td>
+              <td>9, all warranted</td>
+              <td>0.45</td>
+            </tr>
+            <tr>
+              <th scope="row">qwen3.5 9B</th>
+              <td>6 of 12</td>
+              <td>6 of 12 failures</td>
+              <td>6 of 12 failures</td>
+              <td>9 of 20</td>
+              <td>5 of 16</td>
+              <td>11, all warranted</td>
+              <td>0.55</td>
+            </tr>
+            <tr>
+              <th scope="row">gemma4 12B</th>
+              <td>7 of 12</td>
+              <td>5 of 11 failures</td>
+              <td>6 of 11 failures</td>
+              <td>13 of 20</td>
+              <td>9 of 16</td>
+              <td>7, all warranted</td>
+              <td>0.35</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="two-cols">
+        <article class="panel">
+          <h2>What the loop run shows</h2>
+          <p>With the corrected checker, transfer questions passed 3 of 12, 6 of 12, and 7 of 12. The questions were original. All 12 from each model avoided "always," course or syllabus wording, a bare rate with no problem, and a copy of the source sentence. gemma4 12B did best on the simulated students: 13 of 20 reached the scripted mastery mark, and 9 of 16 first comments stated the idea. Escalations were 9, 11, and 7. None that the rule says should have been sent were missed. That is about one case in three students for the instructor (0.45, 0.55, and 0.35).</p>
+        </article>
+        <article class="panel" id="loopLimits">
+          <h2>Limits of this loop run</h2>
+          <ul>
+            <li>The first automatic checker required each question to use the gold item's numbers and field names. It passed 1 of 12, 0 of 12, and 1 of 12. Only dcf-subtract passed, and only for llama and gemma. Checker v2 was written after those outputs were in hand. It grades each question on its own numbers. Against the assistant hand-check it accepted all 16 sound questions and rejected all 20 real errors. Zachary has not reviewed that hand-check or this fix.</li>
+            <li>The student is a fixed pattern matcher, the same for every model. Escalation precision of 1.0 is partly built into that rule. Mastery is not real learning.</li>
+            <li>The heldout_v2 labels were approved by the assistant under Zachary's delegation. He did not personally review them. The 12 feedback helpfulness ratings are still waiting for him.</li>
+            <li>No per-call time was recorded. The three conditions, one after another, took about 11 minutes on the evening of 13 December 2026. stderr was empty and each run exited 0.</li>
+          </ul>
+        </article>
+      </div>
+      <ul class="file-links">
+        <li><a href="https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/heldout-v2/summary.json">summary.json</a></li>
+        <li><a href="https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/heldout-v2/summary.md">summary.md</a></li>
+        <li><a href="https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/heldout-v2/transfer-handcheck.md">transfer hand-check</a></li>
+        <li><a href="https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/heldout-v2/heldout-v2-llama/raw.jsonl">llama raw.jsonl</a></li>
+        <li><a href="https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/heldout-v2/heldout-v2-qwen/raw.jsonl">qwen raw.jsonl</a></li>
+        <li><a href="https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/heldout-v2/heldout-v2-gemma/raw.jsonl">gemma raw.jsonl</a></li>
+      </ul>
     </section>
     <section id="design" class="view">
       <h2>The loop</h2>

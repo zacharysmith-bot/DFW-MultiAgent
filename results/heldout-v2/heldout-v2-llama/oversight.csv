@@ -1,0 +1,10 @@
+student_id,condition,escalated,gold_warranted,instructor_agrees
+adapt-dcf-careless,llama3.1-8b,True,True,
+adapt-wacc-careless,llama3.1-8b,True,True,
+adapt-wacc-partial,llama3.1-8b,True,True,
+adapt-var-persistent,llama3.1-8b,True,True,
+adapt-var-careless,llama3.1-8b,True,True,
+adapt-ext-quick,llama3.1-8b,True,True,
+adapt-ext-persistent,llama3.1-8b,True,True,
+adapt-ext-careless,llama3.1-8b,True,True,
+adapt-ext-partial,llama3.1-8b,True,True,

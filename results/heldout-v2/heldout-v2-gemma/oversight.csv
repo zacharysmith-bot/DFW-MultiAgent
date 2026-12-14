@@ -1,0 +1,8 @@
+student_id,condition,escalated,gold_warranted,instructor_agrees
+adapt-dcf-careless,gemma4-12b-off,True,True,
+adapt-dcf-partial,gemma4-12b-off,True,True,
+adapt-wacc-partial,gemma4-12b-off,True,True,
+adapt-var-quick,gemma4-12b-off,True,True,
+adapt-var-partial,gemma4-12b-off,True,True,
+adapt-ext-persistent,gemma4-12b-off,True,True,
+adapt-ext-careless,gemma4-12b-off,True,True,

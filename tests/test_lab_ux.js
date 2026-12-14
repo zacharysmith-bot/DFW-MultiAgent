@@ -114,6 +114,9 @@ test('static page exposes the new entry points without innerHTML assignment', ()
   assert.ok(html.includes('id="compareTable"'));
   assert.ok(html.includes('What this shows'));
   assert.ok(html.includes('id="runLimits"'));
+  assert.ok(html.includes('id="fullLoop"'));
+  assert.ok(html.includes('Full loop (heldout_v2)'));
+  assert.ok(html.includes('id="loopTable"'));
   assert.ok(html.includes('No results yet - run pending'));
   assert.ok(html.includes('id="resultsEmpty"'));
   assert.ok(html.includes('id="fixtureBanner"'));

@@ -3,5 +3,9 @@
 * text=auto eol=lf
 # Official Run 1 is stored byte-for-byte, including the CRLF from the run machine.
 results/official-run1/** -text
+results/heldout-v2/heldout-v2-llama/** -text
+results/heldout-v2/heldout-v2-qwen/** -text
+results/heldout-v2/heldout-v2-gemma/** -text
+results/heldout-v2/logs/** -text
 docs/data/free_ai/summary.json -text
 docs/data/free_ai/summary.md -text

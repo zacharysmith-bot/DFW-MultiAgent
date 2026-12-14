@@ -1,0 +1,38 @@
+START 2026-12-13T23:08:08.4349723-05:00
+=== condition llama3.1-8b 2026-12-13T23:08:08.4399599-05:00
+{
+  "run_id": "heldout-v2-llama",
+  "out": "results\\heldout-v2-llama",
+  "labels_status": "approved",
+  "calls": 92,
+  "conditions": [
+    "llama3.1-8b"
+  ],
+  "note": "Stage run recorded. Not an official scored result."
+}
+=== exit llama3.1-8b code=0 2026-12-13T23:11:49.5078333-05:00
+=== condition qwen3.5-9b-off 2026-12-13T23:11:49.5088291-05:00
+{
+  "run_id": "heldout-v2-qwen",
+  "out": "results\\heldout-v2-qwen",
+  "labels_status": "approved",
+  "calls": 96,
+  "conditions": [
+    "qwen3.5-9b-off"
+  ],
+  "note": "Stage run recorded. Not an official scored result."
+}
+=== exit qwen3.5-9b-off code=0 2026-12-13T23:15:49.6075271-05:00
+=== condition gemma4-12b-off 2026-12-13T23:15:49.6085286-05:00
+{
+  "run_id": "heldout-v2-gemma",
+  "out": "results\\heldout-v2-gemma",
+  "labels_status": "approved",
+  "calls": 84,
+  "conditions": [
+    "gemma4-12b-off"
+  ],
+  "note": "Stage run recorded. Not an official scored result."
+}
+=== exit gemma4-12b-off code=0 2026-12-13T23:19:20.6843640-05:00
+END 2026-12-13T23:19:20.6843640-05:00
