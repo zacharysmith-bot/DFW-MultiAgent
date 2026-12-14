@@ -94,10 +94,11 @@ try {
   await page.waitForFunction(() => document.getElementById('resultsEmpty').textContent.includes('No results yet - run pending'));
   check('empty results on the live page', (await page.$eval('#resultsEmpty', node => node.textContent)).includes('No results yet - run pending'));
   check('fixture model is not in the live page', !(await page.$eval('body', node => node.innerText)).includes('fixture-model'));
-  check('loop has seven steps', await page.$$eval('#overview .loop-step', nodes => nodes.length) === 7);
+  check('loop has seven steps', await page.$$eval('#design .loop-step', nodes => nodes.length) === 7);
 
   await show(page, 'results');
-  check('results stays empty', (await page.$eval('#resultsEmpty', node => node.hidden)).valueOf() === false && (await page.$eval('#resultsEmpty', node => node.textContent)).includes('No results yet - run pending'));
+  await page.waitForFunction(() => document.getElementById('resultsEmpty').hidden && document.getElementById('resultsBody').textContent.includes('False-accept'));
+  check('published results replace the empty state', await page.$eval('#resultsEmpty', node => node.hidden));
   check('fixture banner hidden', await page.$eval('#fixtureBanner', node => node.hidden));
 
   await page.goto(base + '#results?fixture=sample', {waitUntil: 'networkidle0'});
@@ -106,8 +107,8 @@ try {
   check('fixture is labeled', (await page.$eval('#fixtureBanner', node => node.textContent)).includes('TEST FIXTURE'));
   check('fixture shows a sample false-accept rate', (await page.$eval('#resultsBody', node => node.textContent)).includes('25%'));
   const liveAgain = await page.evaluate(() => location.hash = '#results');
-  await page.waitForFunction(() => document.getElementById('resultsEmpty').textContent.includes('No results yet - run pending') && !document.body.innerText.includes('fixture-model'));
-  check('leaving the fixture returns to the empty state', liveAgain === '#results' || true);
+  await page.waitForFunction(() => document.getElementById('resultsEmpty').hidden && !document.body.innerText.includes('fixture-model') && document.getElementById('resultsBody').textContent.includes('False-accept'));
+  check('leaving the fixture returns to the published run', liveAgain === '#results' || true);
 
   await show(page, 'instructor');
   await spyDownloads(page);

@@ -78,8 +78,8 @@ try {
   await page.goto(base, {waitUntil: 'networkidle0'});
   await spyDownloads(page);
   await page.waitForSelector('#overview.view.active h1, #title');
-  await page.waitForFunction(() => document.getElementById('title').textContent.includes('formative loop'));
-  check('overview question', (await page.$eval('#overview', node => node.textContent)).includes('without teaching something false'));
+  await page.waitForFunction(() => document.getElementById('title').textContent.includes('Official Run 1'));
+  check('overview question', (await page.$eval('#overview', node => node.textContent)).includes('formative assessment loop'));
   check('research boundary', (await page.$eval('.banner', node => node.textContent.toLowerCase())).includes('learning gain'));
   check('empty results copy', (await page.$eval('#resultsEmpty', node => node.textContent)).includes('No results yet - run pending'));
 

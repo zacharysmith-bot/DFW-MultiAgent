@@ -107,9 +107,13 @@ test('instructor ratings persist, count complete cases, and export CSV', () => {
 
 test('static page exposes the new entry points without innerHTML assignment', () => {
   const html = fs.readFileSync(path.join(root, 'docs/index.html'), 'utf8');
-  assert.ok(html.includes('data-entry="practice"'));
+  assert.ok(html.includes('data-view="experience"'));
   assert.ok(html.includes('Student Practice'));
   assert.ok(html.includes('Instructor Review'));
+  assert.ok(html.includes('id="statGrid"'));
+  assert.ok(html.includes('id="compareTable"'));
+  assert.ok(html.includes('What this shows'));
+  assert.ok(html.includes('id="runLimits"'));
   assert.ok(html.includes('No results yet - run pending'));
   assert.ok(html.includes('id="resultsEmpty"'));
   assert.ok(html.includes('id="fixtureBanner"'));

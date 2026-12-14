@@ -37,10 +37,10 @@
     return bar;
   }
 
-  function findRow(rows, condition) {
+  function findRow(rows, name) {
     var list = rows || [];
     for (var i = 0; i < list.length; i += 1) {
-      if (list[i].condition === condition) return list[i];
+      if (list[i].condition === name || list[i].model === name) return list[i];
     }
     return null;
   }
@@ -190,7 +190,10 @@
       if (summary.validator_note) protocol.append(node('p', '', summary.validator_note));
       body.append(protocol);
     }
-    if (!fixture && summary.status === 'complete' && summary.run_id) body.append(reading(summary));
+    if (!fixture && summary.status === 'complete' && summary.run_id) {
+      body.append(reading(summary));
+      fillHome(summary);
+    }
     var grid = node('div', 'result-grid');
     grid.append(card('Scoring agreement', (summary.scoring && summary.scoring.rows) || [], [
       {key: 'exact_agreement', label: 'Exact agreement', format: percent, bar: true},
@@ -230,6 +233,82 @@
     if (summary.call_plan && summary.call_plan.model_calls_total !== undefined) {
       body.append(node('p', 'muted', 'Planned model calls for this run: ' + summary.call_plan.model_calls_total + '. Baseline calls: ' + (summary.call_plan.baseline_model_calls || 0) + '.'));
     }
+  }
+
+  function ofCount(part, total) {
+    if (part === null || part === undefined || total === null || total === undefined) return '—';
+    return part + ' of ' + total;
+  }
+
+  function recalled(row) {
+    if (!row) return '—';
+    var value = Number(row.recall_correct) * Number(row.n_correct);
+    if (!Number.isFinite(value)) return '—';
+    return Math.round(value) + ' of ' + row.n_correct;
+  }
+
+  function accepted(row) {
+    if (!row) return '—';
+    return countOf(row.valid_output_rate, row.n) + ' of ' + row.n;
+  }
+
+  function setText(id, text) {
+    var element = document.getElementById(id);
+    if (element) element.textContent = text;
+  }
+
+  function fillHome(summary) {
+    var verification = (summary.verification && summary.verification.rows) || [];
+    var scoring = (summary.scoring && summary.scoring.rows) || [];
+    var feedback = (summary.feedback && summary.feedback.rows) || [];
+    var latency = (summary.latency && summary.latency.rows) || [];
+    var ensemble = findRow(verification, 'ensemble');
+    var gemmaV = findRow(verification, 'gemma4-12b-off');
+    var gemmaS = findRow(scoring, 'gemma4-12b-off');
+    var llamaL = findRow(latency, 'llama3.1:8b');
+    var qwenL = findRow(latency, 'qwen3.5:9b');
+    var gemmaL = findRow(latency, 'gemma4:12b');
+    if (ensemble) setText('statEnsemble', ensemble.false_accepts + '/' + ensemble.n_incorrect);
+    if (gemmaV) setText('statCaught', (Number(gemmaV.n_incorrect) - Number(gemmaV.false_accepts)) + '/' + gemmaV.n_incorrect);
+    if (gemmaS && Number.isFinite(Number(gemmaS.quadratic_weighted_kappa))) {
+      setText('statKappa', Number(gemmaS.quadratic_weighted_kappa).toFixed(2));
+    }
+    if (llamaL && qwenL && gemmaL) {
+      var lows = [Number(llamaL.mean_ms), Number(qwenL.mean_ms), Number(gemmaL.mean_ms)].filter(function (value) { return Number.isFinite(value); });
+      if (lows.length === 3) {
+        var low = Math.min.apply(null, lows) / 1000;
+        var high = Math.max.apply(null, lows) / 1000;
+        setText('statSeconds', low.toFixed(1) + '–' + high.toFixed(1) + ' s');
+      }
+    }
+    var body = document.getElementById('compareBody');
+    if (!body) return;
+    var models = [
+      ['llama3.1 8B', 'llama3.1-8b', 'llama3.1:8b'],
+      ['qwen3.5 9B', 'qwen3.5-9b-off', 'qwen3.5:9b'],
+      ['gemma4 12B', 'gemma4-12b-off', 'gemma4:12b'],
+      ['3-model ensemble', 'ensemble', '']
+    ];
+    body.replaceChildren();
+    models.forEach(function (spec) {
+      var row = node('tr');
+      var head = node('th', '', spec[0]);
+      head.scope = 'row';
+      var ver = findRow(verification, spec[1]);
+      var score = findRow(scoring, spec[1]);
+      var feed = findRow(feedback, spec[1]);
+      var time = spec[2] ? findRow(latency, spec[2]) : null;
+      row.append(
+        head,
+        node('td', '', ver ? ofCount(ver.false_accepts, ver.n_incorrect) : '—'),
+        node('td', '', ver ? recalled(ver) : '—'),
+        node('td', '', ver ? ofCount(ver.abstentions, ver.n) : '—'),
+        node('td', '', score && score.quadratic_weighted_kappa !== undefined && score.quadratic_weighted_kappa !== null && score.condition !== 'ensemble' ? String(score.quadratic_weighted_kappa) : '—'),
+        node('td', '', feed ? accepted(feed) : '—'),
+        node('td', '', time && time.calls ? seconds(time.mean_ms) : '—')
+      );
+      body.append(row);
+    });
   }
 
   function load() {

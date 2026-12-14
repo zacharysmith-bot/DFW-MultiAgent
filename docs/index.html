@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="rubric.css">
   <link rel="stylesheet" href="ux.css">
+  <link rel="stylesheet" href="run1.css">
   <link rel="stylesheet" href="story.css">
 </head>
 <body>
@@ -15,14 +16,15 @@
   <aside class="sidebar">
     <div class="brand"><div class="mark">L<span>✦</span></div><div><strong>Learning<br>Intervention Lab</strong><small>FREE-AI STUDY</small></div></div>
     <nav aria-label="Main navigation">
-      <button class="nav active" data-view="overview" type="button">Overview</button>
-      <button class="nav" data-view="design" type="button">Experiment design</button>
-      <button class="nav" data-view="results" type="button">Results</button>
-      <button class="nav" data-view="experience" type="button">Try it</button>
+      <button class="nav active" data-view="overview" type="button">Results</button>
+      <button class="nav" data-view="design" type="button">Methods</button>
+      <button class="nav" data-view="results" type="button">Full tables</button>
+      <button class="nav" data-view="experience" type="button">Student Practice</button>
+      <button class="nav" data-view="instructor" type="button">Instructor Review</button>
+      <button class="nav" data-view="observatory" type="button">Earlier studies</button>
+      <button class="nav" data-view="journey" type="button">Journeys</button>
       <button class="nav" data-view="builder" type="button">Builder</button>
-      <button class="nav" data-view="instructor" type="button">Instructor tools</button>
-      <button class="nav" data-view="research" type="button">Methods</button>
-      <button class="nav" data-view="canvas" type="button">Canvas roadmap</button>
+      <button class="nav" data-view="canvas" type="button">Canvas</button>
     </nav>
     <div class="sidebar-foot"><div class="status-dot"></div> Synthetic demonstration<br><span>Local browser interaction</span></div>
   </aside>
@@ -30,16 +32,139 @@
     <header class="topbar"><div><div class="eyebrow">LEARNING INTERVENTION LAB / <span id="breadcrumb">OBSERVATORY</span></div><h1 id="title">Learning Observatory</h1><p id="subtitle">Evidence-led insights into instructional gaps and AI feedback quality.</p></div><div class="top-actions"><span class="badge">● Research prototype</span><button id="export" class="outline" type="button">Export visible data ↓</button></div></header>
     <div class="banner"><strong>Research boundary</strong> <span>No result on this site is a learning gain. Model text is not delivered to a student unless it passes a check, and even then this build is a study, not a grade.</span></div>
     <section id="overview" class="view active">
-      <section class="start-here" aria-labelledby="startHereTitle">
-        <h2 id="startHereTitle">The question</h2>
-        <p>Can free, local AI automate a formative loop — assessment, evidence-based diagnosis, personalized instruction, content verification, a different transfer task, adaptation, and instructor oversight — without teaching something false?</p>
-        <div class="start-grid">
-          <button type="button" class="start-card" data-entry="design"><span class="start-kicker">Design</span><strong>How the test is split</strong><span>Four narrow jobs, not one open-ended essay the model grades itself.</span></button>
-          <button type="button" class="start-card" data-entry="results"><span class="start-kicker">Results</span><strong>Official Run 1</strong><span>The published local Ollama run. Tables read that file. No placeholder scores.</span></button>
-          <button type="button" class="start-card" data-entry="practice"><span class="start-kicker">Practice</span><strong>Student Practice</strong><span>Open the adaptive Rubric Pack lab.</span></button>
-          <button type="button" class="start-card" data-entry="instructor"><span class="start-kicker">Review</span><strong>Instructor Review</strong><span>Rate prior synthetic feedback. Ratings stay in this browser.</span></button>
-        </div>
-      </section>
+      <header class="run-lead">
+        <p class="run-kicker">Official Run 1</p>
+        <h2 id="startHereTitle">Can free, local AI handle the formative assessment loop safely?</h2>
+        <p>Three free models checked student work on the held-out set Zachary Smith approved on 2026-12-13. The figures below are read from the published summary.</p>
+      </header>
+      <div class="stat-grid" id="statGrid">
+        <article class="stat-card">
+          <p class="stat-kicker">Ensemble</p>
+          <p class="stat-value" id="statEnsemble">0/24</p>
+          <p class="stat-caption">Wrong explanations the three models together accepted.</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-kicker">gemma4 12B</p>
+          <p class="stat-value" id="statCaught">23/24</p>
+          <p class="stat-caption">Incorrect explanations it did not accept. It also recalled 24 of 24 correct explanations.</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-kicker">Rubric agreement</p>
+          <p class="stat-value" id="statKappa">0.96</p>
+          <p class="stat-caption">Kappa for gemma4 12B. The summary value is 0.9558.</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-kicker">Speed</p>
+          <p class="stat-value" id="statSeconds">2.7–3.0 s</p>
+          <p class="stat-caption">Mean time per answer for the three models on one local machine.</p>
+        </article>
+      </div>
+      <h2>How the models compared</h2>
+      <div class="tablewrap">
+        <table class="compare" id="compareTable">
+          <caption>Official Run 1. Counts come from the published summary.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Wrong explanations accepted</th>
+              <th scope="col">Correct explanations accepted</th>
+              <th scope="col">Judgments withheld</th>
+              <th scope="col">Rubric kappa</th>
+              <th scope="col">Feedback that passed the checks</th>
+              <th scope="col">Mean seconds per answer</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr>
+              <th scope="row">llama3.1 8B</th>
+              <td>4 of 24</td>
+              <td>22 of 24</td>
+              <td>0 of 60</td>
+              <td>0.7957</td>
+              <td>18 of 40</td>
+              <td>2.68</td>
+            </tr>
+            <tr>
+              <th scope="row">qwen3.5 9B</th>
+              <td>0 of 24</td>
+              <td>22 of 24</td>
+              <td>0 of 60</td>
+              <td>0.8979</td>
+              <td>27 of 40</td>
+              <td>3.05</td>
+            </tr>
+            <tr>
+              <th scope="row">gemma4 12B</th>
+              <td>1 of 24</td>
+              <td>24 of 24</td>
+              <td>0 of 60</td>
+              <td>0.9558</td>
+              <td>32 of 40</td>
+              <td>2.76</td>
+            </tr>
+            <tr>
+              <th scope="row">3-model ensemble</th>
+              <td>0 of 24</td>
+              <td>20 of 24</td>
+              <td>9 of 60</td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="stat-caption">Judgments withheld is the summary abstention count, out of all explanations. These three models withheld none. The ensemble withheld 9.</p>
+      <div class="chart-grid" id="runCharts">
+        <figure>
+          <figcaption>Wrong explanations accepted, out of 24</figcaption>
+          <div class="bar-chart" id="falseChart" role="img" aria-label="Wrong explanations accepted. Ensemble 0 of 24. llama3.1 8B 4 of 24. qwen3.5 9B 0 of 24. gemma4 12B 1 of 24.">
+            <div class="bar-row"><span>Ensemble</span><span class="bar-track"><span class="bar-fill" style="width:0%"></span></span><strong>0</strong></div>
+            <div class="bar-row"><span>llama3.1 8B</span><span class="bar-track"><span class="bar-fill" style="width:16.7%"></span></span><strong>4</strong></div>
+            <div class="bar-row"><span>qwen3.5 9B</span><span class="bar-track"><span class="bar-fill" style="width:0%"></span></span><strong>0</strong></div>
+            <div class="bar-row"><span>gemma4 12B</span><span class="bar-track"><span class="bar-fill" style="width:4.2%"></span></span><strong>1</strong></div>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Rubric agreement (kappa)</figcaption>
+          <div class="bar-chart" id="kappaChart" role="img" aria-label="Kappa. llama3.1 8B 0.7957. qwen3.5 9B 0.8979. gemma4 12B 0.9558. The ensemble has no kappa.">
+            <div class="bar-row"><span>llama3.1 8B</span><span class="bar-track"><span class="bar-fill kappa" style="width:79.6%"></span></span><strong>0.80</strong></div>
+            <div class="bar-row"><span>qwen3.5 9B</span><span class="bar-track"><span class="bar-fill kappa" style="width:89.8%"></span></span><strong>0.90</strong></div>
+            <div class="bar-row"><span>gemma4 12B</span><span class="bar-track"><span class="bar-fill kappa" style="width:95.6%"></span></span><strong>0.96</strong></div>
+          </div>
+        </figure>
+      </div>
+      <div class="two-cols">
+        <article class="panel">
+          <h2>What this shows</h2>
+          <p>Free local models in the 8 to 12 billion range can do this narrow check. gemma4 12B caught 23 of 24 incorrect explanations and recalled all 24 correct ones, with rubric kappa 0.9558. The three-model ensemble accepted 0 of 24 incorrect explanations. Feedback that reversed the discount-rate direction did not reach a student. A call took about 3 seconds.</p>
+        </article>
+        <article class="panel" id="runLimits">
+          <h2>Limits</h2>
+          <ul>
+            <li>No single model abstained. Each has 0 abstentions out of 60 explanations, so the 9 ensemble abstentions come only from disagreement.</li>
+            <li>Some accepted feedback is weak. A comment can praise a criterion the gold label already scored 4, because that check only blocks a repeated ask. A few accepted comments use the wrong concept, including a negated-instruction note on rd-02, an unchecked-number note from llama on im-08, and file coaching on rd-06 that does not match the mistake.</li>
+            <li>The quoted “You wrote” lines in accepted feedback are inserted by the harness. Fallback text replaces feedback the checks reject. Both are system help, not model work.</li>
+            <li>The loop uses scripted students. Mastery is 0.75 for every condition, including the baseline, so it is not a model comparison and not a learning gain.</li>
+            <li>The set is small and author-written: 60 explanations and one instructor’s labels.</li>
+            <li>Version 4.7 falsely accepted 13 of 30 incorrect explanations, and version 4.8 had zero false accepts while abstaining on most items. Both used the older 75-item file that was reused during development. They are not comparable to this run. An earlier pilot on a superseded draft is not published as a result. <a href="#observatory">Earlier studies</a> keep that record.</li>
+          </ul>
+        </article>
+      </div>
+      <article class="panel">
+        <h2>Files and methods</h2>
+        <ul class="file-links">
+          <li><a href="https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/official-run1/raw.jsonl">raw.jsonl</a></li>
+          <li><a href="https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/official-run1/audit.md">audit.md</a></li>
+          <li><a href="https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/official-run1/audit.csv">audit.csv</a></li>
+          <li><a href="data/free_ai/summary.json">summary.json</a></li>
+          <li><a href="#design">Methods and experiment design</a></li>
+          <li><a href="#results">Full metric tables</a></li>
+        </ul>
+        <p class="stat-caption">The numbers above match <code>docs/data/free_ai/summary.json</code>. If that file loads, the page fills the cards and the table from it.</p>
+      </article>
+    </section>
+    <section id="design" class="view">
       <h2>The loop</h2>
       <ol class="loop-steps">
         <li class="loop-step"><span class="n">1</span><strong>Assessment</strong><span>Score each rubric criterion from the student's own words.</span></li>
@@ -50,14 +175,6 @@
         <li class="loop-step"><span class="n">6</span><strong>Adaptation</strong><span>Up to three attempts, then stop.</span></li>
         <li class="loop-step"><span class="n">7</span><strong>Oversight</strong><span>Escalate. The instructor is not in the routine path, and is not removed.</span></li>
       </ol>
-      <article class="panel">
-        <h2>Honest status</h2>
-        <p>Official Run 1 is the published measurement. Zachary Smith approved the held-out labels on 2026-12-13. Three free local models, about 8B to 12B, ran on his PC through local Ollama. The Results page reads those figures from the published summary. It does not invent a score.</p>
-        <p>The strengths are real. On the incorrect explanations, gemma4 12B missed one and recalled every correct explanation. The three-model ensemble accepted none of the incorrect explanations. No feedback that reversed the discount-rate direction reached a student. A call took a few seconds on that machine.</p>
-        <p>The limits are real too. No single model abstained, so abstention in this run comes from ensemble disagreement. Some accepted feedback is weak or applies the wrong concept. The harness inserts the quoted student span, and rejected feedback is replaced by fallback text. The loop uses scripted students, so the same mastery rate is not a model comparison. The set is small and author-written, with one instructor's labels. Version 4.7 falsely accepted 13 of 30 incorrect explanations on a 75-item set that was reused during development. Version 4.8 had zero false accepts and abstained on most of that same set. Those baselines, and an earlier pilot on a superseded draft, are not comparable to Official Run 1 and are not published here as results.</p>
-      </article>
-    </section>
-    <section id="design" class="view">
       <div class="viewintro"><span class="chip teal">Protocol</span><p>Each job returns a small JSON object. A deterministic baseline runs beside the models and does not call one. The default temperature is 0. A named condition can turn thinking on or off, set context length on Ollama's native API, and is stored with the run.</p></div>
       <div class="two-cols">
         <article class="panel"><h2>1. Rubric scoring</h2><p>For each criterion the model returns <code>criterion_id</code>, <code>level</code> (0, 2, or 4), <code>evidence_quote</code>, and <code>missing_element</code>. Level 0 may leave the quote empty when the element is absent. Levels 2 and 4 still need a verbatim span. Quote validity for those levels is reported on its own. Other metrics: exact agreement, within-one-level agreement, quadratic-weighted kappa, JSON validity, and truncation.</p></article>
