@@ -1,4 +1,6 @@
 .run-lead{margin:0 0 18px}
+#overview blockquote{margin:12px 0;padding:0 0 0 14px;border-left:3px solid #0a6b78}
+#overview blockquote p{margin:0;color:#16344c}
 .run-kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0a5c68}
 .run-lead h2{margin:6px 0 8px;font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;line-height:1.15;color:#16344c}
 .run-lead p{margin:0;max-width:42rem;color:#3e556b;font-size:18px;line-height:1.45}
@@ -32,7 +34,7 @@
 }
 @media(prefers-color-scheme:dark){
   .run-kicker{color:#9ee0d4}
-  .run-lead h2,.compare caption,.chart-grid figcaption{color:#e9f4fb}
+  .run-lead h2,.compare caption,.chart-grid figcaption,#overview blockquote p{color:#e9f4fb}
   .run-lead p,.stat-kicker,.stat-caption{color:#d5e4ef}
   .stat-card,.chart-grid figure{background:#1c2e40;border-color:#4a6278}
   .stat-value{color:#d8fff6}

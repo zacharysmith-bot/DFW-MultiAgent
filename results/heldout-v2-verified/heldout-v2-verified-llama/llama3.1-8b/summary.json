@@ -1,0 +1,11 @@
+{
+  "condition": "llama3.1-8b",
+  "model": "llama3.1:8b",
+  "accepted_first_try": 1,
+  "accepted_after_repair": 4,
+  "escalated": 7,
+  "total_calls": 52,
+  "mean_latency_ms": 2412.6,
+  "items": 12,
+  "model_judged_items": 5
+}

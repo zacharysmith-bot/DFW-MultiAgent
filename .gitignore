@@ -5,4 +5,6 @@ results/*
 !results/official-run1/**
 !results/heldout-v2/
 !results/heldout-v2/**
+!results/heldout-v2-verified/
+!results/heldout-v2-verified/**
 .DS_Store

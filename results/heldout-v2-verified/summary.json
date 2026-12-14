@@ -1,0 +1,52 @@
+{
+  "run_id": "heldout-v2-verified",
+  "stage": "transfer_questions_verified",
+  "commit": "1356ecc128e57d5343aca5cc47fcfac3b5683a9b",
+  "when": "2026-12-14 6:48-6:57 AM ET",
+  "host_note": "ZacharyPC. Each condition exited 0. stderr was empty. No call recorded an error.",
+  "hand_check": {
+    "author": "assistant",
+    "instructor_approved": false,
+    "note": "The assistant read every accepted question and recomputed numeric answers. Zachary Smith has not reviewed this hand-check."
+  },
+  "items": 12,
+  "stage_counts": {
+    "llama3.1-8b": {"accepted_first_try": 1, "accepted_after_repair": 4, "escalated": 7, "total_calls": 52, "mean_latency_ms": 2412.6},
+    "qwen3.5-9b-off": {"accepted_first_try": 6, "accepted_after_repair": 3, "escalated": 3, "total_calls": 41, "mean_latency_ms": 2635.1},
+    "gemma4-12b-off": {"accepted_first_try": 8, "accepted_after_repair": 0, "escalated": 4, "total_calls": 37, "mean_latency_ms": 2638.6}
+  },
+  "hand_check_good": {
+    "llama3.1-8b": 3,
+    "qwen3.5-9b-off": 6,
+    "gemma4-12b-off": 8
+  },
+  "false_accepts": {
+    "llama3.1-8b": ["wacc-beta", "wacc-coupon"],
+    "qwen3.5-9b-off": ["dcf-compound", "wacc-coupon", "var-max"],
+    "gemma4-12b-off": []
+  },
+  "qwen_strict_reading": {
+    "good": 4,
+    "false_accepts": 5,
+    "note": "dcf-subtract and wacc-tax are counted as good in the primary tally and each contains a minor hint. Counting those two as flawed makes qwen 4 good and 5 false accepts."
+  },
+  "good_questions_escalated": {
+    "llama3.1-8b": "2 of 7",
+    "qwen3.5-9b-off": "3 of 3",
+    "gemma4-12b-off": "4 of 4"
+  },
+  "shared_error_false_accepts": 5,
+  "comparison_good_of_12": {
+    "free_form_checker_v2": {"llama3.1-8b": 3, "qwen3.5-9b-off": 6, "gemma4-12b-off": 7},
+    "computed_key_usable": {"llama3.1-8b": 2, "qwen3.5-9b-off": 0, "gemma4-12b-off": 1},
+    "verified_hand_check": {"llama3.1-8b": 3, "qwen3.5-9b-off": 6, "gemma4-12b-off": 8}
+  },
+  "example_good_question": {
+    "model": "gemma4-12b-off",
+    "item_id": "var-frequency",
+    "question": "A hedge fund calculates its 98 percent one-day Value at Risk (VaR) to be $500,000. This figure indicates that there is a probability of at least $500,000 in losses on approximately what percentage of trading days?",
+    "model_answer": "2 percent",
+    "blind_answer": "2%"
+  },
+  "deduped_raw": "Each run folder's top-level raw.jsonl was byte-identical to the condition raw.jsonl, so only the condition copy is stored."
+}

@@ -1,0 +1,25 @@
+=== condition llama3.1-8b 2026-12-14T06:48:21.8364890-05:00
+{
+  "run_id": "heldout-v2-verified-llama",
+  "out": "results\\heldout-v2-verified-llama",
+  "labels_status": "approved",
+  "calls": 12,
+  "conditions": [
+    "llama3.1-8b"
+  ],
+  "note": "Stage run recorded. Not an official scored result.",
+  "verified": [
+    {
+      "condition": "llama3.1-8b",
+      "model": "llama3.1:8b",
+      "accepted_first_try": 1,
+      "accepted_after_repair": 4,
+      "escalated": 7,
+      "total_calls": 52,
+      "mean_latency_ms": 2412.6,
+      "items": 12,
+      "model_judged_items": 5
+    }
+  ]
+}
+=== exit llama3.1-8b code=0 2026-12-14T06:50:27.4616329-05:00
