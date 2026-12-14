@@ -1,3 +1,7 @@
 # Keep text files as LF so the held-out manifest hash matches on Windows
 # when core.autocrlf=true would otherwise rewrite JSON to CRLF.
 * text=auto eol=lf
+# Official Run 1 is stored byte-for-byte, including the CRLF from the run machine.
+results/official-run1/** -text
+docs/data/free_ai/summary.json -text
+docs/data/free_ai/summary.md -text
