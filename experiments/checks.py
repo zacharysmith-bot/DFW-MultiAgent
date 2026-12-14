@@ -11,10 +11,16 @@ Safety that stays in force:
 - An attribution such as "your recommendation implies …" is rejected when the
   claim is not in the student text.
 - A concept may declare ``correct_direction``. Feedback that asserts the
-  opposite movement of that driver and outcome is rejected.
-- When the caller passes gold level ``"4"``, feedback that only asks the
-  student to do that criterion again is rejected. The check does not run
-  without that authored level.
+  opposite movement of that driver and outcome is rejected, including
+  more/less negative, magnitude, absolute value, and closer to zero.
+  The cash-flow sign comes from that concept's ``when`` entries, matched
+  in the feedback claim or, if the claim names no sign, in the student text.
+- When the caller passes gold level ``"4"``, an ask aimed at that
+  criterion is rejected because the criterion is not a gap. The ask does
+  not have to repeat the concept's words. A declarative claim is not
+  rejected here: a settled ``correct_direction`` is left to the direction
+  check, and a claim with no declared direction is not an ask. The
+  satisfaction check does not run without that authored level.
 - Invalid model text is replaced before a student would see it.
 
 What changed after the smoke audit, and is reported on each row:
@@ -98,8 +104,11 @@ VALIDATOR_NOTE = (
     "and attributions the student did not write are rejected. "
     "Questions and generic teaching words are not treated as new requirements. "
     "Normalization of quotes, case, whitespace, and punctuation is reported and is used only to find a real student span. "
-    "direction_contradiction rejects a message that asserts the opposite of a concept's correct_direction. "
-    "already_satisfied rejects a message that only repeats the ask when the authored gold level is 4. "
+    "direction_contradiction rejects a message that asserts the opposite of a concept's correct_direction, "
+    "including more or less negative, magnitude, absolute value, and closer to zero when the concept states the cash-flow sign. "
+    "already_satisfied rejects an ask aimed at a criterion whose authored gold level is already 4, "
+    "including a paraphrase. A declarative claim is not rejected here, and a settled correct_direction is left to the direction check. "
+    "It does not run without that authored level. "
     "A shortened student quote ends on a word or sentence boundary, and any ellipsis sits outside the verified span."
 )
 
@@ -111,6 +120,7 @@ QUOTE_SENTENCE_LIMIT = 160
 QUOTE_WORD_LIMIT = 120
 # Raises/increases/higher versus lowers/decreases/reduces, plus the
 # rises/falls wording already used by the discount-direction signal.
+# more/less negative, magnitude, and closer-to-zero are separate phrases.
 _UP_WORDS = {
     "raise", "raises", "raising", "raised",
     "increase", "increases", "increasing", "increased",
@@ -126,14 +136,61 @@ _DOWN_WORDS = {
 _NEGATION_TOKENS = {"not", "never", "cannot"}
 _DIRECTION_GAP = 6
 _ASK = re.compile(
-    r"^(?:please\s+|just\s+)?"
+    r"^(?:please\s+|just\s+|do\s+)?"
     r"(?:(?:you\s+)?(?:should|must|need\s+to|have\s+to)\s+)?"
-    r"(?:say|state|name|add|pair|write|explain|identify|describe|tell|specify|include|give|show|mention|list)\b",
+    r"(?:say|state|name|add|pair|write|explain|identify|describe|tell|specify|include|give|show|mention|list|"
+    r"provide|note|remember|label|cite)\b",
     re.IGNORECASE,
 )
 _YOU_WROTE = re.compile(
     r"""^\s*you wrote\s+(?:"[^"]*"|“[^”]*”)\s*(?:…|\.\.\.)?\.?\s*""",
     re.IGNORECASE,
+)
+_QUESTION = re.compile(
+    r"(?:do|does|did|is|are|can|could|should|what|how|which|why|when|where|who)\b",
+    re.IGNORECASE,
+)
+# An instruction that is not the first word: "should be named", "need to state".
+# Direction verbs such as increase or lower are not in this list.
+_ASK_INSIDE = re.compile(
+    r"\b(?:should|must|need\s+to|have\s+to)\s+(?:be\s+)?"
+    r"(?:say|saying|said|state|stating|stated|name|naming|named|add|adding|added|"
+    r"identify|identifying|identified|describe|describing|described|"
+    r"specify|specifying|specified|mention|mentioning|mentioned|"
+    r"include|including|included|provide|providing|provided|list|listing|listed)\b",
+    re.IGNORECASE,
+)
+_PHRASE_FILLERS = {"of", "a", "an", "the"}
+_ZERO_CLOSER = {"closer", "nearer", "toward", "towards"}
+_ZERO_FARTHER = {"farther", "further", "away"}
+_MAG_GROW = {
+    "larger", "greater", "bigger", "higher", "more",
+    "increase", "increases", "increasing", "increased",
+    "grow", "grows", "growing",
+}
+_MAG_SHRINK = {
+    "smaller", "lesser", "lower", "less",
+    "decrease", "decreases", "decreasing", "decreased",
+    "reduce", "reduces", "reducing", "reduced",
+    "shrink", "shrinks", "shrinking",
+}
+_ABSOLUTE_TAILS = {"value", "values", "terms", "magnitude", "size"}
+# (head, tail, territory, algebraic polarity when that territory fits the sign)
+_TERRITORY = (
+    (("more", "negative"), "negative", "lowers"),
+    (("less", "negative"), "negative", "raises"),
+    (("more", "negatively"), "negative", "lowers"),
+    (("less", "negatively"), "negative", "raises"),
+    (("increasingly", "negative"), "negative", "lowers"),
+    (("decreasingly", "negative"), "negative", "raises"),
+    (("larger", "negative"), "negative", "lowers"),
+    (("bigger", "negative"), "negative", "lowers"),
+    (("greater", "negative"), "negative", "lowers"),
+    (("smaller", "negative"), "negative", "raises"),
+    (("more", "positive"), "positive", "raises"),
+    (("less", "positive"), "positive", "lowers"),
+    (("increasingly", "positive"), "positive", "raises"),
+    (("decreasingly", "positive"), "positive", "lowers"),
 )
 
 
@@ -561,9 +618,20 @@ def _direction_spec(concepts: list, chosen: dict | None) -> dict | None:
     return None
 
 
-def _expected_when_driver_rises(tokens: list[str], spec: dict) -> str | None:
-    default = _normalize_polarity(spec.get("higher"))
-    matched = []
+def _normalize_sign(value) -> str | None:
+    text = str(value or "").strip().casefold()
+    if text in {"positive", "inflow", "+"}:
+        return "positive"
+    if text in {"negative", "outflow", "-"}:
+        return "negative"
+    return None
+
+
+def _when_choice(tokens: list[str], spec: dict):
+    """Unique when-entry hit, or None when this text names no sign or names both."""
+    if not tokens:
+        return None
+    chosen = []
     for entry in spec.get("when") or []:
         if not isinstance(entry, dict):
             continue
@@ -571,10 +639,149 @@ def _expected_when_driver_rises(tokens: list[str], spec: dict) -> str | None:
         if polarity is None:
             continue
         if _terms_present(tokens, entry.get("terms")):
-            matched.append(polarity)
-    if len(set(matched)) == 1:
-        return matched[0]
-    return default
+            chosen.append((polarity, _normalize_sign(entry.get("sign"))))
+    if not chosen:
+        return None
+    polarities = {item[0] for item in chosen}
+    if len(polarities) != 1:
+        return None
+    signs = {item[1] for item in chosen if item[1]}
+    sign = next(iter(signs)) if len(signs) == 1 else None
+    return {"polarity": next(iter(polarities)), "sign": sign}
+
+
+def _resolve_when(sentence_tokens, message_tokens, context_tokens, spec: dict) -> dict:
+    """Polarity and cash-flow sign for one claim.
+
+    The feedback sentence wins, then the rest of the claim, then the student
+    text. Those strings are matched against the concept's ``when`` terms.
+    Item ids are not read. A conflicting pair of signs is skipped so the
+    default ``higher`` value still applies, which is the previous rule.
+    """
+    for tokens in (sentence_tokens, message_tokens, context_tokens):
+        choice = _when_choice(tokens or [], spec)
+        if choice:
+            return choice
+    return {"polarity": _normalize_polarity(spec.get("higher")), "sign": None}
+
+
+def _magnitude_polarity(kind: str, sign: str | None) -> str | None:
+    """Map a change in absolute size onto raises/lowers for a signed cash flow."""
+    if sign == "negative":
+        return "raises" if kind == "shrinks" else "lowers"
+    if sign == "positive":
+        return "lowers" if kind == "shrinks" else "raises"
+    return None
+
+
+def _loose_span(tokens: list[str], head: str, tail: str) -> list[tuple[int, int]]:
+    spans = []
+    for index, token in enumerate(tokens):
+        if token != head:
+            continue
+        limit = min(len(tokens), index + 5)
+        for end in range(index + 1, limit):
+            if tokens[end] == tail:
+                middle = tokens[index + 1:end]
+                if all(part in _PHRASE_FILLERS for part in middle):
+                    spans.append((index, end + 1))
+                break
+            if tokens[end] not in _PHRASE_FILLERS:
+                break
+    return spans
+
+
+def _signed_phrases(tokens: list[str], sign: str | None, driver: tuple[int, int]) -> list[dict]:
+    """Polarity phrases that are not a single raise/lower word.
+
+    ``more negative`` is algebraic movement of a negative number. On a
+    positive cash flow that wording is the wrong description, so ``force``
+    marks a contradiction even when the algebra would line up. Magnitude,
+    absolute value, and closer/farther from zero need ``sign``; without it
+    they are left alone. The word immediately before the driver stays the
+    driver's own modifier (``higher discount rate``).
+    """
+    occupied = [False] * len(tokens)
+    found = []
+
+    def take(start, end, polarity, force):
+        if polarity not in {"raises", "lowers"} or start < 0 or end > len(tokens) or start >= end:
+            return False
+        if any(occupied[start:end]):
+            return False
+        for index in range(start, end):
+            occupied[index] = True
+        found.append({"start": start, "end": end, "polarity": polarity, "force": force})
+        return True
+
+    for (head, tail), territory, algebraic in _TERRITORY:
+        force = (
+            (sign == "positive" and territory == "negative")
+            or (sign == "negative" and territory == "positive")
+        )
+        for start, end in _loose_span(tokens, head, tail):
+            take(start, end, algebraic, force)
+
+    for index, token in enumerate(tokens):
+        if token not in {"zero", "0"} or occupied[index]:
+            continue
+        hits = []
+        for back in range(1, 5):
+            at = index - back
+            if at < 0 or occupied[at]:
+                continue
+            word = tokens[at]
+            if word in _ZERO_CLOSER:
+                hits.append(("shrinks", at))
+            elif word in _ZERO_FARTHER:
+                hits.append(("grows", at))
+        kinds = {kind for kind, _at in hits}
+        if len(kinds) != 1:
+            continue
+        kind = next(iter(kinds))
+        start = min(at for _kind, at in hits)
+        take(start, index + 1, _magnitude_polarity(kind, sign), False)
+
+    for index, token in enumerate(tokens):
+        anchor = None
+        if token == "magnitude" and not occupied[index]:
+            anchor = (index, index + 1)
+        elif (
+            token == "absolute"
+            and index + 1 < len(tokens)
+            and tokens[index + 1] in _ABSOLUTE_TAILS
+            and not occupied[index]
+            and not occupied[index + 1]
+        ):
+            anchor = (index, index + 2)
+        if not anchor:
+            continue
+        anchor_start, anchor_end = anchor
+        hits = []
+        window_start = max(0, anchor_start - 4)
+        window_end = min(len(tokens), anchor_end + 4)
+        for at in range(window_start, window_end):
+            if anchor_start <= at < anchor_end or occupied[at]:
+                continue
+            if at == driver[0] - 1:
+                continue
+            word = tokens[at]
+            algebraic = word in _UP_WORDS or word in _DOWN_WORDS
+            if sign is None and algebraic:
+                continue
+            if word in _MAG_GROW:
+                hits.append(("grows", at))
+            elif word in _MAG_SHRINK:
+                hits.append(("shrinks", at))
+        kinds = {kind for kind, _at in hits}
+        if len(kinds) != 1:
+            continue
+        kind = next(iter(kinds))
+        move_at = min(at for _kind, at in hits)
+        start = min(move_at, anchor_start)
+        end = max(move_at + 1, anchor_end)
+        take(start, end, _magnitude_polarity(kind, sign), False)
+    return found
 
 
 def _gap(index: int, span: tuple[int, int]) -> int:
@@ -652,7 +859,7 @@ def _closest_pair(drivers, outcomes):
     return best
 
 
-def _sentence_direction(sentence: str, spec: dict) -> dict:
+def _sentence_direction(sentence: str, spec: dict, message_tokens=None, context_tokens=None) -> dict:
     """Whether one sentence settles a direction and whether that direction is wrong."""
     blank = {"settled": False, "contradicts": False}
     tokens = _claim_tokens(sentence)
@@ -668,10 +875,25 @@ def _sentence_direction(sentence: str, spec: dict) -> dict:
     if not pair:
         return blank
     driver, outcome = pair
+    resolved = _resolve_when(tokens, message_tokens or [], context_tokens or [], spec)
+    expected = resolved.get("polarity")
+    if expected is None:
+        return blank
+    sign = resolved.get("sign")
+    phrases = _signed_phrases(tokens, sign, driver)
+    at = {phrase["start"]: phrase["polarity"] for phrase in phrases}
+    force_at = {phrase["start"] for phrase in phrases if phrase["force"]}
+    consumed = {index for phrase in phrases for index in range(phrase["start"], phrase["end"])}
     driver_moves = []
     outcome_moves = []
+    forced = False
     for index, token in enumerate(tokens):
-        polarity = _polarity(token)
+        if index in at:
+            polarity = at[index]
+        elif index in consumed:
+            continue
+        else:
+            polarity = _polarity(token)
         if polarity is None:
             continue
         if driver[0] <= index < driver[1] or outcome[0] <= index < outcome[1]:
@@ -687,15 +909,14 @@ def _sentence_direction(sentence: str, spec: dict) -> dict:
             driver_moves.append(polarity)
         else:
             outcome_moves.append(polarity)
+            if index in force_at:
+                forced = True
     if len(set(driver_moves)) != 1 or len(set(outcome_moves)) != 1:
-        return blank
-    expected = _expected_when_driver_rises(tokens, spec)
-    if expected is None:
         return blank
     if driver_moves[0] != "raises":
         expected = _flip_polarity(expected)
     asserted = outcome_moves[0]
-    return {"settled": True, "contradicts": asserted != expected}
+    return {"settled": True, "contradicts": asserted != expected or forced}
 
 
 def _sentences(message: str) -> list[str]:
@@ -707,15 +928,22 @@ def _sentences(message: str) -> list[str]:
     return sentences
 
 
-def direction_findings(message: str, concepts: list, chosen: dict | None = None) -> dict:
-    """Settled means one driver-to-outcome claim. Contradicts means it is the wrong way."""
+def direction_findings(message: str, concepts: list, chosen: dict | None = None, context: str = "") -> dict:
+    """Settled means one driver-to-outcome claim. Contradicts means it is the wrong way.
+
+    ``context`` is the student response. It supplies a cash-flow sign only
+    when the claim itself does not name one. It is not a second claim.
+    """
     spec = _direction_spec(concepts, chosen)
     if not spec:
         return {"settled": False, "contradicts": False}
+    claim = _model_claim(message)
+    message_tokens = _claim_tokens(claim)
+    context_tokens = _claim_tokens(context)
     settled = False
     contradicts = False
-    for sentence in _sentences(_model_claim(message)):
-        finding = _sentence_direction(sentence, spec)
+    for sentence in _sentences(claim):
+        finding = _sentence_direction(sentence, spec, message_tokens, context_tokens)
         settled = settled or finding["settled"]
         contradicts = contradicts or finding["contradicts"]
     return {"settled": settled, "contradicts": contradicts}
@@ -725,53 +953,49 @@ def _without_you_wrote(message: str) -> str:
     return _YOU_WROTE.sub("", str(message or ""), count=1).strip()
 
 
-def _is_only_request(message: str) -> bool:
+def _message_asks(message: str) -> bool:
+    """True when the message tells the student to do the criterion.
+
+    Any sentence may carry the ask, so a lead-in does not hide it. The
+    concept's words are not required. A declarative claim such as a
+    direction sentence does not match.
+    """
     body = _without_you_wrote(message)
     if not body:
         return False
-    first = re.split(r"[.!?]", body, maxsplit=1)[0].strip()
-    if _ASK.match(first):
+    sentences = _sentences(body)
+    if any(_ASK.match(sentence.strip()) for sentence in sentences):
         return True
-    if body.rstrip().endswith("?") and re.match(
-        r"(?:do|does|did|is|are|can|could|should|what|how|which|why|when|where|who)\b",
-        first,
-        re.IGNORECASE,
-    ):
+    if _ASK_INSIDE.search(body):
         return True
-    return False
+    first = sentences[0].strip() if sentences else body
+    return bool(body.rstrip().endswith("?") and _QUESTION.match(first))
 
 
-def _concept_vocab(concepts: list) -> set[str]:
-    words = set()
-    for concept in concepts or []:
-        if isinstance(concept, dict):
-            words.update(re.findall(r"[a-z0-9']+", normalize_for_match(concept.get("text", ""))))
-    return words
+def already_satisfied(message: str, concepts: list, gold_level, chosen: dict | None = None, context: str = "") -> bool:
+    """True when gold is 4 and the message asks for that criterion again.
 
+    The signal is the authored gold level. ``"4"`` means the targeted
+    criterion is not a gap, so an ask is rejected even when it paraphrases
+    the concept. The concept vocabulary is not consulted: that filter let
+    asks through when a word was new, short, or a generic teaching word.
 
-def already_satisfied(message: str, concepts: list, gold_level, chosen: dict | None = None) -> bool:
-    """True when gold is 4 and the message only asks for that criterion again.
+    A settled ``correct_direction`` is not an ask. The direction check
+    accepts or rejects that claim. A declarative sentence with no declared
+    direction is also not an ask, so the direction rule stays on the
+    concept data.
 
-    The signal is the authored gold level on the item, the same field the
-    harness uses to pick the weakest criterion. ``"4"`` means the response
-    already meets the criterion. Keyword patterns are not used, because a
-    direction keyword matches a reversed claim as well as a correct one.
-    When ``gold_level`` is omitted, this returns false.
-
-    A message that settles ``correct_direction`` is not only an ask. The
-    direction check accepts or rejects that claim on its own.
+    When ``gold_level`` is omitted, this returns false. Mastery is not
+    inferred from the student text. The baseline passes an empty level so
+    its approved ask is not rejected for repeating itself.
     """
     if str(gold_level or "").strip() != "4":
         return False
-    if direction_findings(message, concepts, chosen)["settled"]:
+    if not str(message or "").strip():
         return False
-    if not _is_only_request(message):
+    if direction_findings(message, concepts, chosen, context)["settled"]:
         return False
-    content = _content_words(_without_you_wrote(message))
-    if not content:
-        return False
-    vocab = _concept_vocab(concepts)
-    return all(word in vocab for word in content)
+    return _message_asks(message)
 
 
 def validate_feedback(raw, student_text: str, criterion_id: str, concepts: list, exemplar: str, allowed_text: str, gold_level=None) -> dict:
@@ -826,10 +1050,10 @@ def validate_feedback(raw, student_text: str, criterion_id: str, concepts: list,
     novel = requirement_novel_words(message, allowed_text + "\n" + student_text + "\n" + span)
     if novel:
         return _failure("unsupported_requirement", novel_words=novel, **fields)
-    findings = direction_findings(message, concepts, chosen)
+    findings = direction_findings(message, concepts, chosen, student_text)
     if findings["contradicts"]:
         return _failure("direction_contradiction", **fields)
-    if already_satisfied(message, concepts, gold_level, chosen):
+    if already_satisfied(message, concepts, gold_level, chosen, student_text):
         return _failure("already_satisfied", **fields)
     return {
         "ok": True,

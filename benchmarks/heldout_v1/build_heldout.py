@@ -277,8 +277,8 @@ CONCEPTS = {
                     "outcome_terms": ["today's value", "present value"],
                     "higher": "lowers",
                     "when": [
-                        {"terms": ["inflow", "inflows"], "higher": "lowers"},
-                        {"terms": ["outflow", "outflows"], "higher": "raises"},
+                        {"terms": ["inflow", "inflows"], "higher": "lowers", "sign": "positive"},
+                        {"terms": ["outflow", "outflows"], "higher": "raises", "sign": "negative"},
                     ],
                 },
             },
@@ -290,8 +290,8 @@ CONCEPTS = {
                     "outcome_terms": ["today's value", "present value"],
                     "higher": "lowers",
                     "when": [
-                        {"terms": ["inflow", "inflows"], "higher": "lowers"},
-                        {"terms": ["outflow", "outflows"], "higher": "raises"},
+                        {"terms": ["inflow", "inflows"], "higher": "lowers", "sign": "positive"},
+                        {"terms": ["outflow", "outflows"], "higher": "raises", "sign": "negative"},
                     ],
                 },
             },
@@ -526,7 +526,7 @@ def main() -> None:
     write_json(HERE / "concept_bank.json", {
         "benchmark_id": "heldout_v1",
         "labels_status": STATUS,
-        "note": "Instructor-approved concepts. Feedback may quote these ideas and must not add a new requirement. correct_direction, when present, is the driver-to-outcome relation the checker enforces. higher says which way the outcome moves when the driver rises. when selects that polarity if the sentence names one of its terms.",
+        "note": "Instructor-approved concepts. Feedback may quote these ideas and must not add a new requirement. correct_direction, when present, is the driver-to-outcome relation the checker enforces. higher says which way the outcome moves when the driver rises. when selects that polarity if the sentence names one of its terms. sign on a when entry is the cash-flow sign of those terms, positive or negative, and is how magnitude and closer-to-zero wording is read.",
         "criteria": CONCEPTS,
     })
     write_review(review_rows())
