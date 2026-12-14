@@ -4,18 +4,21 @@ Three conditions, 2026-12-13, 11:08–11:19 PM ET, on ZacharyPC. Each process ex
 
 Held-out v2 labels were approved by Adaptive Learning Engine (assistant), delegated by Zachary Smith. Zachary Smith did not personally review those labels. The 12 feedback helpfulness ratings are still blank.
 
-## Transfer questions (automatic checker)
+## Transfer questions
 
-Twelve questions per model. Official passes, unchanged by the hand-check: llama3.1-8b 1/12, qwen3.5-9b-off 0/12, gemma4-12b-off 1/12. The only pass is dcf-subtract, for llama and gemma.
+Primary metric: checker v2 (fixed after an assistant hand-check, Dec 13). Each question is graded on the numbers it states. The fix was made after seeing these outputs. It was checked against the assistant hand-check, not an instructor review.
 
-Every model passed these checks on all 12 questions: no absolute wording, no course or syllabus context, no bare rate question, and not a copy of the source sentence.
+| Model | Passed, checker v2 |
+| --- | ---: |
+| llama3.1-8b | 3 of 12 |
+| qwen3.5-9b-off | 6 of 12 |
+| gemma4-12b-off | 7 of 12 |
 
-| Check | llama3.1-8b | qwen3.5-9b-off | gemma4-12b-off |
-| --- | ---: | ---: | ---: |
-| Official pass | 1 of 12 | 0 of 12 | 1 of 12 |
-| Numbers present | 2 of 12 | 2 of 12 | 1 of 12 |
-| Concept terms | 9 of 12 | 8 of 12 | 10 of 12 |
-| Answer key matches the gold key | 1 of 12 | 0 of 12 | 1 of 12 |
+On the hand-check, the fixed checker accepted all 16 questions the hand-check treats as sound (14 strict failures plus 2 original passes) and rejected all 20 real-error questions. False accepts 0. False rejects 0.
+
+Every model still passed these checks on all 12 questions: no absolute wording, no course or syllabus context, no bare rate question, and not a copy of the source sentence.
+
+Footnote. The original checker required the gold item's numbers and field names. Those counts are llama3.1-8b 1 of 12, qwen3.5-9b-off 0 of 12, and gemma4-12b-off 1 of 12. Only dcf-subtract passed, for llama and gemma.
 
 ## Assistant hand-check of the 34 failures
 

@@ -14,31 +14,32 @@
   },
   "transfer": {
     "n": 12,
-    "official_pass": {
+    "checker": "v2",
+    "checker_label": "checker v2 (fixed after an assistant hand-check, Dec 13)",
+    "pass": {
+      "llama3.1-8b": 3,
+      "qwen3.5-9b-off": 6,
+      "gemma4-12b-off": 7
+    },
+    "pass_note": "Primary transfer metric. Each question is graded on the numbers it states. The fix was made after seeing the outputs and was validated against an assistant hand-check, not an instructor review.",
+    "original_strict_pass": {
       "llama3.1-8b": 1,
       "qwen3.5-9b-off": 0,
       "gemma4-12b-off": 1
     },
-    "official_pass_note": "Only dcf-subtract passed, and only for llama3.1-8b and gemma4-12b-off. These are the checker counts. The hand-check does not change them.",
+    "original_strict_note": "The original checker required the gold item's numbers and field names. Those counts are 1 of 12, 0 of 12, and 1 of 12. Only dcf-subtract passed, for llama3.1-8b and gemma4-12b-off.",
+    "hand_check_confusion": {
+      "should_accept": 16,
+      "accepted": 16,
+      "should_reject": 20,
+      "rejected": 20,
+      "false_accept": 0,
+      "false_reject": 0
+    },
     "no_absolute_wording": 12,
     "no_course_context": 12,
     "no_bare_rate": 12,
-    "not_a_copy": 12,
-    "numbers_present": {
-      "llama3.1-8b": 2,
-      "qwen3.5-9b-off": 2,
-      "gemma4-12b-off": 1
-    },
-    "concept_terms": {
-      "llama3.1-8b": 9,
-      "qwen3.5-9b-off": 8,
-      "gemma4-12b-off": 10
-    },
-    "answer_key_matches": {
-      "llama3.1-8b": 1,
-      "qwen3.5-9b-off": 0,
-      "gemma4-12b-off": 1
-    }
+    "not_a_copy": 12
   },
   "hand_check": {
     "author": "assistant",

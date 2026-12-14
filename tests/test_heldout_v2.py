@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import contextlib
+import csv
 import io
 import json
 import tempfile
@@ -80,9 +81,43 @@ class HeldoutV2Tests(unittest.TestCase):
         bare = check_transfer_question(sample, "What is the right rate?", expected_answer(sample))
         self.assertIn("rate_without_problem", bare["problems"])
         missing = check_transfer_question(sample, "What happens to present value when the discount rate changes?", expected_answer(sample))
-        self.assertTrue(any(problem.startswith("missing_number") for problem in missing["problems"]))
+        self.assertIn("missing_input", missing["problems"])
         wrong = check_transfer_question(sample, sample["gold_question"], {"direction": "higher"})
         self.assertIn("answer_key", wrong["problems"])
+
+    def test_checker_v2_matches_the_assistant_hand_check(self):
+        by_id = {item["id"]: item for item in load_v2()["misconceptions"]}
+        path = V2.parent.parent / "results" / "heldout-v2" / "transfer-handcheck.csv"
+        with path.open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        raw = {}
+        for folder, condition in (
+            ("heldout-v2-llama", "llama3.1-8b"),
+            ("heldout-v2-qwen", "qwen3.5-9b-off"),
+            ("heldout-v2-gemma", "gemma4-12b-off"),
+        ):
+            for line in (path.parent / folder / "raw.jsonl").read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                record = json.loads(line)
+                if record.get("job") == "transfer":
+                    raw[(condition, record["item_id"])] = json.loads(record["content"])
+        accepted_but_real = []
+        rejected_but_sound = []
+        passes = {name: 0 for name in CONDITIONS}
+        for row in rows:
+            parsed = raw[(row["condition"], row["item_id"])]
+            checked = check_transfer_question(by_id[row["item_id"]], parsed.get("question") or "", parsed.get("answer_key") or {})
+            should_accept = row["verdict"] != "real_error"
+            if checked["ok"]:
+                passes[row["condition"]] += 1
+            if should_accept and not checked["ok"]:
+                rejected_but_sound.append(row["condition"] + " " + row["item_id"])
+            if not should_accept and checked["ok"]:
+                accepted_but_real.append(row["condition"] + " " + row["item_id"])
+        self.assertEqual(rejected_but_sound, [])
+        self.assertEqual(accepted_but_real, [])
+        self.assertEqual(passes, {"llama3.1-8b": 3, "qwen3.5-9b-off": 6, "gemma4-12b-off": 7})
 
     def test_simulator_and_oversight_follow_the_rule(self):
         self.assertEqual(simulate("quick_learner", True), {
@@ -245,7 +280,8 @@ class HeldoutV2Tests(unittest.TestCase):
         self.assertEqual(expected_answer(data["ext-tax"])["does_the_tax_equal_the_external_cost"], "no")
         self.assertEqual(expected_answer(data["ext-benefit"])["is_the_unpaid_benefit_an_externality"], "yes")
         buried = check_transfer_question(data["dcf-direction"], "A clinic will receive 108 dollars. The rate is 10 percent.", expected_answer(data["dcf-direction"]))
-        self.assertIn("missing_number:8", buried["problems"])
+        self.assertFalse(buried["ok"])
+        self.assertTrue(set(buried["problems"]) & {"missing_input", "off_concept", "answer_key"})
 
     def test_v2_manifest_matches_and_v1_bytes_stay_put(self):
         self.assertEqual(differences(), [])

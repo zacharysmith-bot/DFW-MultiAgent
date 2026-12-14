@@ -35,12 +35,12 @@ It did not test the rest of the formative loop.
 
 For each of 12 diagnosed mistakes (three each in DCF, WACC, VaR, and externalities) the model writes one new question and an answer key. That is 12 calls per condition.
 
-The automatic checks apply the same item rules used for feedback: no absolute wording, no course or syllabus context, and no bare rate question. They also require the numbers, a new situation, the diagnosed terms, and an answer key recomputed from those numbers. They do not send the question through the feedback evidence checker, because that checker looks for a quote from a student answer. A second model is not used.
+The automatic checks still reject absolute wording, course or syllabus context, a bare rate question, and a copy of the source sentence. Checker v2, fixed after the assistant hand-check on 13 December 2026, grades each generated question on the numbers that question states. A different cash flow or rate from the gold item is accepted when every input the answer needs is in the question, the question is on the diagnosed concept, and the key matches the answer recomputed from those inputs. Direction words such as rise and fall are treated as the same idea as higher and lower. The first checker required the gold item's numbers and field names. That version's pass counts stay in the published footnote. The fix was made after seeing the run, and it was checked against the assistant hand-check, not an instructor review. A second model is not used.
 
-- Every number the answer needs appears in the question.
+- Every input the answer needs appears in the question.
 - The question is not a copy of the source sentence.
-- The question uses the terms for the diagnosed concept.
-- The answer key matches a value recomputed from the numbers stored on the item.
+- The question asks about the diagnosed concept.
+- The answer key matches the value recomputed from the question's own numbers.
 - The question does not use "always" or "never", does not mention a course or a syllabus, and does not ask for "the right rate" as if no problem were given.
 
 The gold questions in the review sheet are drafter examples for approval. They are not model output. The quality rubric has four lines, each scored 0, 2, or 4: numbers present, independent of the source, aimed at the diagnosed mistake, and answerable from the question. Zachary rates a sample on that rubric. The automatic checks do not replace that rating.

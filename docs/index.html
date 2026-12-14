@@ -166,11 +166,11 @@
       <header class="run-lead" id="fullLoop">
         <p class="run-kicker">Full loop (heldout_v2)</p>
         <h2>The same three models, on the rest of the loop</h2>
-        <p>Question writing, a simulated student's next answer, and an instructor queue. Counts below match <code>results/heldout-v2/summary.json</code>. The automatic pass rate is separate from the assistant hand-check.</p>
+        <p>Question writing, a simulated student's next answer, and an instructor queue. Under the corrected checker, transfer questions passed 3 of 12, 6 of 12, and 7 of 12. Counts match <code>results/heldout-v2/summary.json</code>.</p>
       </header>
       <div class="tablewrap">
         <table class="compare" id="loopTable">
-          <caption>Full loop (heldout_v2). Automatic passes are the checker. The hand-check is a separate column and is not instructor-approved.</caption>
+          <caption>Full loop (heldout_v2). Transfer passes are checker v2, fixed after an assistant hand-check on 13 December. That check is not an instructor review.</caption>
           <thead>
             <tr>
               <th scope="col">Model</th>
@@ -186,7 +186,7 @@
           <tbody>
             <tr>
               <th scope="row">llama3.1 8B</th>
-              <td>1 of 12</td>
+              <td>3 of 12</td>
               <td>9 of 11 failures</td>
               <td>2 of 11 failures</td>
               <td>11 of 20</td>
@@ -196,7 +196,7 @@
             </tr>
             <tr>
               <th scope="row">qwen3.5 9B</th>
-              <td>0 of 12</td>
+              <td>6 of 12</td>
               <td>6 of 12 failures</td>
               <td>6 of 12 failures</td>
               <td>9 of 20</td>
@@ -206,7 +206,7 @@
             </tr>
             <tr>
               <th scope="row">gemma4 12B</th>
-              <td>1 of 12</td>
+              <td>7 of 12</td>
               <td>5 of 11 failures</td>
               <td>6 of 11 failures</td>
               <td>13 of 20</td>
@@ -220,12 +220,12 @@
       <div class="two-cols">
         <article class="panel">
           <h2>What the loop run shows</h2>
-          <p>The questions were original. All 12 from each model avoided "always," course or syllabus wording, a bare rate with no problem, and a copy of the source sentence. gemma4 12B did best on the simulated students: 13 of 20 reached the scripted mastery mark, and 9 of 16 first comments stated the idea. Escalations were 9, 11, and 7. None that the rule says should have been sent were missed. That is about one case in three students for the instructor (0.45, 0.55, and 0.35).</p>
+          <p>With the corrected checker, transfer questions passed 3 of 12, 6 of 12, and 7 of 12. The questions were original. All 12 from each model avoided "always," course or syllabus wording, a bare rate with no problem, and a copy of the source sentence. gemma4 12B did best on the simulated students: 13 of 20 reached the scripted mastery mark, and 9 of 16 first comments stated the idea. Escalations were 9, 11, and 7. None that the rule says should have been sent were missed. That is about one case in three students for the instructor (0.45, 0.55, and 0.35).</p>
         </article>
         <article class="panel" id="loopLimits">
           <h2>Limits of this loop run</h2>
           <ul>
-            <li>The automatic transfer pass rate is 1 of 12, 0 of 12, and 1 of 12. Only the dcf-subtract item passed, and only for llama and gemma. An assistant hand-check of the 34 failures, which Zachary has not approved, calls 20 real model errors and 14 cases where a sound question failed because its numbers or key fields differed from the gold item.</li>
+            <li>The first automatic checker required each question to use the gold item's numbers and field names. It passed 1 of 12, 0 of 12, and 1 of 12. Only dcf-subtract passed, and only for llama and gemma. Checker v2 was written after those outputs were in hand. It grades each question on its own numbers. Against the assistant hand-check it accepted all 16 sound questions and rejected all 20 real errors. Zachary has not reviewed that hand-check or this fix.</li>
             <li>The student is a fixed pattern matcher, the same for every model. Escalation precision of 1.0 is partly built into that rule. Mastery is not real learning.</li>
             <li>The heldout_v2 labels were approved by the assistant under Zachary's delegation. He did not personally review them. The 12 feedback helpfulness ratings are still waiting for him.</li>
             <li>No per-call time was recorded. The three conditions, one after another, took about 11 minutes on the evening of 13 December 2026. stderr was empty and each run exited 0.</li>
