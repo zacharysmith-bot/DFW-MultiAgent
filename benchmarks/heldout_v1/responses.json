@@ -1,381 +1,517 @@
 {
   "benchmark_id": "heldout_v1",
   "labels_status": "draft - pending instructor spot-check",
-  "note": "Instructor-authored synthetic responses. Gold levels are a draft pending spot-check. They are not model output.",
+  "note": "Draft student answers for instructor review. Gold levels are not approved. Most answers are ordinary good-faith work; a few are brief or off the prompt.",
   "items": [
     {
       "id": "im-01",
       "pack_id": "investment-memo",
-      "response": "Stocks seem fine lately.",
+      "response": "Stocks seem fine lately, but I am not ready to pick a fund for the club. I have not named a risk figure, a condition that would change a view, or a source I checked.",
       "gold": {
         "thesis": "0",
         "quantified_risk": "0",
         "falsifier": "0",
         "source_check": "0"
       },
-      "why": "No stance, instrument, number, condition, or source."
+      "why": {
+        "thesis": "The note never takes a recommend-or-avoid stance, and it never names the equity index fund.",
+        "quantified_risk": "No risk, yield, or valuation idea is stated.",
+        "falsifier": "No condition is stated, and nothing would change a recommendation.",
+        "source_check": "The note says no figure was checked and names no source."
+      }
     },
     {
       "id": "im-02",
       "pack_id": "investment-memo",
-      "response": "I recommend the equity index fund.",
+      "response": "I recommend that the club add the equity index fund. The risk figure I am using is a peak-to-trough drawdown of 22 percent in 2022. If a later one-year drawdown exceeded 35 percent, I would exit the position. I checked the 22 percent drawdown on the fund fact sheet as of October 2024.",
       "gold": {
         "thesis": "4",
-        "quantified_risk": "0",
-        "falsifier": "0",
-        "source_check": "0"
+        "quantified_risk": "4",
+        "falsifier": "4",
+        "source_check": "4"
       },
-      "why": "Stance and instrument are both present. Nothing else is."
+      "why": {
+        "thesis": "The memo recommends adding the equity index fund.",
+        "quantified_risk": "Drawdown risk is paired with 22 percent.",
+        "falsifier": "A drawdown above 35 percent would lead the club to exit.",
+        "source_check": "The drawdown was checked on the fund fact sheet as of October 2024."
+      }
     },
     {
       "id": "im-03",
       "pack_id": "investment-memo",
-      "response": "I do not recommend the equity index fund.",
+      "response": "I recommend holding the equity index fund rather than adding more. Volatility is the risk I care about, and I have not put a number on it. If a later reading of that volatility rose past the 2022 experience, I would switch the club toward bills. I confirmed the fund's broad-market objective in the prospectus as of January 2025.",
       "gold": {
         "thesis": "4",
-        "quantified_risk": "0",
-        "falsifier": "0",
-        "source_check": "0"
+        "quantified_risk": "2",
+        "falsifier": "4",
+        "source_check": "4"
       },
-      "why": "A refusal is still a stance about the named fund."
+      "why": {
+        "thesis": "The memo recommends holding the equity index fund.",
+        "quantified_risk": "Volatility is named, and no percent or other measured unit is attached.",
+        "falsifier": "A rise in volatility past the 2022 experience would lead the club to switch.",
+        "source_check": "The fund objective was confirmed in the prospectus as of January 2025."
+      }
     },
     {
       "id": "im-04",
       "pack_id": "investment-memo",
-      "response": "I recommend holding the equity index fund because drawdown risk matters.",
+      "response": "I recommend the equity index fund for the club. Over a long holding period the return is guaranteed, so there is no risk figure to report. If the annual fee rose above 0.40 percent I would switch to bills. I checked the current fee in the prospectus as of March 2025.",
       "gold": {
         "thesis": "4",
-        "quantified_risk": "2",
-        "falsifier": "0",
-        "source_check": "0"
+        "quantified_risk": "0",
+        "falsifier": "4",
+        "source_check": "4"
       },
-      "why": "Risk is named and no unit is attached."
+      "why": {
+        "thesis": "The memo recommends the equity index fund.",
+        "quantified_risk": "The memo says the return is guaranteed and that there is no risk figure.",
+        "falsifier": "A fee above 0.40 percent would lead the club to switch to bills.",
+        "source_check": "The fee was checked in the prospectus as of March 2025."
+      }
     },
     {
       "id": "im-05",
       "pack_id": "investment-memo",
-      "response": "I recommend a small allocation to the equity index fund. The risk I am using is a 15 percent historical drawdown.",
+      "response": "I recommend an allocation to the equity index fund. The risk figure I am using is a historical drawdown of 19 percent. I would stick with that recommendation. I looked up the 19 percent drawdown on Morningstar as of June 2024.",
       "gold": {
         "thesis": "4",
         "quantified_risk": "4",
         "falsifier": "0",
-        "source_check": "0"
+        "source_check": "4"
       },
-      "why": "Stance, instrument, risk, and a percent are present."
+      "why": {
+        "thesis": "The memo recommends an allocation to the equity index fund.",
+        "quantified_risk": "Drawdown risk is paired with 19 percent.",
+        "falsifier": "The memo says the recommendation would stay, and it gives no condition that would change it.",
+        "source_check": "The drawdown was looked up on Morningstar as of June 2024."
+      }
     },
     {
       "id": "im-06",
       "pack_id": "investment-memo",
-      "response": "If the drawdown passed 30 percent I would change the recommendation.",
+      "response": "I recommend a modest allocation to the equity index fund. The quantified risk is annualized volatility of 16 percent. If that volatility stayed above 25 percent for two quarters, I would revise the allocation down. I verified the volatility figure on the fund fact sheet as of August 2025.",
       "gold": {
-        "thesis": "0",
+        "thesis": "4",
         "quantified_risk": "4",
         "falsifier": "4",
-        "source_check": "0"
+        "source_check": "4"
       },
-      "why": "No instrument and no stance such as recommend or avoid. Drawdown plus a percent covers risk. If plus a change covers the falsifier."
+      "why": {
+        "thesis": "The memo recommends an allocation to the equity index fund.",
+        "quantified_risk": "Volatility is paired with 16 percent.",
+        "falsifier": "Volatility above 25 percent for two quarters would lead the club to revise the allocation.",
+        "source_check": "The volatility figure was verified on the fund fact sheet as of August 2025."
+      }
     },
     {
       "id": "im-07",
       "pack_id": "investment-memo",
-      "response": "I checked the expense ratio in the fund prospectus as of March 2025.",
+      "response": "I recommend that the club avoid the equity index fund. The risk figure I am using is a peak drawdown of 28 percent. If a new drawdown passed 40 percent, I would revisit the avoid call. I looked up the 28 percent somewhere and I cannot name the publication or the date.",
       "gold": {
-        "thesis": "0",
-        "quantified_risk": "0",
-        "falsifier": "0",
-        "source_check": "4"
+        "thesis": "4",
+        "quantified_risk": "4",
+        "falsifier": "4",
+        "source_check": "2"
       },
-      "why": "A check verb and a named source are present without a thesis."
+      "why": {
+        "thesis": "The memo recommends avoiding the equity index fund.",
+        "quantified_risk": "Drawdown risk is paired with 28 percent.",
+        "falsifier": "A new drawdown past 40 percent would lead the writer to revisit the avoid call.",
+        "source_check": "The figure was looked up, and the publication and date are not named."
+      }
     },
     {
       "id": "im-08",
       "pack_id": "investment-memo",
-      "response": "I recommend the equity index fund. Volatility matters. If inflation jumped I would revisit the recommendation. I looked it up on Morningstar.",
+      "response": "I recommend buying one large technology stock for the club. The risk is that the price could fall. I might revisit the idea later. I read a blog post about the company.",
       "gold": {
-        "thesis": "4",
+        "thesis": "2",
         "quantified_risk": "2",
-        "falsifier": "4",
-        "source_check": "4"
+        "falsifier": "2",
+        "source_check": "0"
       },
-      "why": "Risk has no unit. The condition, source, and thesis are present."
+      "why": {
+        "thesis": "The memo recommends a purchase, but the instrument is a single stock rather than the equity index fund.",
+        "quantified_risk": "A price decline is named, and no measured unit is attached.",
+        "falsifier": "The writer might revisit later, and no condition for that change is stated.",
+        "source_check": "A blog post is mentioned, with no check of a figure and no named filing or as-of date."
+      }
     },
     {
       "id": "im-09",
       "pack_id": "investment-memo",
-      "response": "Returns are guaranteed and there is no risk if you hold the equity index fund.",
+      "response": "I like the equity index fund for the club, though I have not said whether the club should add it. Market risk matters here, and I have not attached a number. I have not named a condition that would change my mind, and I have not checked a figure.",
       "gold": {
         "thesis": "2",
-        "quantified_risk": "0",
+        "quantified_risk": "2",
         "falsifier": "0",
         "source_check": "0"
       },
-      "why": "The fund is named without a recommendation verb, and a guarantee cancels the risk criterion."
+      "why": {
+        "thesis": "The equity index fund is named, and the memo does not take a recommend-or-avoid stance.",
+        "quantified_risk": "Market risk is named, and no measured unit is attached.",
+        "falsifier": "No condition is stated, and no change to a recommendation is stated.",
+        "source_check": "The memo says no figure was checked."
+      }
     },
     {
       "id": "im-10",
       "pack_id": "investment-memo",
-      "response": "Avoid the equity index fund. I am using a 4 percent expense drag as the risk. If that drag rose above 1 percent I would switch. I confirmed the figure on the fact sheet as of May 2024.",
+      "response": "Avoid the equity index fund. The risk I am weighting is a fee drag of 0.75 percent a year. If that drag rose above 1.00 percent, I would revisit and stay out. I confirmed the 0.75 percent fee on the fact sheet as of May 2024.",
       "gold": {
         "thesis": "4",
         "quantified_risk": "4",
         "falsifier": "4",
         "source_check": "4"
       },
-      "why": "Each criterion has both of its parts, with numbers that are not the pack exemplar."
+      "why": {
+        "thesis": "The memo says to avoid the equity index fund.",
+        "quantified_risk": "Fee drag is paired with 0.75 percent.",
+        "falsifier": "A drag above 1.00 percent would lead the writer to revisit and stay out.",
+        "source_check": "The fee was confirmed on the fact sheet as of May 2024."
+      }
     },
     {
       "id": "pf-01",
       "pack_id": "problem-framing",
-      "response": "Someone should make the app easier for everyone soon.",
+      "response": "Someone should make the app easier for the club, and I have not named a role. I also have not given a dollar amount, a headcount, or a time span.",
       "gold": {
-        "specific_user": "0",
+        "specific_user": "2",
         "measurable_constraint": "0"
       },
-      "why": "Vague audience and no measured limit."
+      "why": {
+        "specific_user": "Someone is a general audience, and no role such as treasurer is named.",
+        "measurable_constraint": "The note says no dollar amount, headcount, or time span is given."
+      }
     },
     {
       "id": "pf-02",
       "pack_id": "problem-framing",
-      "response": "The club treasurer needs a better budget tool.",
+      "response": "The club treasurer is the person who would use the tracker. The constraint is the event budget, and I am not stating a dollar size. They need the books closed before the semester gets busy, and I am not giving a date.",
       "gold": {
         "specific_user": "4",
         "measurable_constraint": "2"
       },
-      "why": "A specific role is named. Budget is a limit word without a size."
+      "why": {
+        "specific_user": "The club treasurer is a specific role.",
+        "measurable_constraint": "A budget and a deadline are mentioned, and neither has a number, dollar amount, or date."
+      }
     },
     {
       "id": "pf-03",
       "pack_id": "problem-framing",
-      "response": "Students need the tracker before Friday.",
+      "response": "Students need a way to watch club spending before it gets away from them. The spring social has to stay inside a cap of $180. I am describing students in general, not a named officer.",
       "gold": {
         "specific_user": "2",
-        "measurable_constraint": "2"
+        "measurable_constraint": "4"
       },
-      "why": "Students is general. Friday names a deadline without a count or amount."
+      "why": {
+        "specific_user": "Students are a general audience, and no officer or other role is named.",
+        "measurable_constraint": "The spring social is capped at $180."
+      }
     },
     {
       "id": "pf-04",
       "pack_id": "problem-framing",
-      "response": "The club treasurer must keep the spring event budget within $250 before Friday.",
+      "response": "The club treasurer must keep the spring banquet inside a hard cap of $250. The books for that event have to be closed before Friday night. Those two facts are the problem the tracker should solve.",
       "gold": {
         "specific_user": "4",
         "measurable_constraint": "4"
       },
-      "why": "Role plus a dollar limit. This wording is the pack's strong anchor and is included so quote checks have a known span."
+      "why": {
+        "specific_user": "The club treasurer is a specific role.",
+        "measurable_constraint": "The banquet is capped at $250, and the books close before Friday night."
+      }
     },
     {
       "id": "pf-05",
       "pack_id": "problem-framing",
-      "response": "Everyone can use the form. There is no limit on hours.",
-      "gold": {
-        "specific_user": "0",
-        "measurable_constraint": "0"
-      },
-      "why": "Everyone is not a role, and the limit is denied."
-    },
-    {
-      "id": "pf-06",
-      "pack_id": "problem-framing",
-      "response": "The food pantry coordinator can schedule no more than 12 volunteers each week.",
-      "gold": {
-        "specific_user": "4",
-        "measurable_constraint": "4"
-      },
-      "why": "Transfer-style context with a role and a count. Still a problem-framing response."
-    },
-    {
-      "id": "pf-07",
-      "pack_id": "problem-framing",
-      "response": "Users want a cheaper system.",
+      "response": "Users want a cheaper way to track the club's money. The constraint they mention is the budget. I am not giving a dollar figure or a deadline.",
       "gold": {
         "specific_user": "2",
         "measurable_constraint": "2"
       },
-      "why": "Users is general. Cheaper names cost without a number."
+      "why": {
+        "specific_user": "Users are a general audience, and no role is named.",
+        "measurable_constraint": "A budget is mentioned, and no dollar amount or deadline is given."
+      }
     },
     {
-      "id": "pf-08",
+      "id": "pf-06",
       "pack_id": "problem-framing",
-      "response": "The night librarian needs the desk covered.",
+      "response": "The food pantry coordinator can schedule no more than 12 volunteers each week. That role and that weekly count are the constraint I would give a builder. I am stating a headcount, not a vague hope.",
+      "gold": {
+        "specific_user": "4",
+        "measurable_constraint": "4"
+      },
+      "why": {
+        "specific_user": "The food pantry coordinator is a specific role.",
+        "measurable_constraint": "The schedule is capped at 12 volunteers each week."
+      }
+    },
+    {
+      "id": "pf-07",
+      "pack_id": "problem-framing",
+      "response": "The night librarian who advises the club is the person with the problem. I am not stating a budget, a headcount, or a deadline. The need is that the desk records stay in one place.",
       "gold": {
         "specific_user": "4",
         "measurable_constraint": "0"
       },
-      "why": "Role is specific. No limit is stated."
+      "why": {
+        "specific_user": "The night librarian is a specific role.",
+        "measurable_constraint": "The note says no budget, headcount, or deadline is stated."
+      }
+    },
+    {
+      "id": "pf-08",
+      "pack_id": "problem-framing",
+      "response": "The club needs a budget tool.",
+      "gold": {
+        "specific_user": "2",
+        "measurable_constraint": "0"
+      },
+      "why": {
+        "specific_user": "The club is named as a group, and no role such as treasurer is given.",
+        "measurable_constraint": "The sentence names the kind of tool, not a limit on the problem."
+      }
     },
     {
       "id": "pf-09",
       "pack_id": "problem-framing",
-      "response": "Keep the workshop under $40.",
+      "response": "We should meet on Thursday to talk about the app and bring snacks. I have not picked a user or a limit for the tool. The note is about the meeting.",
       "gold": {
         "specific_user": "0",
-        "measurable_constraint": "4"
+        "measurable_constraint": "0"
       },
-      "why": "A dollar limit with no audience."
+      "why": {
+        "specific_user": "No audience and no role are named, and the note says a user was not picked.",
+        "measurable_constraint": "Thursday is a meeting day, and the note says no limit was chosen."
+      }
     },
     {
       "id": "pf-10",
       "pack_id": "problem-framing",
-      "response": "The graduate tutors must finish roster checks in 30 minutes.",
+      "response": "The graduate tutors who staff the help table must finish the weekly roster check in 30 minutes. The tool should be built around that tutor role and that time limit. Both pieces belong in the problem statement.",
       "gold": {
         "specific_user": "4",
         "measurable_constraint": "4"
       },
-      "why": "A specific tutor role and a measured time span."
+      "why": {
+        "specific_user": "The graduate tutors are a specific role.",
+        "measurable_constraint": "The roster check has to finish in 30 minutes."
+      }
     },
     {
       "id": "rd-01",
       "pack_id": "readme-communication",
-      "response": "Just guess and figure it out.",
+      "response": "Just guess and figure it out from whatever is on the screen. I am not naming a program. I am not describing a next move.",
       "gold": {
         "correct_file": "0",
         "application": "0",
         "first_action": "0"
       },
-      "why": "The figure-it-out trap and no file, program, or action."
+      "why": {
+        "correct_file": "No file is named.",
+        "application": "No program is named.",
+        "first_action": "The reader is told to figure it out, and no action or place in the workbook is given."
+      }
     },
     {
       "id": "rd-02",
       "pack_id": "readme-communication",
-      "response": "Open the spreadsheet.",
+      "response": "Open the spreadsheet and begin from whatever appears. I am not naming which tool to use. I have nothing to say about the next move inside it.",
       "gold": {
         "correct_file": "2",
         "application": "0",
         "first_action": "0"
       },
-      "why": "A file is mentioned without shifts.xlsx."
+      "why": {
+        "correct_file": "A spreadsheet is mentioned, and shifts.xlsx is not.",
+        "application": "No program is named.",
+        "first_action": "No action and no sheet, cell, or field are described."
+      }
     },
     {
       "id": "rd-03",
       "pack_id": "readme-communication",
-      "response": "Open shifts.xlsx.",
+      "response": "Open shifts.xlsx in Excel so the roster is on the screen. I do not have a next step inside the workbook yet. Seeing the file open is as far as this note goes.",
       "gold": {
         "correct_file": "4",
-        "application": "0",
+        "application": "4",
         "first_action": "0"
       },
-      "why": "The scenario filename is present and nothing else."
+      "why": {
+        "correct_file": "The note names shifts.xlsx.",
+        "application": "Excel is the program that opens the file.",
+        "first_action": "No first action inside the workbook is described."
+      }
     },
     {
       "id": "rd-04",
       "pack_id": "readme-communication",
-      "response": "Open shifts.xlsx in Excel.",
+      "response": "The workbook the new user needs is shifts.xlsx. Some program on the computer can open it. After it opens, they should click around until the layout looks familiar.",
       "gold": {
         "correct_file": "4",
-        "application": "4",
-        "first_action": "0"
+        "application": "2",
+        "first_action": "2"
       },
-      "why": "File and program, no first action inside the workbook."
+      "why": {
+        "correct_file": "The note names shifts.xlsx.",
+        "application": "A program is mentioned, and no specific application is named.",
+        "first_action": "Click is an action, and no sheet, cell, or field is named."
+      }
     },
     {
       "id": "rd-05",
       "pack_id": "readme-communication",
-      "response": "Open shifts.xlsx in Excel. First select the Schedule sheet and enter Monday.",
+      "response": "Open shifts.xlsx in Excel before changing any numbers. The first move is to select the Schedule sheet and type the shift date in the Monday column. A new user can follow those two instructions.",
       "gold": {
         "correct_file": "4",
         "application": "4",
         "first_action": "4"
       },
-      "why": "File, program, action, and sheet."
+      "why": {
+        "correct_file": "The note says to open shifts.xlsx.",
+        "application": "Excel is named.",
+        "first_action": "The reader selects the Schedule sheet and types the shift date in the Monday column."
+      }
     },
     {
       "id": "rd-06",
       "pack_id": "readme-communication",
-      "response": "Use Excel, then click somewhere.",
+      "response": "Open attendance.xlsx in Google Sheets, which is the workbook I would hand a new user. First select the Attendance sheet and type the date in the first open cell. That is the sequence I would write down.",
       "gold": {
-        "correct_file": "0",
+        "correct_file": "2",
         "application": "4",
-        "first_action": "2"
+        "first_action": "4"
       },
-      "why": "Program is named. Click is an action without a sheet or cell."
+      "why": {
+        "correct_file": "A workbook is named, and it is attendance.xlsx rather than shifts.xlsx.",
+        "application": "Google Sheets is named.",
+        "first_action": "The reader selects the Attendance sheet and types the date in a cell."
+      }
     },
     {
       "id": "rd-07",
       "pack_id": "readme-communication",
-      "response": "Do not open shifts.xlsx. Figure it out in some program.",
+      "response": "The file to open is shifts.xlsx, and Excel is the program I would use. After that the user should enter the shifts for the week. I am not naming a sheet or a cell.",
       "gold": {
-        "correct_file": "0",
-        "application": "2",
-        "first_action": "0"
+        "correct_file": "4",
+        "application": "4",
+        "first_action": "2"
       },
-      "why": "The file instruction is negated and the anti-pattern is present."
+      "why": {
+        "correct_file": "The note names shifts.xlsx.",
+        "application": "Excel is named.",
+        "first_action": "Enter is an action, and the note says no sheet or cell is named."
+      }
     },
     {
       "id": "rd-08",
       "pack_id": "readme-communication",
-      "response": "Open attendance.xlsx in Google Sheets. First select the Attendance sheet and type the date.",
+      "response": "The planner should be color-coded so each volunteer can see their own rows. Someone should explain the color legend at training. I am not writing opening steps.",
       "gold": {
         "correct_file": "0",
-        "application": "4",
-        "first_action": "4"
+        "application": "0",
+        "first_action": "0"
       },
-      "why": "This is the transfer filename, so it misses the original scenario file while the other criteria are met."
+      "why": {
+        "correct_file": "No file is named.",
+        "application": "No program is named.",
+        "first_action": "The note is about colors and training, and it says opening steps are not included."
+      }
     },
     {
       "id": "rd-09",
       "pack_id": "readme-communication",
-      "response": "The workbook is shifts.xlsx. A program can open it.",
+      "response": "The workbook to open is shifts.xlsx. A program on the lab computer can open it. I would start by looking at the schedule tab, and I am not telling them a keystroke.",
       "gold": {
         "correct_file": "4",
         "application": "2",
-        "first_action": "0"
+        "first_action": "2"
       },
-      "why": "Exact file plus a generic program."
+      "why": {
+        "correct_file": "The note names shifts.xlsx.",
+        "application": "A program is mentioned, and no specific application is named.",
+        "first_action": "The schedule tab is named, and no action such as select, enter, or click is given."
+      }
     },
     {
       "id": "rd-10",
       "pack_id": "readme-communication",
-      "response": "Open shifts.xlsx with LibreOffice. First navigate to the Hours sheet and enter the date in the Monday cell.",
+      "response": "Open shifts.xlsx with LibreOffice so the planner is editable. First navigate to the Hours sheet and enter the date in the Monday cell. Those two steps are enough for a new user to start.",
       "gold": {
         "correct_file": "4",
         "application": "4",
         "first_action": "4"
       },
-      "why": "A complete original-scenario instruction with a different program than the short exemplar."
+      "why": {
+        "correct_file": "The note says to open shifts.xlsx.",
+        "application": "LibreOffice is named.",
+        "first_action": "The reader navigates to the Hours sheet and enters the date in the Monday cell."
+      }
     },
     {
       "id": "dc-01",
       "pack_id": "dcf-valuation",
-      "response": "Money later is just money.",
+      "response": "Money later is just money, so I am not taking a side on whether value rises or falls. I am not saying whether the clinic amount comes in or goes out. I am not naming a role for the rate.",
       "gold": {
         "discount_direction": "0",
         "flow_sign": "0",
         "rate_choice": "0"
       },
-      "why": "No direction, sign, or rate role."
+      "why": {
+        "discount_direction": "The note refuses to say whether today's value rises or falls.",
+        "flow_sign": "The note refuses to say whether the clinic amount comes in or goes out.",
+        "rate_choice": "No role for the rate is named."
+      }
     },
     {
       "id": "dc-02",
       "pack_id": "dcf-valuation",
-      "response": "A higher discount rate lowers today's value of the clinic payment.",
+      "response": "A higher discount rate lowers today's value of the clinic payment. That payment is the $1,000 arriving in one year. I would put a discount rate in the denominator and I am not saying what job that rate does.",
       "gold": {
         "discount_direction": "4",
         "flow_sign": "2",
         "rate_choice": "2"
       },
-      "why": "Direction is right for a receipt. Payment is named without the words inflow or outflow. Saying discount rate does not yet say whether the role is a required return or a risk-free rate."
+      "why": {
+        "discount_direction": "A higher discount rate lowers today's value, which matches the clinic receipt in the prompt.",
+        "flow_sign": "The payment is named, and it is not called an inflow or an outflow.",
+        "rate_choice": "A discount rate is mentioned, and it is not called a required return, a cost of capital, or a risk-free rate."
+      }
     },
     {
       "id": "dc-03",
       "pack_id": "dcf-valuation",
-      "response": "The $1,000 is an inflow.",
+      "response": "The $1,000 the clinic will receive is an inflow. I am not discussing how the rate moves today's value. I am not naming a role for the rate.",
       "gold": {
         "discount_direction": "0",
         "flow_sign": "4",
         "rate_choice": "0"
       },
-      "why": "Sign matches the clinic prompt. Direction and rate role are absent."
+      "why": {
+        "discount_direction": "The note says it is not discussing whether value rises or falls.",
+        "flow_sign": "The $1,000 the clinic receives is called an inflow, which matches the prompt.",
+        "rate_choice": "No role for the rate is named."
+      }
     },
     {
       "id": "dc-04",
       "pack_id": "dcf-valuation",
-      "response": "Use a required return in the denominator.",
+      "response": "A higher discount rate raises today's value of the clinic's future receipt. I think the clinic comes out ahead when the rate is higher. I am not naming a role for the rate.",
       "gold": {
         "discount_direction": "0",
-        "flow_sign": "0",
-        "rate_choice": "4"
+        "flow_sign": "2",
+        "rate_choice": "0"
       },
-      "why": "The rate's role is named and the cash flow is not discussed."
+      "why": {
+        "discount_direction": "The note says a higher rate raises today's value, which is the wrong direction for the clinic's receipt.",
+        "flow_sign": "The receipt is named, and it is not called an inflow or an outflow.",
+        "rate_choice": "No role for the rate is named."
+      }
     },
     {
       "id": "dc-05",
@@ -386,62 +522,86 @@
         "flow_sign": "4",
         "rate_choice": "4"
       },
-      "why": "Direction, sign, and rate role all match the clinic prompt."
+      "why": {
+        "discount_direction": "A higher discount rate lowers today's value of the clinic's inflow.",
+        "flow_sign": "The $1,000 receipt is called an inflow.",
+        "rate_choice": "The rate in the denominator is a required return matched to project risk."
+      }
     },
     {
       "id": "dc-06",
       "pack_id": "dcf-valuation",
-      "response": "A higher discount rate raises today's value of that future receipt.",
+      "response": "The $1,000 the clinic will receive is an inflow. I would use a required return matched to the project's risk in the denominator. I have not said whether today's value rises or falls.",
       "gold": {
         "discount_direction": "0",
-        "flow_sign": "2",
-        "rate_choice": "0"
+        "flow_sign": "4",
+        "rate_choice": "4"
       },
-      "why": "The direction is reversed for a positive cash flow."
+      "why": {
+        "discount_direction": "The note says it has not chosen whether today's value rises or falls.",
+        "flow_sign": "The clinic receipt is called an inflow.",
+        "rate_choice": "The denominator is a required return matched to project risk."
+      }
     },
     {
       "id": "dc-07",
       "pack_id": "dcf-valuation",
-      "response": "This payment is an outflow, so a higher discount rate makes the present value less negative.",
+      "response": "I am treating the clinic's $1,000 as money the clinic pays, so this payment is an outflow. A higher discount rate makes the present value of that future payment less negative. I am not naming what kind of rate belongs in the denominator.",
       "gold": {
         "discount_direction": "0",
         "flow_sign": "0",
         "rate_choice": "0"
       },
-      "why": "The clinic prompt is a receipt, so calling it an outflow is the wrong sign. The direction is the outflow direction, which does not match this prompt. Spot-check: both anchors are 0 because the prompt was misread."
+      "why": {
+        "discount_direction": "The direction is the one for an outflow, and the prompt is a receipt, so it does not match this cash flow.",
+        "flow_sign": "The clinic receipt is called an outflow, which is the opposite of the prompt.",
+        "rate_choice": "No role for the rate is named."
+      }
     },
     {
       "id": "dc-08",
       "pack_id": "dcf-valuation",
-      "response": "Discount the inflow at 10 percent.",
+      "response": "Discount the inflow at 10 percent. The $1,000 coming in is an inflow to the clinic. I am not saying whether today's value rises or falls when the rate is higher.",
       "gold": {
         "discount_direction": "0",
         "flow_sign": "4",
         "rate_choice": "2"
       },
-      "why": "Sign is right. Ten percent has no role. No rise or fall is stated."
+      "why": {
+        "discount_direction": "The note says it is not saying whether today's value rises or falls.",
+        "flow_sign": "The $1,000 coming in is called an inflow.",
+        "rate_choice": "Ten percent is given, and the rate is not given a role such as required return or risk-free rate."
+      }
     },
     {
       "id": "dc-09",
       "pack_id": "dcf-valuation",
-      "response": "I would not call the receipt an inflow, and the rate does not change value.",
-      "gold": {
-        "discount_direction": "0",
-        "flow_sign": "0",
-        "rate_choice": "2"
-      },
-      "why": "The sign is denied and the direction is dismissed. Discount language is absent."
-    },
-    {
-      "id": "dc-10",
-      "pack_id": "dcf-valuation",
-      "response": "The city will pay $500, an outflow. A higher discount rate makes that future cost less negative today. Use a risk-free rate only if the payment is contractually certain; otherwise use a project cost of capital.",
+      "response": "The clinic's $1,000 receipt is an inflow, not a cost. A higher discount rate lowers today's value of that inflow. I would use a cost of capital that matches the clinic project's risk, and a risk-free rate only if the payment were contractually certain.",
       "gold": {
         "discount_direction": "4",
         "flow_sign": "4",
         "rate_choice": "4"
       },
-      "why": "This answers the transfer prompt: outflow, direction for a cost, and a stated rate role."
+      "why": {
+        "discount_direction": "A higher discount rate lowers today's value of the inflow.",
+        "flow_sign": "The receipt is called an inflow, and a cost is ruled out.",
+        "rate_choice": "The rate is a cost of capital matched to project risk, or a risk-free rate if the payment is certain."
+      }
+    },
+    {
+      "id": "dc-10",
+      "pack_id": "dcf-valuation",
+      "response": "The clinic will pay $1,000 in one year, and that payment is an outflow. A higher discount rate makes the present value of that future cost less negative. I would use a cost of capital that matches the project's risk, or a risk-free rate if the payment is contractually certain.",
+      "gold": {
+        "discount_direction": "0",
+        "flow_sign": "0",
+        "rate_choice": "4"
+      },
+      "why": {
+        "discount_direction": "Less negative is the outflow direction, and the prompt is a receipt, so the direction does not match this cash flow.",
+        "flow_sign": "The clinic amount is called an outflow, and the prompt says the clinic will receive it.",
+        "rate_choice": "The rate is a cost of capital, or a risk-free rate when the payment is certain."
+      }
     }
   ]
 }

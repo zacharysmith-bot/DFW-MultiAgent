@@ -33,14 +33,33 @@ class HeldoutFreezeTest(unittest.TestCase):
         self.assertIn("dcf-valuation", packs)
         self.assertGreaterEqual(len(packs), 3)
         labels = [item["label"] for item in explanations["items"]]
-        self.assertEqual(labels.count("correct"), labels.count("incorrect"))
-        self.assertEqual(labels.count("correct"), labels.count("ambiguous"))
+        n = len(labels)
+        ambiguous = labels.count("ambiguous")
+        correct = labels.count("correct")
+        incorrect = labels.count("incorrect")
+        self.assertGreaterEqual(ambiguous / n, 0.15)
+        self.assertLessEqual(ambiguous / n, 0.20 + 1e-9)
+        self.assertGreater(correct, ambiguous)
+        self.assertGreater(incorrect, ambiguous)
+        for domain in ("dcf", "wacc", "var", "externalities"):
+            subset = [item["label"] for item in explanations["items"] if item["domain"] == domain]
+            self.assertTrue({"correct", "incorrect", "ambiguous"} <= set(subset))
+        for item in explanations["items"]:
+            self.assertNotRegex(item["explanation"].lower(), r"\balways\b")
+            self.assertNotRegex(item["explanation"].lower(), r"\bnever\b")
+            if item["label"] == "ambiguous":
+                self.assertIn("Missing condition:", item["why"])
+        for item in responses["items"]:
+            self.assertEqual(set(item["why"]), set(item["gold"]))
         features = {feature for item in explanations["items"] for feature in item["features"]}
         self.assertTrue({"negation", "quoted_misconception", "numeric", "discipline_qualifier"} <= features)
         self.assertGreaterEqual(len(students["items"]), 12)
         sheet = (HELDOUT / "review.md").read_text(encoding="utf-8")
         self.assertIn(STATUS, sheet)
         self.assertIn("dcf-i1", sheet)
+        self.assertIn("V1", sheet)
+        self.assertIn("S1", sheet)
+        self.assertIn("good-faith", sheet)
 
     def test_regression_benchmark_is_separate(self):
         regression = json.loads((ROOT / "benchmarks" / "regression" / "challenge_75.json").read_text(encoding="utf-8"))

@@ -13,9 +13,9 @@
       "name": "Correct file",
       "description": "Names the workbook in this scenario, not a generic file.",
       "levels": {
-        "0": "No file is named, or the instruction says not to open it.",
-        "2": "A file or workbook is mentioned without the scenario filename.",
-        "4": "The filename for this scenario is included and not negated."
+        "0": "Score 0 when no file is named, or the response says not to open the scenario file.",
+        "2": "Score 2 when a file, workbook, or spreadsheet is mentioned and the scenario filename is not.",
+        "4": "Score 4 when the scenario filename is included and the response does not say to skip it."
       },
       "required_signals": [
         {
@@ -43,9 +43,9 @@
       "name": "Application",
       "description": "Names the program used to open the workbook.",
       "levels": {
-        "0": "No program is named, or the program is negated.",
-        "2": "A generic program or app is mentioned without a specific application.",
-        "4": "A specific spreadsheet application is named and not negated."
+        "0": "Score 0 when no program is named, or the program instruction is denied.",
+        "2": "Score 2 when a generic word such as program or app is used and no specific application is named.",
+        "4": "Score 4 when a specific spreadsheet application, such as Excel, LibreOffice, or Google Sheets, is named and not denied."
       },
       "required_signals": [
         {
@@ -72,9 +72,9 @@
       "name": "First action",
       "description": "Gives one reproducible first action and the place in the workbook where it happens.",
       "levels": {
-        "0": "No first action is described.",
-        "2": "An action word or a destination is present, but not both.",
-        "4": "An action and its sheet, cell, or field are both stated."
+        "0": "Score 0 when no first action is described, or the response tells the reader to figure it out.",
+        "2": "Score 2 when an action word or a place in the workbook appears, but not both.",
+        "4": "Score 4 when the response states a first action and the sheet, cell, or field where it happens."
       },
       "required_signals": [
         {

@@ -105,12 +105,31 @@
           "id": "say_the_direction",
           "text": "Say whether a higher discount rate raises or lowers today's value for this cash flow.",
           "correct_direction": {
-            "driver_terms": ["discount rate"],
-            "outcome_terms": ["today's value", "present value"],
+            "driver_terms": [
+              "discount rate"
+            ],
+            "outcome_terms": [
+              "today's value",
+              "present value"
+            ],
             "higher": "lowers",
             "when": [
-              {"terms": ["inflow", "inflows"], "higher": "lowers", "sign": "positive"},
-              {"terms": ["outflow", "outflows"], "higher": "raises", "sign": "negative"}
+              {
+                "terms": [
+                  "inflow",
+                  "inflows"
+                ],
+                "higher": "lowers",
+                "sign": "positive"
+              },
+              {
+                "terms": [
+                  "outflow",
+                  "outflows"
+                ],
+                "higher": "raises",
+                "sign": "negative"
+              }
             ]
           }
         },
@@ -118,12 +137,31 @@
           "id": "match_the_sign",
           "text": "The direction has to match the sign of the cash flow. A future inflow and a future outflow do not move the same way.",
           "correct_direction": {
-            "driver_terms": ["discount rate"],
-            "outcome_terms": ["today's value", "present value"],
+            "driver_terms": [
+              "discount rate"
+            ],
+            "outcome_terms": [
+              "today's value",
+              "present value"
+            ],
             "higher": "lowers",
             "when": [
-              {"terms": ["inflow", "inflows"], "higher": "lowers", "sign": "positive"},
-              {"terms": ["outflow", "outflows"], "higher": "raises", "sign": "negative"}
+              {
+                "terms": [
+                  "inflow",
+                  "inflows"
+                ],
+                "higher": "lowers",
+                "sign": "positive"
+              },
+              {
+                "terms": [
+                  "outflow",
+                  "outflows"
+                ],
+                "higher": "raises",
+                "sign": "negative"
+              }
             ]
           }
         }

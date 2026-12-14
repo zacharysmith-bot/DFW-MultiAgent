@@ -13,9 +13,9 @@
       "name": "Discount direction",
       "description": "States how the discount rate moves today's value for the signed cash flow in the prompt.",
       "levels": {
-        "0": "The direction is missing or reversed for this cash flow.",
-        "2": "A rate or a value is mentioned without a clear direction.",
-        "4": "The direction matches the sign of the cash flow in the prompt."
+        "0": "Score 0 when no direction is stated, or the direction is reversed for the cash flow in the prompt.",
+        "2": "Score 2 when a rate or a value is mentioned and the response does not say whether today's value rises or falls.",
+        "4": "Score 4 when the direction matches the prompt: a higher rate lowers the present value of an inflow and raises the present value of an outflow."
       },
       "required_signals": [
         {
@@ -36,9 +36,9 @@
       "name": "Cash-flow sign",
       "description": "Identifies the cash flow as money coming in or money going out.",
       "levels": {
-        "0": "The sign of the cash flow is missing or denied.",
-        "2": "The payment is named without saying whether it is an inflow or an outflow.",
-        "4": "The response calls the cash flow an inflow or an outflow, matching the prompt."
+        "0": "Score 0 when the sign is missing, denied, or opposite the cash flow in the prompt.",
+        "2": "Score 2 when the payment is named and the response does not call it an inflow or an outflow.",
+        "4": "Score 4 when the response calls the cash flow an inflow or an outflow and that matches the prompt."
       },
       "required_signals": [
         {
@@ -59,9 +59,9 @@
       "name": "Rate meaning",
       "description": "Says what kind of rate is being used, such as a required return or a risk-free rate, instead of a bare percentage with no role.",
       "levels": {
-        "0": "No rate role is named.",
-        "2": "A percentage is given without saying what economic role it plays.",
-        "4": "The response names the role of the rate, such as required return, cost of capital, or risk-free rate."
+        "0": "Score 0 when the response does not name a role for the rate.",
+        "2": "Score 2 when a percent is given, or the words discount rate appear, without saying whether it is a required return, a cost of capital, or a risk-free rate.",
+        "4": "Score 4 when the response names that role, such as required return, cost of capital, or risk-free rate."
       },
       "required_signals": [
         {
