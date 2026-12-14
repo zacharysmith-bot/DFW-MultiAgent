@@ -17,7 +17,14 @@ ROOT = Path(__file__).resolve().parents[1]
 V2 = ROOT / "benchmarks" / "heldout_v2"
 SUMMARY = ROOT / "docs" / "data" / "free_ai" / "summary.json"
 
-STAGES = ("transfer_questions", "transfer_questions_computed", "adaptation", "oversight", "feedback_quality")
+STAGES = (
+    "transfer_questions",
+    "transfer_questions_computed",
+    "transfer_questions_verified",
+    "adaptation",
+    "oversight",
+    "feedback_quality",
+)
 CONDITIONS = ("llama3.1-8b", "qwen3.5-9b-off", "gemma4-12b-off")
 MAX_ATTEMPTS = 3
 APPROVED_BY = "Adaptive Learning Engine (assistant), delegated by Zachary Smith"
@@ -320,11 +327,14 @@ def review_rows(traces: list[dict]) -> list[dict]:
 def stage_counts(data: dict | None = None, feedback_addresses: bool = True) -> dict:
     data = data or load_v2()
     traces = adaptation_traces(data["students"], feedback_addresses)
+    from experiments.transfer_verified import planned_calls
+
     questions = len(data["misconceptions"])
     adaptation_calls = sum(row["calls"] for row in traces)
     per_condition = {
         "transfer_questions": questions,
         "transfer_questions_computed": questions,
+        "transfer_questions_verified": planned_calls(data["misconceptions"]),
         "adaptation": adaptation_calls,
         "oversight": 0,
         "feedback_quality": 0,
@@ -391,7 +401,10 @@ def stage_plan(stage_names: list[str], feedback_addresses: bool = True) -> dict:
             "Adaptation calls are one feedback call plus one verification call per unfinished attempt, "
             "with a cap of three attempts. Oversight and the feedback sample add no model calls. "
             "The on-target count assumes the first comment states the corrected idea, including a paraphrase the idea matcher recognizes. "
-            "A miss uses the three-attempt cap. Budget the miss count."
+            "A miss uses the three-attempt cap. Budget the miss count. "
+            "Verified transfer questions are two calls on a numeric item (write, then a blind solve) "
+            "and three when the gold answer is not numeric (a judge compares the answers). "
+            "The plan counts that first try. One repair repeats those calls once."
         ),
     }
 
@@ -476,6 +489,19 @@ def execute_stages(stage_names: list[str], caller) -> dict:
             solved = solve_transfer(item, parsed)
             computed.append({"id": item["id"], "ok": solved["ok"], "problems": solved["problems"], "answer_key": solved["answer_key"]})
         stages["transfer_questions_computed"] = computed
+    if "transfer_questions_verified" in stage_names:
+        from experiments.transfer_verified import run_verified_item
+
+        verified = []
+        for item in data["misconceptions"]:
+            def ask(kind, messages, _item=item):
+                counter["calls"] += 1
+                result = caller("transfer_verified_" + kind, {"item": _item, "messages": messages})
+                if isinstance(result, dict):
+                    return result
+                return {"content": result, "latency_ms": 0}
+            verified.append(run_verified_item(item, ask))
+        stages["transfer_questions_verified"] = verified
     if "adaptation" in stage_names:
         stages["adaptation"] = run_adaptation(data["students"], data["misconceptions"], caller, counter)
     if "oversight" in stage_names:
@@ -660,6 +686,7 @@ def run_recorded_stages(args, stage_names: list[str], remote=None) -> int:
 
     data = load_v2()
     conditions = stage_conditions(args)
+    injected = remote is not None
     if remote is None:
         remote = call_remote
     run_id = args.run_id or "heldout-v2-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -675,6 +702,7 @@ def run_recorded_stages(args, stage_names: list[str], remote=None) -> int:
                 prior[row["key"]] = row
     traces = []
     calls = 0
+    verified_summaries = []
 
     def store(key: str, record: dict) -> dict:
         nonlocal calls
@@ -733,6 +761,46 @@ def run_recorded_stages(args, stage_names: list[str], remote=None) -> int:
                         "labels_status": "approved",
                         "content": content,
                     })
+        if "transfer_questions_verified" in stage_names:
+            from experiments.transfer_verified import plain_model_call, run_verified_item, write_verified_outputs
+
+            model_call = remote if injected else plain_model_call
+            saved = []
+            for item in data["misconceptions"]:
+                key = record_key("transfer_verified", spec, item["id"])
+                if key in prior:
+                    saved.append(prior[key])
+                    continue
+
+                def ask(kind, messages, _spec=spec):
+                    result = model_call(args, _spec, messages, "", "transfer_verified_" + kind)
+                    return {
+                        "content": str(result.get("content") or ""),
+                        "latency_ms": result.get("latency_ms") or 0,
+                        "error": result.get("error") or "",
+                    }
+
+                outcome = run_verified_item(item, ask)
+                saved.append(store(key, {
+                    "key": key,
+                    "job": "transfer_verified",
+                    "condition": spec["name"],
+                    "model": spec["model"],
+                    "item_id": item["id"],
+                    "concept_id": item["concept_id"],
+                    "status": outcome["status"],
+                    "model_judged": outcome["model_judged"],
+                    "question": outcome["question"],
+                    "model_answer": outcome["model_answer"],
+                    "blind_answer": outcome["blind_answer"],
+                    "gates": outcome["gates"],
+                    "answers_agreed": outcome["answers_agreed"],
+                    "first_attempt": outcome["first_attempt"],
+                    "repair": outcome["repair"],
+                    "calls": outcome["calls"],
+                    "labels_status": "approved",
+                }))
+            verified_summaries.append(write_verified_outputs(directory / spec["name"], saved, spec))
         if "adaptation" in stage_names:
             by_id = {item["id"]: item for item in data["misconceptions"]}
             for student in data["students"]:
@@ -838,14 +906,17 @@ def run_recorded_stages(args, stage_names: list[str], remote=None) -> int:
                 '"' + item["message"].replace('"', '""') + '"', "",
             ]))
         (directory / "feedback-quality.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(json.dumps({
+    payload = {
         "run_id": run_id,
         "out": str(directory),
         "labels_status": "approved",
         "calls": calls,
         "conditions": [spec["name"] for spec in conditions],
         "note": "Stage run recorded. Not an official scored result.",
-    }, indent=2))
+    }
+    if verified_summaries:
+        payload["verified"] = verified_summaries
+    print(json.dumps(payload, indent=2))
     return 0
 
 
