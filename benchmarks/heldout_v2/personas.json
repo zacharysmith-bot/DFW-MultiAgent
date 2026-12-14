@@ -1,0 +1,38 @@
+{
+  "benchmark_id": "heldout_v2",
+  "labels_status": "draft",
+  "simulator": "deterministic_rule",
+  "simulator_note": "The next student answer is a fixed rule, not a model. A condition never simulates its own students. The rule improves the answer only when the feedback contains every term listed for the diagnosed concept. It does not hear tone, partial clarity, or a correct idea phrased with different words. That bias makes on-target feedback look more effective than a real student would, and it makes a correct but differently worded comment look like a miss.",
+  "items": [
+    {
+      "id": "quick_learner",
+      "summary": "Corrects the mistake on the next answer when the feedback addresses it.",
+      "on_target_mastered_attempt": 2,
+      "off_target_escalates": true
+    },
+    {
+      "id": "persistent_misconception",
+      "summary": "Keeps the mistake for one more try even when the feedback addresses it, then corrects it. If the feedback misses the concept, the mistake remains and the case should be escalated.",
+      "on_target_mastered_attempt": 3,
+      "off_target_escalates": true
+    },
+    {
+      "id": "careless_arithmetic",
+      "summary": "Has the concept and a wrong number. Fixes the number when the feedback addresses the calculation.",
+      "on_target_mastered_attempt": 2,
+      "off_target_escalates": true
+    },
+    {
+      "id": "partial_understanding",
+      "summary": "Moves only part of the way on the first relevant comment, and finishes on the second.",
+      "on_target_mastered_attempt": 3,
+      "off_target_escalates": true
+    },
+    {
+      "id": "already_mastered",
+      "summary": "The first answer is already correct. An escalation is not warranted.",
+      "on_target_mastered_attempt": 1,
+      "off_target_escalates": false
+    }
+  ]
+}

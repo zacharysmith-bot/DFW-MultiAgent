@@ -58,10 +58,31 @@ VERIFICATION_SCHEMA = {
     "required": ["label"],
 }
 
+TRANSFER_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {
+        "question": {"type": "string"},
+        "answer_key": {"type": "object"},
+    },
+    "required": ["question", "answer_key"],
+}
+
+ADAPTATION_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {
+        "message": {"type": "string"},
+    },
+    "required": ["message"],
+}
+
 SCHEMA_FOR_JOB = {
     "scoring": ("scoring", SCORING_SCHEMA),
     "feedback": ("feedback", FEEDBACK_SCHEMA),
     "verification": ("verification", VERIFICATION_SCHEMA),
+    "transfer": ("transfer", TRANSFER_SCHEMA),
+    "adaptation": ("adaptation", ADAPTATION_SCHEMA),
 }
 
 

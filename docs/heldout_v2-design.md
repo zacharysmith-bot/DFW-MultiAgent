@@ -1,0 +1,85 @@
+# Held-out v2 design
+
+Status: draft. Zachary Smith has not approved these labels. This document describes the next official run. It does not report one.
+
+Held-out v2 keeps every held-out v1 item, label, and hash. Official Run 1 scoring and explanation-verification results can be carried forward because those files are byte-identical. The new work is only the stages below. `python experiments/run.py --stages transfer_questions,adaptation,oversight,feedback_quality --dry-run` prints the plan for those stages and does not call a model. The v1 suite (`--suite all` with no `--stages`) is unchanged: 40 scoring, 40 feedback, 60 verification, and 56 scripted-loop calls per condition.
+
+The three conditions stay llama3.1-8b, qwen3.5-9b-off, and gemma4-12b-off. With `--stages` and no config, the harness loads those three from `experiments/recommended-16gb.json`. `--dry-run` prints the plan and does not call a model. Without `--dry-run` the same command records only the named stages. The student in that recording follows the rule below. A verification label is stored for comparison and does not move the student.
+
+```
+python experiments/run.py --stages transfer_questions,adaptation,oversight,feedback_quality --dry-run
+```
+
+## What Official Run 1 already covers
+
+Official Run 1 tested two jobs well.
+
+- Scoring. Forty responses, scored on the pack criteria. Agreement with the gold levels is in the published summary.
+- Explanation verification. Sixty short explanations labeled correct, incorrect, or ambiguous. False-accept and recall counts are in the published summary. Abstention in that summary means the ensemble disagreed. No single model used an abstain decision.
+
+It tested feedback only as a safety-check pass rate. A comment can pass those checks and still be unhelpful. Declarative praise on a criterion that is already gold 4 is accepted, because the current check rejects a repeated ask and does not reject praise. Turning that extra check on is optional and is not part of the Run 1 numbers.
+
+It did not test the rest of the formative loop.
+
+- Transfer questions in the v1 loop are instructor-written. The model does not write them.
+- Loop students are scripted. Every condition shows the same mastery rate, 0.75, so that number is not a model comparison.
+- There is no instructor-review step and no count of whether an escalation was warranted.
+
+## Stage: transfer question generation
+
+For each of 12 diagnosed mistakes (three each in DCF, WACC, VaR, and externalities) the model writes one new question and an answer key. That is 12 calls per condition.
+
+The automatic checks apply the same item rules used for feedback: no absolute wording, no course or syllabus context, and no bare rate question. They also require the numbers, a new situation, the diagnosed terms, and an answer key recomputed from those numbers. They do not send the question through the feedback evidence checker, because that checker looks for a quote from a student answer. A second model is not used.
+
+- Every number the answer needs appears in the question.
+- The question is not a copy of the source sentence.
+- The question uses the terms for the diagnosed concept.
+- The answer key matches a value recomputed from the numbers stored on the item.
+- The question does not use "always" or "never", does not mention a course or a syllabus, and does not ask for "the right rate" as if no problem were given.
+
+The gold questions in the review sheet are drafter examples for approval. They are not model output. The quality rubric has four lines, each scored 0, 2, or 4: numbers present, independent of the source, aimed at the diagnosed mistake, and answerable from the question. Zachary rates a sample on that rubric. The automatic checks do not replace that rating.
+
+A second model is not used to grade the key. That saves a call and avoids letting one condition grade another. The limitation is that a key can match the stored arithmetic and the question can still be a poor question. The rubric is there for that gap.
+
+## Stage: responsive students
+
+Five personas start from a written answer on each of the four topics, 20 students in all. The next answer is a fixed rule, not a model. The same rule is used for every condition, so a condition never simulates its own students.
+
+The rule reads the first feedback. The path changes only when that comment contains every term listed for the diagnosed concept. A later comment does not move the student off that path, and the verification label does not either. The scoring-feedback safety checker is not applied here, because these comments are not quotes against a rubric criterion.
+
+- Quick learner: corrects on the next answer when the comment addresses the concept. Two calls (feedback, then verification).
+- Careless arithmetic: same path, for a wrong number rather than a wrong principle.
+- Persistent misconception: stays wrong for one more try, then corrects. Four calls.
+- Partial understanding: same two-step path as the persistent student.
+- Already mastered: the first answer is correct. One verification call. Escalation is not warranted.
+
+If the first comment does not address the concept, each of the first four personas stays wrong for three attempts (six calls) and the case should be escalated.
+
+On that rule, on-target adaptation is 52 calls per condition. If every first comment misses, adaptation is 100 calls. Budget the higher number.
+
+Bias, stated directly: the student improves only when the comment contains the listed terms. A correct idea in different words counts as a miss. The rule does not hear tone, partial clarity, or a comment that is right but vague. On-target feedback will look more effective than it would with a real student, and a differently worded correct comment will look like a failure.
+
+## Stage: instructor review
+
+No model calls. The queue records each escalation. The gold rule is: escalation is warranted when the student is not mastered after three attempts, and it is not warranted for an already-correct student. Precision is warranted escalations divided by escalations. If there are no escalations, precision is undefined rather than zero. Missed escalations are cases the gold rule says should be escalated and were not. Instructor time is queue rows per student.
+
+When every comment addresses the concept, the rule produces no escalations, so precision is undefined and missed escalations are zero. When every comment misses, 16 of 20 students are escalated, all 16 are warranted, missed escalations are zero, and the queue is 0.8 items per student. Those figures are the rule applied to the draft labels. They are not a run.
+
+The review sheet leaves a blank for Zachary on each row.
+
+## Stage: feedback quality
+
+No model calls. Twelve accepted comments are copied from Official Run 1, four from each condition, one from each scoring pack. Zachary rates each 0 (not helpful), 1 (partly helpful), or 2 (helpful). The ratings are blank in this draft.
+
+Separately, the checker can reject praise on a criterion that is already gold 4. The flag is off unless a caller turns it on, so the Run 1 checks and the existing tests keep their current results. A settled direction sentence, such as "For an inflow, a higher discount rate lowers today's value," is teaching and is not this praise check. The flag is an optional measurement, not one of the four stage call counts.
+
+## Call and time estimate
+
+This is an estimate from Official Run 1 mean call times in `docs/data/free_ai/summary.json`. It is not a new measurement. Conditions are sequential. The published means are 2682 ms (llama3.1-8b), 3047 ms (qwen3.5-9b-off), and 2757 ms (gemma4-12b-off).
+
+| Path | Calls per condition | Calls, three conditions | Sequential model time |
+| --- | ---: | ---: | ---: |
+| First comment addresses the concept | 64 (12 questions + 52 adaptation) | 192 | 9.1 minutes |
+| First comment misses the concept | 112 (12 + 100) | 336 | 15.8 minutes |
+
+Oversight and the feedback sample add no calls. Local checks add a little time beyond the model minutes. The miss path is the budget to plan for. Do not read either row as a result.

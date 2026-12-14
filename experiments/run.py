@@ -62,6 +62,14 @@ def parse_args(argv=None):
     parser.add_argument("--base-url", default="http://localhost:11434/v1")
     parser.add_argument("--models", default="", help="Comma-separated model names. Ignored when --config is set. baseline always runs and makes no calls.")
     parser.add_argument("--suite", default="all", help="Comma-separated: scoring,feedback,verification,loop,all")
+    parser.add_argument(
+        "--stages",
+        default="",
+        help=(
+            "Comma-separated held-out v2 stages: transfer_questions,adaptation,oversight,feedback_quality. "
+            "When set, only these stages are planned. The v1 suites are not run."
+        ),
+    )
     parser.add_argument("--limit", type=int, default=0, help="Seeded stratified sample size per job. 0 means the full set.")
     parser.add_argument("--sample", type=int, default=0, help="Alias of --limit.")
     parser.add_argument("--config", default="", help="JSON file with a conditions list. Keys in the file override CLI defaults.")
@@ -635,6 +643,9 @@ def run_loop(args, students, packs, bank, conditions, raw_path, done, run_id, ap
 
 def main(argv=None) -> int:
     args = parse_args(argv)
+    if str(getattr(args, "stages", "") or "").strip():
+        from experiments.heldout_v2 import main_stages
+        return main_stages(args)
     if args.samples < 1:
         print("samples must be at least 1", file=sys.stderr)
         return 2
