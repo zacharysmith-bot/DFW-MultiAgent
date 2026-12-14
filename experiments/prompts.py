@@ -77,11 +77,24 @@ ADAPTATION_SCHEMA = {
     "required": ["message"],
 }
 
+COMPUTED_TRANSFER_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {
+        "concept": {"type": "string"},
+        "scenario_text": {"type": "string"},
+        "givens": {"type": "object"},
+        "asks": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["concept", "scenario_text", "givens", "asks"],
+}
+
 SCHEMA_FOR_JOB = {
     "scoring": ("scoring", SCORING_SCHEMA),
     "feedback": ("feedback", FEEDBACK_SCHEMA),
     "verification": ("verification", VERIFICATION_SCHEMA),
     "transfer": ("transfer", TRANSFER_SCHEMA),
+    "transfer_computed": ("transfer_computed", COMPUTED_TRANSFER_SCHEMA),
     "adaptation": ("adaptation", ADAPTATION_SCHEMA),
 }
 
