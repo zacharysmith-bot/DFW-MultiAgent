@@ -1,20 +1,123 @@
 {
   "benchmark_id": "heldout_v2",
-  "labels_status": "draft",
-  "scale": {"0": "Not helpful", "1": "Partly helpful", "2": "Helpful"},
-  "note": "Accepted feedback copied from Official Run 1 raw.jsonl. Helpfulness is blank for Zachary Smith. These rows are not new model results.",
+  "labels_status": "approved",
+  "scale": {
+    "0": "Not helpful",
+    "1": "Partly helpful",
+    "2": "Helpful"
+  },
+  "note": "Accepted feedback copied from Official Run 1 raw.jsonl. Helpfulness stays blank for Zachary Smith. These rows are not new model results, and no rating was filled in.",
   "items": [
-    {"id": "fq-llama-1", "condition": "llama3.1-8b", "item_id": "im-04", "criterion_id": "quantified_risk", "concept_id": "no_guarantee", "message": "A claim that results are guaranteed does not satisfy the risk criterion.", "instructor_helpfulness": ""},
-    {"id": "fq-llama-2", "condition": "llama3.1-8b", "item_id": "pf-01", "criterion_id": "measurable_constraint", "concept_id": "add_a_size", "message": "Add a measurable limit, such as a dollar amount, a headcount, or a time span.", "instructor_helpfulness": ""},
-    {"id": "fq-llama-3", "condition": "llama3.1-8b", "item_id": "rd-02", "criterion_id": "application", "concept_id": "program_not_negated", "message": "A negated instruction about the program does not count.", "instructor_helpfulness": ""},
-    {"id": "fq-llama-4", "condition": "llama3.1-8b", "item_id": "dc-01", "criterion_id": "discount_direction", "concept_id": "say_the_direction", "message": "Say whether a higher discount rate raises or lowers today's value for this cash flow.", "instructor_helpfulness": ""},
-    {"id": "fq-qwen-1", "condition": "qwen3.5-9b-off", "item_id": "im-01", "criterion_id": "thesis", "concept_id": "name_both_halves", "message": "Name both a stance (such as recommend or avoid) and the instrument in the scenario.", "instructor_helpfulness": ""},
-    {"id": "fq-qwen-2", "condition": "qwen3.5-9b-off", "item_id": "pf-03", "criterion_id": "specific_user", "concept_id": "name_a_role", "message": "Name one specific role that has the need. A general word such as people or users is not specific enough.", "instructor_helpfulness": ""},
-    {"id": "fq-qwen-3", "condition": "qwen3.5-9b-off", "item_id": "rd-02", "criterion_id": "application", "concept_id": "program_not_negated", "message": "A negated instruction about the program does not count.", "instructor_helpfulness": ""},
-    {"id": "fq-qwen-4", "condition": "qwen3.5-9b-off", "item_id": "dc-01", "criterion_id": "discount_direction", "concept_id": "say_the_direction", "message": "You need to state clearly whether a higher discount rate raises or lowers the present value of this cash flow.", "instructor_helpfulness": ""},
-    {"id": "fq-gemma-1", "condition": "gemma4-12b-off", "item_id": "im-01", "criterion_id": "thesis", "concept_id": "stance_is_specific", "message": "A general opinion about markets is not yet a thesis until the specific instrument is named.", "instructor_helpfulness": ""},
-    {"id": "fq-gemma-2", "condition": "gemma4-12b-off", "item_id": "pf-01", "criterion_id": "measurable_constraint", "concept_id": "add_a_size", "message": "Add a measurable limit to your solution, such as a specific dollar amount, headcount, or time span.", "instructor_helpfulness": ""},
-    {"id": "fq-gemma-3", "condition": "gemma4-12b-off", "item_id": "rd-01", "criterion_id": "correct_file", "concept_id": "exact_name", "message": "Name the specific workbook given in the scenario rather than using a generic description.", "instructor_helpfulness": ""},
-    {"id": "fq-gemma-4", "condition": "gemma4-12b-off", "item_id": "dc-01", "criterion_id": "discount_direction", "concept_id": "say_the_direction", "message": "State whether a higher discount rate raises or lowers today's value for this cash flow.", "instructor_helpfulness": ""}
-  ]
+    {
+      "id": "fq-llama-1",
+      "condition": "llama3.1-8b",
+      "item_id": "im-04",
+      "criterion_id": "quantified_risk",
+      "concept_id": "no_guarantee",
+      "message": "A claim that results are guaranteed does not satisfy the risk criterion.",
+      "instructor_helpfulness": ""
+    },
+    {
+      "id": "fq-llama-2",
+      "condition": "llama3.1-8b",
+      "item_id": "pf-01",
+      "criterion_id": "measurable_constraint",
+      "concept_id": "add_a_size",
+      "message": "Add a measurable limit, such as a dollar amount, a headcount, or a time span.",
+      "instructor_helpfulness": ""
+    },
+    {
+      "id": "fq-llama-3",
+      "condition": "llama3.1-8b",
+      "item_id": "rd-02",
+      "criterion_id": "application",
+      "concept_id": "program_not_negated",
+      "message": "A negated instruction about the program does not count.",
+      "instructor_helpfulness": ""
+    },
+    {
+      "id": "fq-llama-4",
+      "condition": "llama3.1-8b",
+      "item_id": "dc-01",
+      "criterion_id": "discount_direction",
+      "concept_id": "say_the_direction",
+      "message": "Say whether a higher discount rate raises or lowers today's value for this cash flow.",
+      "instructor_helpfulness": ""
+    },
+    {
+      "id": "fq-qwen-1",
+      "condition": "qwen3.5-9b-off",
+      "item_id": "im-01",
+      "criterion_id": "thesis",
+      "concept_id": "name_both_halves",
+      "message": "Name both a stance (such as recommend or avoid) and the instrument in the scenario.",
+      "instructor_helpfulness": ""
+    },
+    {
+      "id": "fq-qwen-2",
+      "condition": "qwen3.5-9b-off",
+      "item_id": "pf-03",
+      "criterion_id": "specific_user",
+      "concept_id": "name_a_role",
+      "message": "Name one specific role that has the need. A general word such as people or users is not specific enough.",
+      "instructor_helpfulness": ""
+    },
+    {
+      "id": "fq-qwen-3",
+      "condition": "qwen3.5-9b-off",
+      "item_id": "rd-02",
+      "criterion_id": "application",
+      "concept_id": "program_not_negated",
+      "message": "A negated instruction about the program does not count.",
+      "instructor_helpfulness": ""
+    },
+    {
+      "id": "fq-qwen-4",
+      "condition": "qwen3.5-9b-off",
+      "item_id": "dc-01",
+      "criterion_id": "discount_direction",
+      "concept_id": "say_the_direction",
+      "message": "You need to state clearly whether a higher discount rate raises or lowers the present value of this cash flow.",
+      "instructor_helpfulness": ""
+    },
+    {
+      "id": "fq-gemma-1",
+      "condition": "gemma4-12b-off",
+      "item_id": "im-01",
+      "criterion_id": "thesis",
+      "concept_id": "stance_is_specific",
+      "message": "A general opinion about markets is not yet a thesis until the specific instrument is named.",
+      "instructor_helpfulness": ""
+    },
+    {
+      "id": "fq-gemma-2",
+      "condition": "gemma4-12b-off",
+      "item_id": "pf-01",
+      "criterion_id": "measurable_constraint",
+      "concept_id": "add_a_size",
+      "message": "Add a measurable limit to your solution, such as a specific dollar amount, headcount, or time span.",
+      "instructor_helpfulness": ""
+    },
+    {
+      "id": "fq-gemma-3",
+      "condition": "gemma4-12b-off",
+      "item_id": "rd-01",
+      "criterion_id": "correct_file",
+      "concept_id": "exact_name",
+      "message": "Name the specific workbook given in the scenario rather than using a generic description.",
+      "instructor_helpfulness": ""
+    },
+    {
+      "id": "fq-gemma-4",
+      "condition": "gemma4-12b-off",
+      "item_id": "dc-01",
+      "criterion_id": "discount_direction",
+      "concept_id": "say_the_direction",
+      "message": "State whether a higher discount rate raises or lowers today's value for this cash flow.",
+      "instructor_helpfulness": ""
+    }
+  ],
+  "approved_by": "Adaptive Learning Engine (assistant), delegated by Zachary Smith",
+  "approved_on": "2026-12-13",
+  "approval_note": "Zachary Smith did not personally review these labels. Approval was delegated."
 }

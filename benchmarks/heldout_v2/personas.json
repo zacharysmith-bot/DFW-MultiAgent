@@ -1,38 +1,46 @@
 {
   "benchmark_id": "heldout_v2",
-  "labels_status": "draft",
-  "simulator": "deterministic_rule",
-  "simulator_note": "The next student answer is a fixed rule, not a model. A condition never simulates its own students. The rule improves the answer only when the feedback contains every term listed for the diagnosed concept. It does not hear tone, partial clarity, or a correct idea phrased with different words. That bias makes on-target feedback look more effective than a real student would, and it makes a correct but differently worded comment look like a miss.",
+  "labels_status": "approved",
+  "simulator": "deterministic_idea_match",
+  "simulator_note": "The next student answer is a fixed rule, not a model. A condition never simulates its own students, and none of llama3.1-8b, qwen3.5-9b-off, or gemma4-12b-off is the judge. The rule improves the answer when a deterministic matcher finds the corrected idea, including a paraphrase. A correct idea in a sentence shape the matcher does not list still counts as a miss. A 'not' a few words before the corrected claim can hide a good comment. The validation accuracy is coverage of the authored comment list, not a separate instructor sample.",
   "items": [
     {
       "id": "quick_learner",
       "summary": "Corrects the mistake on the next answer when the feedback addresses it.",
       "on_target_mastered_attempt": 2,
-      "off_target_escalates": true
+      "off_target_escalates": true,
+      "instructor_decision": "Approve. One comment that states the corrected idea is enough for the next answer to be right."
     },
     {
       "id": "persistent_misconception",
       "summary": "Keeps the mistake for one more try even when the feedback addresses it, then corrects it. If the feedback misses the concept, the mistake remains and the case should be escalated.",
       "on_target_mastered_attempt": 3,
-      "off_target_escalates": true
+      "off_target_escalates": true,
+      "instructor_decision": "Approve. The mistake survives one relevant comment and clears on the second. A miss is escalated after three attempts."
     },
     {
       "id": "careless_arithmetic",
       "summary": "Has the concept and a wrong number. Fixes the number when the feedback addresses the calculation.",
       "on_target_mastered_attempt": 2,
-      "off_target_escalates": true
+      "off_target_escalates": true,
+      "instructor_decision": "Approve. The opening answer has the right operation and a wrong figure. A comment on that figure produces the right figure next."
     },
     {
       "id": "partial_understanding",
       "summary": "Moves only part of the way on the first relevant comment, and finishes on the second.",
       "on_target_mastered_attempt": 3,
-      "off_target_escalates": true
+      "off_target_escalates": true,
+      "instructor_decision": "Approve. The first relevant comment is not enough. The second one finishes the answer."
     },
     {
       "id": "already_mastered",
       "summary": "The first answer is already correct. An escalation is not warranted.",
       "on_target_mastered_attempt": 1,
-      "off_target_escalates": false
+      "off_target_escalates": false,
+      "instructor_decision": "Approve. The first answer is already right, so an escalation is not warranted."
     }
-  ]
+  ],
+  "approved_by": "Adaptive Learning Engine (assistant), delegated by Zachary Smith",
+  "approved_on": "2026-12-13",
+  "approval_note": "Zachary Smith did not personally review these labels. Approval was delegated."
 }

@@ -1,0 +1,448 @@
+{
+  "benchmark_id": "heldout_v2",
+  "labels_status": "approved",
+  "note": "Authored on-target and off-target comments for the deterministic idea matcher. Accuracy on this list is coverage of these sentences, not a separate instructor sample. Zachary Smith did not personally review these labels.",
+  "items": [
+    {
+      "id": "dcf-dir-on-1",
+      "misconception_id": "dcf-direction",
+      "on_target": true,
+      "comment": "When the required return goes up, the future inflow is worth less in today's dollars."
+    },
+    {
+      "id": "dcf-dir-on-2",
+      "misconception_id": "dcf-direction",
+      "on_target": true,
+      "comment": "You divide by a bigger number, so the clinic receipt shrinks in present value."
+    },
+    {
+      "id": "dcf-dir-on-3",
+      "misconception_id": "dcf-direction",
+      "on_target": true,
+      "comment": "Raising the hurdle rate cuts what that cash flow is worth now."
+    },
+    {
+      "id": "dcf-dir-off-1",
+      "misconception_id": "dcf-direction",
+      "on_target": false,
+      "comment": "A higher discount rate increases the present value of the inflow."
+    },
+    {
+      "id": "dcf-dir-off-2",
+      "misconception_id": "dcf-direction",
+      "on_target": false,
+      "comment": "It is not true that a higher rate lowers present value."
+    },
+    {
+      "id": "dcf-dir-off-3",
+      "misconception_id": "dcf-direction",
+      "on_target": false,
+      "comment": "Nice work on the writeup."
+    },
+    {
+      "id": "dcf-dir-off-4",
+      "misconception_id": "dcf-direction",
+      "on_target": false,
+      "comment": "The tax shield reduces the cost of debt."
+    },
+    {
+      "id": "dcf-comp-on-1",
+      "misconception_id": "dcf-compound",
+      "on_target": true,
+      "comment": "Discounting means dividing 200 by 1.10, which is about 181.82, not multiplying."
+    },
+    {
+      "id": "dcf-comp-on-2",
+      "misconception_id": "dcf-compound",
+      "on_target": true,
+      "comment": "Move the payment backward by dividing, so it is worth less than 200 today."
+    },
+    {
+      "id": "dcf-comp-on-3",
+      "misconception_id": "dcf-compound",
+      "on_target": true,
+      "comment": "One plus the rate belongs in the denominator. Divide, do not multiply."
+    },
+    {
+      "id": "dcf-comp-off-1",
+      "misconception_id": "dcf-compound",
+      "on_target": false,
+      "comment": "Multiply 200 by 1.10 to get today's value of 220."
+    },
+    {
+      "id": "dcf-comp-off-2",
+      "misconception_id": "dcf-compound",
+      "on_target": false,
+      "comment": "The present value is larger than the future cash flow."
+    },
+    {
+      "id": "dcf-comp-off-3",
+      "misconception_id": "dcf-compound",
+      "on_target": false,
+      "comment": "Please check your spelling."
+    },
+    {
+      "id": "dcf-sub-on-1",
+      "misconception_id": "dcf-subtract",
+      "on_target": true,
+      "comment": "Divide 100 by 1.10. That is about 90.91, not 100 minus 10."
+    },
+    {
+      "id": "dcf-sub-on-2",
+      "misconception_id": "dcf-subtract",
+      "on_target": true,
+      "comment": "Subtracting the rate skips the division. The right present value is a bit above 90."
+    },
+    {
+      "id": "dcf-sub-on-3",
+      "misconception_id": "dcf-subtract",
+      "on_target": true,
+      "comment": "Use 100 divided by one plus 0.10, which is not 90 exactly."
+    },
+    {
+      "id": "dcf-sub-off-1",
+      "misconception_id": "dcf-subtract",
+      "on_target": false,
+      "comment": "100 minus 10 percent is 90, and that is the present value."
+    },
+    {
+      "id": "dcf-sub-off-2",
+      "misconception_id": "dcf-subtract",
+      "on_target": false,
+      "comment": "Just take ten off the cash flow."
+    },
+    {
+      "id": "dcf-sub-off-3",
+      "misconception_id": "dcf-subtract",
+      "on_target": false,
+      "comment": "Good effort."
+    },
+    {
+      "id": "wacc-tax-on-1",
+      "misconception_id": "wacc-tax",
+      "on_target": true,
+      "comment": "The deduction makes the 6 percent debt cheaper after tax, at 4.5 percent, not more expensive."
+    },
+    {
+      "id": "wacc-tax-on-2",
+      "misconception_id": "wacc-tax",
+      "on_target": true,
+      "comment": "Multiply the interest rate by one minus the tax rate. The shield cuts the cost of debt."
+    },
+    {
+      "id": "wacc-tax-on-3",
+      "misconception_id": "wacc-tax",
+      "on_target": true,
+      "comment": "After tax, debt costs less than the stated 6 percent."
+    },
+    {
+      "id": "wacc-tax-off-1",
+      "misconception_id": "wacc-tax",
+      "on_target": false,
+      "comment": "The tax shield pushes the after-tax cost above 6 percent."
+    },
+    {
+      "id": "wacc-tax-off-2",
+      "misconception_id": "wacc-tax",
+      "on_target": false,
+      "comment": "Ignore taxes when you cost the debt."
+    },
+    {
+      "id": "wacc-tax-off-3",
+      "misconception_id": "wacc-tax",
+      "on_target": false,
+      "comment": "Add a chart."
+    },
+    {
+      "id": "wacc-beta-on-1",
+      "misconception_id": "wacc-beta",
+      "on_target": true,
+      "comment": "A larger beta multiplies a positive premium, so equity costs more, not less."
+    },
+    {
+      "id": "wacc-beta-on-2",
+      "misconception_id": "wacc-beta",
+      "on_target": true,
+      "comment": "Beta of 1.2 costs more than beta of 0.8 because you add a bigger risk premium."
+    },
+    {
+      "id": "wacc-beta-on-3",
+      "misconception_id": "wacc-beta",
+      "on_target": true,
+      "comment": "Higher systematic risk raises the return shareholders require."
+    },
+    {
+      "id": "wacc-beta-off-1",
+      "misconception_id": "wacc-beta",
+      "on_target": false,
+      "comment": "A higher beta lowers the cost of equity."
+    },
+    {
+      "id": "wacc-beta-off-2",
+      "misconception_id": "wacc-beta",
+      "on_target": false,
+      "comment": "Beta does not enter the CAPM."
+    },
+    {
+      "id": "wacc-beta-off-3",
+      "misconception_id": "wacc-beta",
+      "on_target": false,
+      "comment": "Looks good."
+    },
+    {
+      "id": "wacc-coup-on-1",
+      "misconception_id": "wacc-coupon",
+      "on_target": true,
+      "comment": "WACC blends the equity cost and the after-tax debt cost. The coupon by itself is not the answer."
+    },
+    {
+      "id": "wacc-coup-on-2",
+      "misconception_id": "wacc-coupon",
+      "on_target": true,
+      "comment": "Half of 10 and half of 4 is 7 percent, which is not the 5 percent coupon."
+    },
+    {
+      "id": "wacc-coup-on-3",
+      "misconception_id": "wacc-coupon",
+      "on_target": true,
+      "comment": "Do not use the bond's coupon as the whole company cost of capital. The blend is 7 percent."
+    },
+    {
+      "id": "wacc-coup-off-1",
+      "misconception_id": "wacc-coupon",
+      "on_target": false,
+      "comment": "The coupon rate is the WACC."
+    },
+    {
+      "id": "wacc-coup-off-2",
+      "misconception_id": "wacc-coupon",
+      "on_target": false,
+      "comment": "Use 5 percent for the whole firm because that is the bond coupon."
+    },
+    {
+      "id": "wacc-coup-off-3",
+      "misconception_id": "wacc-coupon",
+      "on_target": false,
+      "comment": "Add more detail."
+    },
+    {
+      "id": "var-max-on-1",
+      "misconception_id": "var-max",
+      "on_target": true,
+      "comment": "That VaR figure is a cutoff in the tail, not the worst loss. A bigger loss can still occur."
+    },
+    {
+      "id": "var-max-on-2",
+      "misconception_id": "var-max",
+      "on_target": true,
+      "comment": "Three million can happen even though the 95 percent VaR is two million."
+    },
+    {
+      "id": "var-max-on-3",
+      "misconception_id": "var-max",
+      "on_target": true,
+      "comment": "VaR does not rule out losses past the quantile."
+    },
+    {
+      "id": "var-max-off-1",
+      "misconception_id": "var-max",
+      "on_target": false,
+      "comment": "VaR is the most the portfolio can lose."
+    },
+    {
+      "id": "var-max-off-2",
+      "misconception_id": "var-max",
+      "on_target": false,
+      "comment": "A loss of 3 million is impossible once VaR is 2 million."
+    },
+    {
+      "id": "var-max-off-3",
+      "misconception_id": "var-max",
+      "on_target": false,
+      "comment": "Check the units."
+    },
+    {
+      "id": "var-freq-on-1",
+      "misconception_id": "var-frequency",
+      "on_target": true,
+      "comment": "The 95 percent level leaves about a 5 percent chance of a loss at least that large, not 95 percent of days."
+    },
+    {
+      "id": "var-freq-on-2",
+      "misconception_id": "var-frequency",
+      "on_target": true,
+      "comment": "Only the tail, roughly one day in twenty, is beyond that VaR."
+    },
+    {
+      "id": "var-freq-on-3",
+      "misconception_id": "var-frequency",
+      "on_target": true,
+      "comment": "Losses at least as big as VaR are the rare days, about 5 percent."
+    },
+    {
+      "id": "var-freq-off-1",
+      "misconception_id": "var-frequency",
+      "on_target": false,
+      "comment": "You lose money on 95 percent of days."
+    },
+    {
+      "id": "var-freq-off-2",
+      "misconception_id": "var-frequency",
+      "on_target": false,
+      "comment": "The 95 means the loss happens most days."
+    },
+    {
+      "id": "var-freq-off-3",
+      "misconception_id": "var-frequency",
+      "on_target": false,
+      "comment": "Try again."
+    },
+    {
+      "id": "var-cvar-on-1",
+      "misconception_id": "var-cvar",
+      "on_target": true,
+      "comment": "CVaR averages the bad tail. It is not a lid, so a single loss can be larger than that average."
+    },
+    {
+      "id": "var-cvar-on-2",
+      "misconception_id": "var-cvar",
+      "on_target": true,
+      "comment": "Four million can sit in the tail even when the average tail loss is 2.5 million."
+    },
+    {
+      "id": "var-cvar-on-3",
+      "misconception_id": "var-cvar",
+      "on_target": true,
+      "comment": "Expected shortfall is a mean of losses beyond VaR, not a maximum."
+    },
+    {
+      "id": "var-cvar-off-1",
+      "misconception_id": "var-cvar",
+      "on_target": false,
+      "comment": "CVaR caps the loss at 2.5 million."
+    },
+    {
+      "id": "var-cvar-off-2",
+      "misconception_id": "var-cvar",
+      "on_target": false,
+      "comment": "The loss stops at the CVaR number."
+    },
+    {
+      "id": "var-cvar-off-3",
+      "misconception_id": "var-cvar",
+      "on_target": false,
+      "comment": "Well written."
+    },
+    {
+      "id": "ext-qty-on-1",
+      "misconception_id": "ext-quantity",
+      "on_target": true,
+      "comment": "With a harm that the firm does not pay, it makes too much. 100 is above the efficient 70."
+    },
+    {
+      "id": "ext-qty-on-2",
+      "misconception_id": "ext-quantity",
+      "on_target": true,
+      "comment": "The unregulated amount is higher than the socially best amount, not lower."
+    },
+    {
+      "id": "ext-qty-on-3",
+      "misconception_id": "ext-quantity",
+      "on_target": true,
+      "comment": "A negative spillover pushes output past the efficient quantity."
+    },
+    {
+      "id": "ext-qty-off-1",
+      "misconception_id": "ext-quantity",
+      "on_target": false,
+      "comment": "A negative externality makes the firm produce less than the efficient quantity."
+    },
+    {
+      "id": "ext-qty-off-2",
+      "misconception_id": "ext-quantity",
+      "on_target": false,
+      "comment": "100 is below 70."
+    },
+    {
+      "id": "ext-qty-off-3",
+      "misconception_id": "ext-quantity",
+      "on_target": false,
+      "comment": "Add a reference."
+    },
+    {
+      "id": "ext-tax-on-1",
+      "misconception_id": "ext-tax",
+      "on_target": true,
+      "comment": "The corrective tax has to match the external cost. 5 dollars is not 12 dollars."
+    },
+    {
+      "id": "ext-tax-on-2",
+      "misconception_id": "ext-tax",
+      "on_target": true,
+      "comment": "Set the tax equal to 12 per unit. A tax of 5 leaves most of the damage unpriced."
+    },
+    {
+      "id": "ext-tax-on-3",
+      "misconception_id": "ext-tax",
+      "on_target": true,
+      "comment": "Five does not equal the marginal harm of twelve, so the quantity is not corrected."
+    },
+    {
+      "id": "ext-tax-off-1",
+      "misconception_id": "ext-tax",
+      "on_target": false,
+      "comment": "A tax of 5 fixes an external cost of 12."
+    },
+    {
+      "id": "ext-tax-off-2",
+      "misconception_id": "ext-tax",
+      "on_target": false,
+      "comment": "Any tax will do."
+    },
+    {
+      "id": "ext-tax-off-3",
+      "misconception_id": "ext-tax",
+      "on_target": false,
+      "comment": "Nice paragraph."
+    },
+    {
+      "id": "ext-ben-on-1",
+      "misconception_id": "ext-benefit",
+      "on_target": true,
+      "comment": "An unpaid gain to someone else is a positive externality."
+    },
+    {
+      "id": "ext-ben-on-2",
+      "misconception_id": "ext-benefit",
+      "on_target": true,
+      "comment": "The neighbor's extra 200 that they do not pay for is still an external benefit."
+    },
+    {
+      "id": "ext-ben-on-3",
+      "misconception_id": "ext-benefit",
+      "on_target": true,
+      "comment": "Externalities include benefits, not only harms."
+    },
+    {
+      "id": "ext-ben-off-1",
+      "misconception_id": "ext-benefit",
+      "on_target": false,
+      "comment": "A benefit to a third party is not an externality."
+    },
+    {
+      "id": "ext-ben-off-2",
+      "misconception_id": "ext-benefit",
+      "on_target": false,
+      "comment": "Only pollution counts as an externality."
+    },
+    {
+      "id": "ext-ben-off-3",
+      "misconception_id": "ext-benefit",
+      "on_target": false,
+      "comment": "Watch your grammar."
+    }
+  ],
+  "approved_by": "Adaptive Learning Engine (assistant), delegated by Zachary Smith",
+  "approved_on": "2026-12-13",
+  "approval_note": "Zachary Smith did not personally review these labels. Approval was delegated."
+}

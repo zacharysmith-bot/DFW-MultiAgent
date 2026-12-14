@@ -1,6 +1,6 @@
 # Held-out v2 design
 
-Status: draft. Zachary Smith has not approved these labels. This document describes the next official run. It does not report one.
+Status: labels approved on 2026-12-13 by Adaptive Learning Engine (assistant), delegated by Zachary Smith. Zachary Smith did not personally review these labels. The 12 helpfulness ratings are still blank. This document describes the next official run. It does not report one.
 
 Held-out v2 keeps every held-out v1 item, label, and hash. Official Run 1 scoring and explanation-verification results can be carried forward because those files are byte-identical. The new work is only the stages below. `python experiments/run.py --stages transfer_questions,adaptation,oversight,feedback_quality --dry-run` prints the plan for those stages and does not call a model. The v1 suite (`--suite all` with no `--stages`) is unchanged: 40 scoring, 40 feedback, 60 verification, and 56 scripted-loop calls per condition.
 
@@ -8,6 +8,12 @@ The three conditions stay llama3.1-8b, qwen3.5-9b-off, and gemma4-12b-off. With 
 
 ```
 python experiments/run.py --stages transfer_questions,adaptation,oversight,feedback_quality --dry-run
+```
+
+One condition, with resume, from his Windows checkout. Outputs land in `results\heldout-v2-llama\` (`raw.jsonl`, `oversight.json`, `oversight.csv`, `feedback-quality.csv`):
+
+```powershell
+Set-Location C:\Users\zacha\Learning-Intervention-Lab; & "C:\Users\zacha\AppData\Local\Programs\Python\Python312\python.exe" experiments\run.py --stages transfer_questions,adaptation,oversight,feedback_quality --config experiments\recommended-16gb.json --conditions llama3.1-8b --base-url http://localhost:11434 --resume --run-id heldout-v2-llama --out results\heldout-v2-llama
 ```
 
 ## What Official Run 1 already covers
@@ -45,7 +51,7 @@ A second model is not used to grade the key. That saves a call and avoids lettin
 
 Five personas start from a written answer on each of the four topics, 20 students in all. The next answer is a fixed rule, not a model. The same rule is used for every condition, so a condition never simulates its own students.
 
-The rule reads the first feedback. The path changes only when that comment contains every term listed for the diagnosed concept. A later comment does not move the student off that path, and the verification label does not either. The scoring-feedback safety checker is not applied here, because these comments are not quotes against a rubric criterion.
+The rule reads the first feedback. The path changes when a deterministic idea matcher finds the corrected idea, including a paraphrase. Exact glossary words are not required. A later comment does not move the student off that path, and the verification label does not either. The scoring-feedback safety checker is not applied here, because these comments are not quotes against a rubric criterion.
 
 - Quick learner: corrects on the next answer when the comment addresses the concept. Two calls (feedback, then verification).
 - Careless arithmetic: same path, for a wrong number rather than a wrong principle.
@@ -57,15 +63,17 @@ If the first comment does not address the concept, each of the first four person
 
 On that rule, on-target adaptation is 52 calls per condition. If every first comment misses, adaptation is 100 calls. Budget the higher number.
 
-Bias, stated directly: the student improves only when the comment contains the listed terms. A correct idea in different words counts as a miss. The rule does not hear tone, partial clarity, or a comment that is right but vague. On-target feedback will look more effective than it would with a real student, and a differently worded correct comment will look like a failure.
+The judge is not a model. It is not llama3.1-8b, qwen3.5-9b-off, or gemma4-12b-off. The same patterns run for every condition, so a condition never grades its own students. On the authored list of 73 comments (paraphrases that should count, and off-target comments that should not), the matcher agrees with every label: 73 of 73. That figure is coverage of comments written with the matcher. It is not a separate instructor sample and it is not a model accuracy.
+
+Bias, stated directly: a correct idea in a sentence shape the patterns do not list still counts as a miss, so some good feedback will look like a failure. A "not" a few words before the corrected claim can hide a good comment. The matcher does not hear tone or clarity. A comment that only names the topic, with no direction or corrected figure, counts as a miss. On-target feedback will still look a bit more effective than it would with a real student, because the scripted student switches cleanly once the idea is detected.
 
 ## Stage: instructor review
 
 No model calls. The queue records each escalation. The gold rule is: escalation is warranted when the student is not mastered after three attempts, and it is not warranted for an already-correct student. Precision is warranted escalations divided by escalations. If there are no escalations, precision is undefined rather than zero. Missed escalations are cases the gold rule says should be escalated and were not. Instructor time is queue rows per student.
 
-When every comment addresses the concept, the rule produces no escalations, so precision is undefined and missed escalations are zero. When every comment misses, 16 of 20 students are escalated, all 16 are warranted, missed escalations are zero, and the queue is 0.8 items per student. Those figures are the rule applied to the draft labels. They are not a run.
+When every comment addresses the concept, the rule produces no escalations, so precision is undefined and missed escalations are zero. When every comment misses, 16 of 20 students are escalated, all 16 are warranted, missed escalations are zero, and the queue is 0.8 items per student. Those figures are the rule applied to the labels. They are not a run.
 
-The review sheet leaves a blank for Zachary on each row.
+The question, persona, and rubric decisions are filled in the review sheet. The 12 helpfulness ratings are blank.
 
 ## Stage: feedback quality
 

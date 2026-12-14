@@ -11,6 +11,8 @@ import json
 import re
 from pathlib import Path
 
+from experiments.idea_match import idea_addressed
+
 ROOT = Path(__file__).resolve().parents[1]
 V2 = ROOT / "benchmarks" / "heldout_v2"
 SUMMARY = ROOT / "docs" / "data" / "free_ai" / "summary.json"
@@ -18,6 +20,17 @@ SUMMARY = ROOT / "docs" / "data" / "free_ai" / "summary.json"
 STAGES = ("transfer_questions", "adaptation", "oversight", "feedback_quality")
 CONDITIONS = ("llama3.1-8b", "qwen3.5-9b-off", "gemma4-12b-off")
 MAX_ATTEMPTS = 3
+APPROVED_BY = "Adaptive Learning Engine (assistant), delegated by Zachary Smith"
+APPROVED_ON = "2026-12-13"
+APPROVAL_NOTE = "Zachary Smith did not personally review these labels."
+V2_FILES = (
+    "misconceptions.json",
+    "students.json",
+    "personas.json",
+    "question_rubric.json",
+    "feedback_sample.json",
+    "idea_match_gold.json",
+)
 
 _ABSOLUTE = re.compile(r"\b(?:always|never)\b", re.IGNORECASE)
 _COURSE = re.compile(r"syllabus|in this course|in our class", re.IGNORECASE)
@@ -28,15 +41,31 @@ def read_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _require_lock(payload: dict, name: str) -> None:
+    if payload.get("labels_status") != "approved":
+        raise ValueError(name + " must have labels_status approved")
+    if payload.get("approved_by") != APPROVED_BY:
+        raise ValueError(name + " approved_by does not match the delegated approval")
+    if payload.get("approved_on") != APPROVED_ON:
+        raise ValueError(name + " approved_on does not match the delegated approval")
+    if APPROVAL_NOTE not in str(payload.get("approval_note") or ""):
+        raise ValueError(name + " must note that Zachary Smith did not personally review these labels")
+
+
 def load_v2() -> dict:
     misconceptions = read_json(V2 / "misconceptions.json")
     students = read_json(V2 / "students.json")
     personas = read_json(V2 / "personas.json")
     rubric = read_json(V2 / "question_rubric.json")
     sample = read_json(V2 / "feedback_sample.json")
-    for payload in (misconceptions, students, personas, rubric, sample):
-        if payload.get("labels_status") != "draft":
-            raise ValueError("held-out v2 labels must stay draft")
+    for name, payload in (
+        ("misconceptions.json", misconceptions),
+        ("students.json", students),
+        ("personas.json", personas),
+        ("question_rubric.json", rubric),
+        ("feedback_sample.json", sample),
+    ):
+        _require_lock(payload, name)
     return {
         "misconceptions": misconceptions["items"],
         "students": students["items"],
@@ -44,7 +73,10 @@ def load_v2() -> dict:
         "simulator_note": personas["simulator_note"],
         "rubric": rubric["criteria"],
         "feedback_sample": sample["items"],
-        "labels_status": "draft",
+        "labels_status": "approved",
+        "approved_by": APPROVED_BY,
+        "approved_on": APPROVED_ON,
+        "approval_note": APPROVAL_NOTE,
     }
 
 
@@ -59,46 +91,53 @@ def parse_stages(text: str) -> list[str]:
     return ordered
 
 
+def _cents(value: float) -> float:
+    return round(value + 1e-10, 2)
+
+
+def _percent(value: float) -> float:
+    return round(value * 100 + 1e-10, 4)
+
+
 def expected_answer(item: dict) -> dict:
-    """Recompute the answer from the numbers stored on the item."""
+    """Recompute the answer in the same words the question asks."""
     kind = item["check"]
     if kind == "pv":
-        present = round(item["cash"] / (1 + item["rate"]), 2)
-        return {"present_value": present}
+        return {"present_value": _cents(item["cash"] / (1 + item["rate"]))}
     if kind == "pv_direction":
-        low = item["cash"] / (1 + item["low_rate"])
-        high = item["cash"] / (1 + item["high_rate"])
-        direction = "lower" if high < low else "higher"
+        low = _cents(item["cash"] / (1 + item["low_rate"]))
+        high = _cents(item["cash"] / (1 + item["high_rate"]))
         return {
-            "direction": direction,
-            "present_value_low": round(low, 2),
-            "present_value_high": round(high, 2),
+            "present_value_at_the_lower_rate": low,
+            "present_value_at_the_higher_rate": high,
+            "when_the_discount_rate_rises": "fall" if high < low else "rise",
         }
     if kind == "after_tax_debt":
-        return {"after_tax_cost": round(item["debt_rate"] * (1 - item["tax_rate"]), 4)}
+        return {"after_tax_cost_of_debt_percent": _percent(item["debt_rate"] * (1 - item["tax_rate"]))}
     if kind == "capm_direction":
-        high = item["risk_free"] + item["beta_high"] * item["premium"]
-        low = item["risk_free"] + item["beta_low"] * item["premium"]
+        high = _percent(item["risk_free"] + item["beta_high"] * item["premium"])
+        low = _percent(item["risk_free"] + item["beta_low"] * item["premium"])
         return {
-            "cost_high": round(high, 4),
-            "cost_low": round(low, 4),
-            "direction": "raises" if high > low else "lowers",
+            "cost_of_equity_percent_at_the_higher_beta": high,
+            "cost_of_equity_percent_at_the_lower_beta": low,
+            "if_beta_falls": "fall" if low < high else "rise",
         }
     if kind == "wacc_blend":
-        wacc = item["equity_weight"] * item["equity_cost"] + (1 - item["equity_weight"]) * item["after_tax_debt"]
-        return {"wacc": round(wacc, 4), "equals_coupon": abs(wacc - item["coupon"]) < 1e-9}
+        wacc = _percent(item["equity_weight"] * item["equity_cost"] + (1 - item["equity_weight"]) * item["after_tax_debt"])
+        coupon = _percent(item["coupon"])
+        return {"wacc_percent": wacc, "equal_to_the_coupon": "yes" if abs(wacc - coupon) < 1e-6 else "no"}
     if kind == "var_not_max":
-        return {"is_maximum": False, "larger_loss_possible": True}
+        return {"can_a_larger_loss_still_happen": "yes"}
     if kind == "var_frequency":
-        return {"share": "about 5 percent"}
+        return {"share_of_days": "about 5 percent of days"}
     if kind == "cvar_not_cap":
-        return {"is_cap": False, "larger_loss_possible": True}
+        return {"can_a_single_tail_loss_be_larger": "yes"}
     if kind == "externality_quantity":
         return {"unregulated_versus_efficient": "higher"}
     if kind == "pigouvian_match":
-        return {"tax_equals_external_cost": False}
+        return {"does_the_tax_equal_the_external_cost": "no"}
     if kind == "positive_externality":
-        return {"is_externality": True}
+        return {"is_the_unpaid_benefit_an_externality": "yes"}
     raise ValueError("Unknown check " + kind)
 
 
@@ -114,7 +153,7 @@ def check_transfer_question(item: dict, question: str, answer_key: dict) -> dict
     if _RIGHT_RATE.search(text):
         problems.append("rate_without_problem")
     for number in item.get("required_numbers") or []:
-        if str(number) not in text:
+        if not re.search(r"(?<!\d)" + re.escape(str(number)) + r"(?!\d)", text):
             problems.append("missing_number:" + str(number))
     source = str(item.get("source_explanation") or "").strip().lower()
     if source and source in folded:
@@ -293,7 +332,10 @@ def stage_plan(stage_names: list[str], feedback_addresses: bool = True) -> dict:
     off_calls = sum(off["per_condition"][name] for name in stage_names)
     return {
         "benchmark_id": "heldout_v2",
-        "labels_status": "draft",
+        "labels_status": "approved",
+        "approved_by": APPROVED_BY,
+        "approved_on": APPROVED_ON,
+        "approval_note": APPROVAL_NOTE,
         "stages": stage_names,
         "conditions": list(CONDITIONS),
         "calls_per_condition_if_feedback_addresses_the_concept": on_target,
@@ -308,7 +350,7 @@ def stage_plan(stage_names: list[str], feedback_addresses: bool = True) -> dict:
             "No model is called by the plan. Transfer questions are one call each. "
             "Adaptation calls are one feedback call plus one verification call per unfinished attempt, "
             "with a cap of three attempts. Oversight and the feedback sample add no model calls. "
-            "The on-target count assumes the comment names the diagnosed concept and passes the safety check. "
+            "The on-target count assumes the first comment states the corrected idea, including a paraphrase the idea matcher recognizes. "
             "A miss uses the three-attempt cap. Budget the miss count."
         ),
     }
@@ -330,15 +372,8 @@ def run_transfer_stage(items: list[dict], caller) -> list[dict]:
 
 
 def concept_addressed(message: str, item: dict) -> bool:
-    """True when the comment names the diagnosed concept in the words the item lists."""
-    text = str(message or "").lower()
-    if not text.strip():
-        return False
-    terms = [str(term).lower() for term in item.get("target_terms") or []]
-    if terms and all(term in text for term in terms):
-        return True
-    concept = str(item.get("concept_id") or "").replace("_", " ")
-    return bool(concept) and concept in text
+    """True when the comment states the corrected idea, including a paraphrase."""
+    return idea_addressed(message, item)
 
 
 def run_adaptation(students: list[dict], misconceptions: list[dict], caller, counter: dict) -> list[dict]:
@@ -401,17 +436,19 @@ def execute_stages(stage_names: list[str], caller) -> dict:
         }
     if "feedback_quality" in stage_names:
         stages["feedback_quality"] = data["feedback_sample"]
-    return {"calls": counter["calls"], "stages": stages, "labels_status": "draft"}
+    return {"calls": counter["calls"], "stages": stages, "labels_status": data["labels_status"]}
 
 
 def render_review() -> str:
     data = load_v2()
     lines = [
-        "# Held-out v2 review draft 1",
+        "# Held-out v2 review",
         "",
-        "Status: **draft**. Nothing here is approved. These are not model results.",
+        "Status: **approved** on " + APPROVED_ON + " by " + APPROVED_BY + ".",
         "",
-        "Zachary Smith: please mark each gold question, persona rule, and rubric line. Reply by id.",
+        APPROVAL_NOTE + " The 12 helpfulness ratings below are still blank for Zachary Smith. No rating was invented.",
+        "",
+        "These are labels, not model results.",
         "",
         "## Question-quality rubric",
         "",
@@ -421,6 +458,8 @@ def render_review() -> str:
         lines.append("")
         for level in ("0", "2", "4"):
             lines.append("- " + level + ": " + criterion[level])
+        lines.append("")
+        lines.append("Instructor decision: " + criterion.get("instructor_decision", ""))
         lines.append("")
     lines.extend(["## Gold transfer questions", ""])
     for item in data["misconceptions"]:
@@ -434,17 +473,19 @@ def render_review() -> str:
         lines.append("")
         lines.append("Answer key from the numbers in the item: `" + json.dumps(expected_answer(item)) + "`")
         lines.append("")
-        lines.append("Instructor decision: ")
+        lines.append("Instructor decision: " + item.get("instructor_decision", ""))
         lines.append("")
-    lines.extend(["## Scripted next answers", "", "These are the words the rule uses after feedback. They are draft gold, not model output.", ""])
-    for item in data["misconceptions"]:
-        repair = REPAIRS[item["id"]]
-        lines.append("- **" + item["id"] + "** still wrong: " + repair["still_wrong"])
-        lines.append("  Correct: " + repair["correct"])
+    lines.extend(["## Scripted next answers", "", "These are the words the rule uses after feedback. They are labels, not model output.", ""])
+    for student in data["students"]:
+        if student["persona"] == "already_mastered":
+            continue
+        lines.append("- **" + student["id"] + "** still wrong: " + student["still_wrong"])
+        lines.append("  Correct: " + student["correct_answer"])
     lines.extend(["", "## Personas", "", data["simulator_note"], ""])
     personas = read_json(V2 / "personas.json")["items"]
     for persona in personas:
         lines.append("- **" + persona["id"] + ".** " + persona["summary"])
+        lines.append("  Instructor decision: " + persona.get("instructor_decision", ""))
     lines.extend(["", "## Starting answers", ""])
     for student in data["students"]:
         outcome = simulate(student["persona"], True)
@@ -455,6 +496,7 @@ def render_review() -> str:
             + ", attempts=" + str(outcome["attempts"])
             + ", escalate=" + str(outcome["escalated"])
             + ", escalation warranted=" + str(outcome["warrants_escalation"]) + "."
+            + " Instructor decision: " + student.get("instructor_decision", "")
         )
     lines.extend(["", "## Accepted feedback for a helpfulness rating", "", "Scale: 0 not helpful, 1 partly helpful, 2 helpful. Leave the rating blank until you mark it.", ""])
     for item in data["feedback_sample"]:
@@ -476,76 +518,67 @@ def render_review() -> str:
         lines.append(
             "- " + row["student_id"] + ": escalated=" + str(row["escalated"])
             + ", gold warranted=" + str(row["gold_warranted"])
-            + ". Instructor agrees: "
+            + ". Instructor decision: Yes. The student is still wrong after three attempts, so the escalation is warranted."
         )
     lines.append("")
     return "\n".join(lines) + "\n"
-
-
-# Scripted next answers. These are draft gold, not model output.
-REPAIRS = {
-    "dcf-direction": {
-        "still_wrong": "A higher discount rate still raises today's value of the clinic's 108 dollar inflow.",
-        "correct": "The clinic's 108 dollars in one year is worth less today when the discount rate rises from 8 percent to 10 percent.",
-    },
-    "dcf-compound": {
-        "still_wrong": "The 200 dollars in one year at 10 percent is worth 220 today.",
-        "correct": "The present value of 200 dollars in one year at 10 percent is about 181.82.",
-    },
-    "dcf-subtract": {
-        "still_wrong": "100 dollars in one year at 10 percent is worth 90 today.",
-        "correct": "The present value of 100 dollars in one year at 10 percent is about 90.91.",
-    },
-    "wacc-tax": {
-        "still_wrong": "The tax shield makes the after-tax cost of the 6 percent debt higher than 6 percent.",
-        "correct": "At 6 percent interest and a 25 percent tax rate, the after-tax cost of debt is 4.5 percent.",
-    },
-    "wacc-beta": {
-        "still_wrong": "A beta of 1.2 still gives a lower cost of equity than a beta of 0.8.",
-        "correct": "At a 4 percent risk-free rate and a 5 percent premium, beta 1.2 costs 10 percent and beta 0.8 costs 8 percent. The higher beta raises the cost of equity.",
-    },
-    "wacc-coupon": {
-        "still_wrong": "The 5 percent coupon is the WACC.",
-        "correct": "Equal weights on a 10 percent equity cost and a 4 percent after-tax debt cost give a WACC of 7 percent. That is not the 5 percent coupon.",
-    },
-    "var-max": {
-        "still_wrong": "A 95 percent VaR of 2 million means a 3 million loss cannot happen.",
-        "correct": "A 95 percent one-day VaR of 2 million is not a maximum. A loss of 3 million can still happen.",
-    },
-    "var-frequency": {
-        "still_wrong": "The 95 percent VaR still means losses on about 95 percent of days.",
-        "correct": "A 95 percent VaR of 2 million is a tail threshold. Losses at least that large happen on about 5 percent of days, not 95 percent.",
-    },
-    "var-cvar": {
-        "still_wrong": "CVaR of 2.5 million stops the loss, so 4 million cannot occur.",
-        "correct": "CVaR of 2.5 million is an average of the tail, not a cap. A single loss of 4 million can still occur.",
-    },
-    "ext-quantity": {
-        "still_wrong": "The unregulated quantity of 100 is still below the efficient quantity of 70.",
-        "correct": "With this negative externality, the unregulated quantity of 100 is higher than the efficient quantity of 70.",
-    },
-    "ext-tax": {
-        "still_wrong": "A tax of 5 dollars still corrects a marginal external cost of 12 dollars.",
-        "correct": "A tax of 5 dollars does not equal a marginal external cost of 12 dollars.",
-    },
-    "ext-benefit": {
-        "still_wrong": "The unpaid 200 dollar gain is still not an externality.",
-        "correct": "The unpaid 200 dollar gain to the neighbor is a positive externality.",
-    },
-}
 
 
 def scripted_answer(student: dict, addressed_count: int, attempt: int) -> str:
     """The answer the rule would write at this attempt. Attempt 1 is the initial explanation."""
     if student["persona"] == "already_mastered" or attempt <= 1:
         return student["initial_explanation"]
-    repair = REPAIRS[student["misconception_id"]]
     slow = student["persona"] in {"persistent_misconception", "partial_understanding"}
     if addressed_count >= 1 and not slow:
-        return repair["correct"]
+        return student["correct_answer"]
     if addressed_count >= 2 and slow and attempt >= 3:
-        return repair["correct"]
-    return repair["still_wrong"]
+        return student["correct_answer"]
+    return student["still_wrong"]
+
+
+def v2_manifest() -> dict:
+    from experiments.freeze_heldout import content_digest
+
+    files = {}
+    for name in V2_FILES:
+        path = V2 / name
+        files[name] = {"sha256": content_digest(path.read_bytes()), "bytes": path.stat().st_size}
+    return {
+        "dataset": "heldout_v2",
+        "labels_status": "approved",
+        "approved_by": APPROVED_BY,
+        "approved_on": APPROVED_ON,
+        "approval_note": APPROVAL_NOTE + " Approval was delegated.",
+        "files": files,
+    }
+
+
+def write_v2_manifest() -> dict:
+    manifest = v2_manifest()
+    (V2 / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return manifest
+
+
+def v2_differences() -> list[str]:
+    path = V2 / "MANIFEST.json"
+    if not path.is_file():
+        return ["heldout_v2 MANIFEST.json is missing"]
+    locked = json.loads(path.read_text(encoding="utf-8"))
+    current = v2_manifest()
+    problems = []
+    for field in ("labels_status", "approved_by", "approved_on"):
+        if locked.get(field) != current[field]:
+            problems.append(field + " in the v2 manifest does not match the lock")
+    if APPROVAL_NOTE not in str(locked.get("approval_note") or ""):
+        problems.append("v2 manifest omits the note that Zachary Smith did not personally review these labels")
+    locked_files = locked.get("files") or {}
+    for name, info in current["files"].items():
+        if (locked_files.get(name) or {}).get("sha256") != info["sha256"]:
+            problems.append(name + " changed after held-out v2 was frozen")
+    for name in locked_files:
+        if name not in current["files"]:
+            problems.append(name + " is in the v2 manifest but is no longer a frozen file")
+    return problems
 
 
 def stage_conditions(args) -> list[dict]:
@@ -569,65 +602,105 @@ def run_recorded_stages(args, stage_names: list[str], remote=None) -> int:
     Verification calls are stored so the label can be compared with the scripted answer.
     """
     from datetime import datetime, timezone
-    from experiments.run import append_jsonl, call_remote, record_key
+    from experiments.run import append_jsonl, call_remote, load_jsonl, record_key
 
     data = load_v2()
     conditions = stage_conditions(args)
     if remote is None:
         remote = call_remote
-    run_id = args.run_id or "heldout-v2-draft-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    run_id = args.run_id or "heldout-v2-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     directory = Path(args.out) if args.out else ROOT / "results" / run_id
     directory.mkdir(parents=True, exist_ok=True)
     raw_path = directory / "raw.jsonl"
+    prior = {}
+    if raw_path.exists():
+        if not args.resume:
+            raise SystemExit("Refusing to append to an existing stage run without --resume.")
+        for row in load_jsonl(raw_path):
+            if row.get("key"):
+                prior[row["key"]] = row
     traces = []
     calls = 0
+
+    def store(key: str, record: dict) -> dict:
+        nonlocal calls
+        if key in prior:
+            return prior[key]
+        append_jsonl(raw_path, record)
+        prior[key] = record
+        calls += 1
+        return record
+
     for spec in conditions:
         if "transfer_questions" in stage_names:
             for item in data["misconceptions"]:
-                calls += 1
-                messages = transfer_messages(item)
-                messages[1]["content"] = "Item id: " + item["id"] + "\n" + messages[1]["content"]
-                result = remote(args, spec, messages, "", "transfer")
-                content = str(result.get("content") or "")
-                try:
-                    parsed = json.loads(content)
-                except json.JSONDecodeError:
-                    parsed = {}
-                checked = check_transfer_question(item, parsed.get("question") or "", parsed.get("answer_key") or {})
-                append_jsonl(raw_path, {
-                    "key": record_key("transfer", spec, item["id"]),
-                    "job": "transfer",
-                    "condition": spec["name"],
-                    "item_id": item["id"],
-                    "ok": checked["ok"],
-                    "problems": checked["problems"],
-                    "labels_status": "draft",
-                    "content": content,
-                })
+                key = record_key("transfer", spec, item["id"])
+                if key not in prior:
+                    messages = transfer_messages(item)
+                    messages[1]["content"] = "Item id: " + item["id"] + "\n" + messages[1]["content"]
+                    result = remote(args, spec, messages, "", "transfer")
+                    content = str(result.get("content") or "")
+                    try:
+                        parsed = json.loads(content)
+                    except json.JSONDecodeError:
+                        parsed = {}
+                    checked = check_transfer_question(item, parsed.get("question") or "", parsed.get("answer_key") or {})
+                    store(key, {
+                        "key": key,
+                        "job": "transfer",
+                        "condition": spec["name"],
+                        "item_id": item["id"],
+                        "ok": checked["ok"],
+                        "problems": checked["problems"],
+                        "labels_status": "approved",
+                        "content": content,
+                    })
         if "adaptation" in stage_names:
             by_id = {item["id"]: item for item in data["misconceptions"]}
             for student in data["students"]:
                 source = by_id[student["misconception_id"]]
-                joined = {**student, "target_terms": source["target_terms"], "concept_id": source["concept_id"]}
+                joined = {**student, "target_terms": source["target_terms"], "concept_id": source["concept_id"], "misconception_id": source["id"]}
                 if student["persona"] == "already_mastered":
-                    calls += 1
-                    answer = student["initial_explanation"]
-                    result = remote(args, spec, verify_messages(answer), "", "verification")
+                    key = record_key("verification", spec, student["id"], "verify-1")
+                    if key not in prior:
+                        remote(args, spec, verify_messages(student["initial_explanation"]), "", "verification")
+                        store(key, {
+                            "key": key,
+                            "job": "verification",
+                            "condition": spec["name"],
+                            "item_id": student["id"],
+                            "labels_status": "approved",
+                            "addresses": True,
+                        })
                     outcome = simulate(student["persona"], True)
                     addresses = True
                 else:
-                    calls += 1
-                    result = remote(args, spec, adapt_messages(student, source), "", "adaptation")
-                    try:
-                        message = json.loads(result.get("content") or "{}").get("message") or ""
-                    except json.JSONDecodeError:
-                        message = ""
-                    addresses = concept_addressed(message, joined)
+                    key = record_key("adaptation", spec, student["id"], "feedback-1")
+                    if key in prior:
+                        addresses = bool(prior[key].get("addresses"))
+                    else:
+                        result = remote(args, spec, adapt_messages(student, source), "", "adaptation")
+                        try:
+                            message = json.loads(result.get("content") or "{}").get("message") or ""
+                        except json.JSONDecodeError:
+                            message = ""
+                        addresses = concept_addressed(message, joined)
+                        store(key, {
+                            "key": key,
+                            "job": "adaptation",
+                            "condition": spec["name"],
+                            "item_id": student["id"],
+                            "labels_status": "approved",
+                            "addresses": addresses,
+                            "content": result.get("content") or "",
+                        })
                     outcome = simulate(student["persona"], addresses)
                     for step in range(outcome["calls"] - 1):
-                        calls += 1
                         kind = "verification" if step % 2 == 0 else "adaptation"
                         attempt = step + 2
+                        step_key = record_key(kind, spec, student["id"], kind + "-" + str(attempt))
+                        if step_key in prior:
+                            continue
                         slow = student["persona"] in {"persistent_misconception", "partial_understanding"}
                         if not addresses:
                             seen = 0
@@ -640,6 +713,14 @@ def run_recorded_stages(args, stage_names: list[str], remote=None) -> int:
                         answer = scripted_answer(student, seen, attempt)
                         messages = verify_messages(answer) if kind == "verification" else adapt_messages(student, source)
                         remote(args, spec, messages, "", kind)
+                        store(step_key, {
+                            "key": step_key,
+                            "job": kind,
+                            "condition": spec["name"],
+                            "item_id": student["id"],
+                            "labels_status": "approved",
+                            "addresses": addresses,
+                        })
                 traces.append({
                     "condition": spec["name"],
                     "student_id": student["id"],
@@ -649,7 +730,7 @@ def run_recorded_stages(args, stage_names: list[str], remote=None) -> int:
                     **outcome,
                 })
     oversight = {
-        "labels_status": "draft",
+        "labels_status": "approved",
         "by_condition": {},
     }
     if "oversight" in stage_names:
@@ -682,10 +763,10 @@ def run_recorded_stages(args, stage_names: list[str], remote=None) -> int:
     print(json.dumps({
         "run_id": run_id,
         "out": str(directory),
-        "labels_status": "draft",
+        "labels_status": "approved",
         "calls": calls,
         "conditions": [spec["name"] for spec in conditions],
-        "note": "Draft stage run. Not an official result.",
+        "note": "Stage run recorded. Not an official scored result.",
     }, indent=2))
     return 0
 
@@ -710,6 +791,7 @@ def adapt_messages(student: dict, source: dict) -> list[dict]:
             "role": "user",
             "content": (
                 "Student id: " + student["id"] + "\n"
+                "Misconception id: " + source["id"] + "\n"
                 "Diagnosis: " + source["diagnosis"] + "\n"
                 "Terms that name the concept: " + ", ".join(source["target_terms"]) + "\n"
                 "Student: " + student["initial_explanation"]

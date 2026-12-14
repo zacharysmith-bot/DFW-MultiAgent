@@ -67,6 +67,12 @@ Self-consistency is a separate verification condition, because the primary metri
 python experiments/run.py --base-url http://localhost:11434/v1 --models qwen3.5:9b --condition qwen3.5-9b-off-k3 --api ollama --thinking off --num-ctx 8192 --max-tokens 1024 --structured --temperature 0.2 --samples 3 --consistency unanimous --suite verification --limit 6
 ```
 
+Held-out v2 stages only, one of the three Run 1 conditions, resuming into `results/heldout-v2-llama`. This does not rerun scoring or explanation verification. On Windows, use the PowerShell line in `docs/heldout_v2-design.md`.
+
+```bash
+python experiments/run.py --stages transfer_questions,adaptation,oversight,feedback_quality --config experiments/recommended-16gb.json --conditions llama3.1-8b --base-url http://localhost:11434 --resume --run-id heldout-v2-llama --out results/heldout-v2-llama
+```
+
 `--resume` continues a run id. `--api-key-env` reads a bearer token for a non-Ollama endpoint and does not write it into the results. Use `--api openai` for that endpoint. If you also set `--num-ctx` there, the runner warns that the compatible route ignores it.
 
 ## Call count

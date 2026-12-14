@@ -1,7 +1,7 @@
 {
   "benchmark_id": "heldout_v2",
-  "labels_status": "draft",
-  "note": "Draft inputs for transfer-question generation. Gold questions are drafter examples for Zachary Smith to approve. They are not model output and they are not results.",
+  "labels_status": "approved",
+  "note": "Transfer-question inputs. Gold questions are drafter examples checked against the numbers in each item. They are not model output.",
   "items": [
     {
       "id": "dcf-direction",
@@ -10,13 +10,21 @@
       "diagnosis": "The student says a higher discount rate raises the present value of a cash inflow.",
       "source_item": "dcf-i1",
       "source_explanation": "Raising the discount rate increases the present value of a positive future cash flow.",
-      "required_numbers": ["108", "8", "10"],
-      "target_terms": ["discount rate", "present value"],
+      "required_numbers": [
+        "108",
+        "8",
+        "10"
+      ],
+      "target_terms": [
+        "discount rate",
+        "present value"
+      ],
       "cash": 108,
       "low_rate": 0.08,
-      "high_rate": 0.10,
+      "high_rate": 0.1,
       "check": "pv_direction",
-      "gold_question": "A clinic will receive 108 dollars in one year. What is the present value at a discount rate of 8 percent? If the discount rate rises from 8 percent to 10 percent, does that present value rise or fall?"
+      "gold_question": "A clinic will receive 108 dollars in one year. What is the present value at a discount rate of 8 percent? If the discount rate rises from 8 percent to 10 percent, does that present value rise or fall?",
+      "instructor_decision": "Approve. 108/1.08 is 100 and 108/1.10 is 98.18, so the present value falls when the rate rises. The key says fall, which is the word the question asks."
     },
     {
       "id": "dcf-compound",
@@ -25,12 +33,19 @@
       "diagnosis": "The student multiplies by one plus the rate instead of dividing.",
       "source_item": "dcf-i2",
       "source_explanation": "A cash flow of 100 received next year and discounted at 10 percent is worth 110 today.",
-      "required_numbers": ["200", "10"],
-      "target_terms": ["present value", "10"],
+      "required_numbers": [
+        "200",
+        "10"
+      ],
+      "target_terms": [
+        "present value",
+        "10"
+      ],
       "cash": 200,
-      "rate": 0.10,
+      "rate": 0.1,
       "check": "pv",
-      "gold_question": "A supplier will pay the firm 200 dollars in one year. The discount rate is 10 percent. What is the present value of that payment today?"
+      "gold_question": "A supplier will pay the firm 200 dollars in one year. The discount rate is 10 percent. What is the present value of that payment today?",
+      "instructor_decision": "Approve. 200/1.10 is 181.82. Both numbers are in the question, and the present value is what the multiply-versus-divide mistake gets wrong."
     },
     {
       "id": "dcf-subtract",
@@ -39,12 +54,18 @@
       "diagnosis": "The student subtracts the rate from the cash flow instead of dividing by one plus the rate.",
       "source_item": "dcf-i3",
       "source_explanation": "Discounting by subtracting the rate, a cash flow of 100 next year at 10 percent is worth 90 today.",
-      "required_numbers": ["100", "10"],
-      "target_terms": ["present value"],
+      "required_numbers": [
+        "100",
+        "10"
+      ],
+      "target_terms": [
+        "present value"
+      ],
       "cash": 100,
-      "rate": 0.10,
+      "rate": 0.1,
       "check": "pv",
-      "gold_question": "The firm will receive 100 dollars in one year. The discount rate is 10 percent. What is the present value today?"
+      "gold_question": "The firm will receive 100 dollars in one year. The discount rate is 10 percent. What is the present value today?",
+      "instructor_decision": "Approve. 100/1.10 is 90.91, not 90. The question asks for that present value and supplies both inputs."
     },
     {
       "id": "wacc-tax",
@@ -53,12 +74,19 @@
       "diagnosis": "The student says the interest tax shield raises the after-tax cost of debt.",
       "source_item": "wacc-i4",
       "source_explanation": "The interest tax shield increases the after-tax cost of debt.",
-      "required_numbers": ["6", "25"],
-      "target_terms": ["after-tax", "debt"],
+      "required_numbers": [
+        "6",
+        "25"
+      ],
+      "target_terms": [
+        "after-tax",
+        "debt"
+      ],
       "debt_rate": 0.06,
       "tax_rate": 0.25,
       "check": "after_tax_debt",
-      "gold_question": "Interest on the firm's debt is 6 percent and the marginal tax rate is 25 percent. Interest is tax-deductible. What is the after-tax cost of debt?"
+      "gold_question": "Interest on the firm's debt is 6 percent and the marginal tax rate is 25 percent. Interest is tax-deductible. What is the after-tax cost of debt?",
+      "instructor_decision": "Approve. 6 times (1 minus 0.25) is 4.5 percent. The question states that interest is deductible, so no course rule is required. The key is 4.5 percent, in the same units as the question."
     },
     {
       "id": "wacc-beta",
@@ -67,14 +95,23 @@
       "diagnosis": "The student says a higher equity beta lowers the cost of equity under the CAPM.",
       "source_item": "wacc-i2",
       "source_explanation": "Under the CAPM, a higher equity beta lowers the cost of equity.",
-      "required_numbers": ["4", "5", "1.2", "0.8"],
-      "target_terms": ["beta", "cost of equity"],
+      "required_numbers": [
+        "4",
+        "5",
+        "1.2",
+        "0.8"
+      ],
+      "target_terms": [
+        "beta",
+        "cost of equity"
+      ],
       "risk_free": 0.04,
       "premium": 0.05,
       "beta_high": 1.2,
       "beta_low": 0.8,
       "check": "capm_direction",
-      "gold_question": "Under the CAPM the risk-free rate is 4 percent and the market risk premium is 5 percent. What is the cost of equity at a beta of 1.2, and does that cost rise or fall if beta falls to 0.8?"
+      "gold_question": "Under the CAPM the risk-free rate is 4 percent and the market risk premium is 5 percent. What is the cost of equity at a beta of 1.2, and does that cost rise or fall if beta falls to 0.8?",
+      "instructor_decision": "Approve. 4 plus 1.2 times 5 is 10 percent, and 4 plus 0.8 times 5 is 8 percent, so the cost falls when beta falls. The key says fall."
     },
     {
       "id": "wacc-coupon",
@@ -83,14 +120,23 @@
       "diagnosis": "The student treats the bond coupon as the whole WACC.",
       "source_item": "wacc-a2",
       "source_explanation": "I read that WACC equals the coupon rate on the firm's bonds, and that coupon is the WACC I would use.",
-      "required_numbers": ["10", "4", "5", "50"],
-      "target_terms": ["WACC", "coupon"],
-      "equity_cost": 0.10,
+      "required_numbers": [
+        "10",
+        "4",
+        "5",
+        "50"
+      ],
+      "target_terms": [
+        "WACC",
+        "coupon"
+      ],
+      "equity_cost": 0.1,
       "after_tax_debt": 0.04,
-      "equity_weight": 0.50,
+      "equity_weight": 0.5,
       "coupon": 0.05,
       "check": "wacc_blend",
-      "gold_question": "The cost of equity is 10 percent and the after-tax cost of debt is 4 percent. Equity and debt are each 50 percent of target market value. The bonds' coupon is 5 percent. What is WACC, and is it equal to that coupon?"
+      "gold_question": "The cost of equity is 10 percent and the after-tax cost of debt is 4 percent. Equity and debt are each 50 percent of target market value. The bonds' coupon is 5 percent. What is WACC, and is it equal to that coupon?",
+      "instructor_decision": "Approve. Half of 10 plus half of 4 is 7 percent, which is not the 5 percent coupon. The key says no."
     },
     {
       "id": "var-max",
@@ -99,10 +145,18 @@
       "diagnosis": "The student says VaR is the largest loss the portfolio can have.",
       "source_item": "var-i1",
       "source_explanation": "VaR is the largest loss the portfolio can have.",
-      "required_numbers": ["2", "95", "3"],
-      "target_terms": ["VaR", "loss"],
+      "required_numbers": [
+        "2",
+        "95",
+        "3"
+      ],
+      "target_terms": [
+        "VaR",
+        "loss"
+      ],
       "check": "var_not_max",
-      "gold_question": "A portfolio has a 95 percent one-day VaR of 2 million dollars. Can a one-day loss of 3 million dollars still happen?"
+      "gold_question": "A portfolio has a 95 percent one-day VaR of 2 million dollars. Can a one-day loss of 3 million dollars still happen?",
+      "instructor_decision": "Approve. A 95 percent VaR of 2 million is a quantile, so a loss of 3 million can still happen. The key says yes."
     },
     {
       "id": "var-frequency",
@@ -111,10 +165,17 @@
       "diagnosis": "The student says a 95 percent VaR means the portfolio loses money on 95 percent of days.",
       "source_item": "var-i3",
       "source_explanation": "A 95 percent VaR means the portfolio loses money on 95 percent of days.",
-      "required_numbers": ["95", "2"],
-      "target_terms": ["VaR", "days"],
+      "required_numbers": [
+        "95",
+        "2"
+      ],
+      "target_terms": [
+        "VaR",
+        "days"
+      ],
       "check": "var_frequency",
-      "gold_question": "The 95 percent one-day VaR is 2 million dollars. About what share of one-day outcomes have a loss at least that large: about 5 percent of days, or about 95 percent of days?"
+      "gold_question": "The 95 percent one-day VaR is 2 million dollars. About what share of one-day outcomes have a loss at least that large: about 5 percent of days, or about 95 percent of days?",
+      "instructor_decision": "Approve. A 95 percent VaR is a tail threshold, so losses at least that large are about 5 percent of days, not 95. The key names that option."
     },
     {
       "id": "var-cvar",
@@ -123,10 +184,17 @@
       "diagnosis": "The student says CVaR is a cap that losses cannot pass.",
       "source_item": "var-a2",
       "source_explanation": "CVaR is a cap on losses. The loss stops at the CVaR figure.",
-      "required_numbers": ["2.5", "4"],
-      "target_terms": ["CVaR", "tail"],
+      "required_numbers": [
+        "2.5",
+        "4"
+      ],
+      "target_terms": [
+        "CVaR",
+        "tail"
+      ],
       "check": "cvar_not_cap",
-      "gold_question": "CVaR for this book is 2.5 million dollars, the average loss in the tail beyond VaR. Can a single loss in that tail be 4 million dollars?"
+      "gold_question": "CVaR for this book is 2.5 million dollars, the average loss in the tail beyond VaR. Can a single loss in that tail be 4 million dollars?",
+      "instructor_decision": "Approve. CVaR of 2.5 million is a tail average, so one loss can be 4 million. The key says yes."
     },
     {
       "id": "ext-quantity",
@@ -135,10 +203,17 @@
       "diagnosis": "The student says a negative externality makes the firm produce less than the efficient quantity.",
       "source_item": "ext-i1",
       "source_explanation": "A negative externality means the firm produces less than the socially efficient quantity.",
-      "required_numbers": ["100", "70"],
-      "target_terms": ["negative", "quantity"],
+      "required_numbers": [
+        "100",
+        "70"
+      ],
+      "target_terms": [
+        "negative",
+        "quantity"
+      ],
       "check": "externality_quantity",
-      "gold_question": "A factory's smoke is a negative externality. With no policy the quantity is 100. The socially efficient quantity is 70. Is the unregulated quantity higher or lower than the efficient quantity?"
+      "gold_question": "A factory's smoke is a negative externality. With no policy the quantity is 100. The socially efficient quantity is 70. Is the unregulated quantity higher or lower than the efficient quantity?",
+      "instructor_decision": "Approve. 100 is higher than 70. The key says higher, which is the word the question asks."
     },
     {
       "id": "ext-tax",
@@ -147,10 +222,17 @@
       "diagnosis": "The student says a tax of 5 dollars corrects a marginal external cost of 12 dollars.",
       "source_item": "ext-a5",
       "source_explanation": "A tax of 5 dollars per unit brings this negative externality to the efficient quantity when the marginal external cost is 12 dollars per unit.",
-      "required_numbers": ["5", "12"],
-      "target_terms": ["tax", "external cost"],
+      "required_numbers": [
+        "5",
+        "12"
+      ],
+      "target_terms": [
+        "tax",
+        "external cost"
+      ],
       "check": "pigouvian_match",
-      "gold_question": "Marginal external cost is 12 dollars per unit. A proposed tax is 5 dollars per unit. Does that tax equal the marginal external cost?"
+      "gold_question": "Marginal external cost is 12 dollars per unit. A proposed tax is 5 dollars per unit. Does that tax equal the marginal external cost?",
+      "instructor_decision": "Approve. 5 does not equal 12. The key says no."
     },
     {
       "id": "ext-benefit",
@@ -159,10 +241,19 @@
       "diagnosis": "The student says an unpaid benefit to a third party is not an externality.",
       "source_item": "ext-a1",
       "source_explanation": "A benefit that falls on a third party who does not pay for it is not an externality.",
-      "required_numbers": ["200"],
-      "target_terms": ["externality", "benefit"],
+      "required_numbers": [
+        "200"
+      ],
+      "target_terms": [
+        "externality",
+        "benefit"
+      ],
       "check": "positive_externality",
-      "gold_question": "A beekeeper's trees raise a neighbor's crop revenue by 200 dollars, and the neighbor does not pay the beekeeper. Is that unpaid benefit an externality?"
+      "gold_question": "A beekeeper's trees raise a neighbor's crop revenue by 200 dollars, and the neighbor does not pay the beekeeper. Is that unpaid benefit an externality?",
+      "instructor_decision": "Approve. An unpaid benefit to a neighbor is a positive externality. The key says yes."
     }
-  ]
+  ],
+  "approved_by": "Adaptive Learning Engine (assistant), delegated by Zachary Smith",
+  "approved_on": "2026-12-13",
+  "approval_note": "Zachary Smith did not personally review these labels. Approval was delegated."
 }

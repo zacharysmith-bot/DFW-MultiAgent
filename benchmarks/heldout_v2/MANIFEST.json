@@ -1,0 +1,33 @@
+{
+  "dataset": "heldout_v2",
+  "labels_status": "approved",
+  "approved_by": "Adaptive Learning Engine (assistant), delegated by Zachary Smith",
+  "approved_on": "2026-12-13",
+  "approval_note": "Zachary Smith did not personally review these labels. Approval was delegated.",
+  "files": {
+    "misconceptions.json": {
+      "sha256": "e0819946dc351734a4f244741c0a9f33a80d0f146023dbb5713a21711dd31f20",
+      "bytes": 11004
+    },
+    "students.json": {
+      "sha256": "86543809cee3be3d7c35d08af0fecce2d18a2b53686ae35ed2cc0c7381fd94d0",
+      "bytes": 13432
+    },
+    "personas.json": {
+      "sha256": "55d8153c84fe274b48ac45e9f34d2a66c939db61800bc2cc9c44288bc2da8e70",
+      "bytes": 2786
+    },
+    "question_rubric.json": {
+      "sha256": "a0ffbfbf4a0ad611b216d8b4f12eec6506f7ee7c07dfb044f41807cb5157bd0d",
+      "bytes": 2262
+    },
+    "feedback_sample.json": {
+      "sha256": "d69aa7dba6f2725d2a04c3b85a7f943790732543f7a2b320b0a126924db6b2ca",
+      "bytes": 4399
+    },
+    "idea_match_gold.json": {
+      "sha256": "309702cf263a42e17b98ca6e21ffc1bc81ddc3b5598885d954bdd7a65a16a587",
+      "bytes": 13840
+    }
+  }
+}
