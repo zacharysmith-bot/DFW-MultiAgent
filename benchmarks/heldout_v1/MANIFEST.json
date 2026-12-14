@@ -3,24 +3,24 @@
   "labels_status": "draft - pending instructor spot-check",
   "files": {
     "responses.json": {
-      "sha256": "cb70d34928688272aa5d7b083a3cf77330bf97bd4d8e44da3251694483100f58",
-      "bytes": 14469
+      "sha256": "6caf4ab5b8f01da5244e577ca80bea4d1d2aa061652efd6211a54d33fe747f71",
+      "bytes": 27557
     },
     "explanations.json": {
-      "sha256": "d09748f7216ed964beb6517bea39ea1a8607253901100919a721d61247f30d1e",
-      "bytes": 18473
+      "sha256": "f1bc9be500be60a05f19519fed9b55b39a1fb0b4b96d5fe27b18e4a3196582f3",
+      "bytes": 23386
     },
     "loop_students.json": {
       "sha256": "712bfbf2041c092e4b03445fac1a2f8ad9657a677f66c8c8f9c383ce0ef2abe4",
       "bytes": 12227
     },
     "concept_bank.json": {
-      "sha256": "6ee01ca828dfe6f0c5770de80c5d194dbd449f8c1e841c2f51339f7df6d4b2f0",
-      "bytes": 5718
+      "sha256": "593b3513927a39a7c7718110df55941e6b56b64c8c42681cc5084e9f898af8c9",
+      "bytes": 6330
     },
     "packs/dcf-valuation.json": {
-      "sha256": "f68a9b1f1546b0739fec23a3bab866e6c3ea6e9d2db2cd1723a42982acaddd59",
-      "bytes": 4609
+      "sha256": "7231b4f6fa4f140b4e6dc316f9e1c19cc47e1984d0f85665f5f45ae3c2a7cfcb",
+      "bytes": 4988
     }
   }
 }

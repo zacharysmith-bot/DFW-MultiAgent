@@ -6,25 +6,27 @@ This is not the 75-explanation file. That file was reused while versions 4.6–4
 
 | File | Contents |
 | --- | --- |
-| `responses.json` | 40 synthetic responses across four rubric packs, with a gold level per criterion |
-| `explanations.json` | 60 explanations (20 correct, 20 incorrect, 20 ambiguous) on DCF, WACC, VaR, and externalities |
+| `responses.json` | 40 synthetic responses across four rubric packs, with a draft gold level per criterion |
+| `explanations.json` | 60 explanations on DCF, WACC, VaR, and externalities. Most are correct or incorrect. About 15–20% are ambiguous |
 | `loop_students.json` | 16 scripted students (weak, partial, strong, stuck). The model does not write these responses |
 | `concept_bank.json` | Approved concepts the feedback job is allowed to use |
 | `packs/dcf-valuation.json` | Discounted-cash-flow pack used only by this benchmark |
 | `review.csv`, `review.md` | Compact sheet for a human pass |
 | `MANIFEST.json` | SHA-256 lock. `tests/test_heldout_freeze.py` fails if the JSON changes |
 
+The items are written as ordinary course work. Most explanations are clearly correct or clearly incorrect. Ambiguous items are underspecified answers, not puzzles. Most scoring answers are good-faith attempts. A few are short or off the prompt. `review.md` is numbered V1, S1, and so on, so the instructor can reply by number.
+
 ## What to spot-check before a real run
 
-1. Explanation labels, especially negation, a quoted misconception the student does not clearly endorse, a numeric claim, and a discipline qualifier ("in this course", "under CAPM", "in the Coase setting").
-2. Response gold levels against the rubric anchors. `dc-07` misreads the clinic receipt as an outflow and is marked 0 on purpose.
+1. Explanation labels and the one-line rationale. For an ambiguous item, the rationale names the missing condition.
+2. Response gold levels against the 0 / 2 / 4 descriptors in each pack. `dc-07` and `dc-10` misread the clinic receipt as an outflow.
 3. Loop texts are a different wording from the 40 scoring responses.
-4. The `why` column is the drafter's note, not evidence.
+4. The rationale is the drafter's note, not evidence. Status stays **draft** until the instructor approves the labels.
 
-Editing `review.csv` does not change what the runner scores. Change `responses.json` or `explanations.json`, then run:
+Editing `review.md` does not change what the runner scores. Change `responses.json` or `explanations.json`, then run:
 
 ```bash
 python experiments/freeze_heldout.py
 ```
 
-Commit the new manifest with the label edit. Do not treat an unfrozen edit as the official set.
+That command refreshes the hash manifest. It does not mark the labels approved. Do not treat an unfrozen edit as the official set.

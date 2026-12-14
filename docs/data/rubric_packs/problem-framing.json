@@ -13,9 +13,9 @@
       "name": "Specific user",
       "description": "Names a concrete role that has the problem, rather than a general group.",
       "levels": {
-        "0": "No audience is named, or the named audience is denied.",
-        "2": "A general audience is mentioned without a specific role.",
-        "4": "A specific role is named and not negated."
+        "0": "Score 0 when no audience is named, or the audience is everyone, anyone, or otherwise denied.",
+        "2": "Score 2 when a general audience, such as students, users, or people, is named and no specific role is given.",
+        "4": "Score 4 when a specific role, such as treasurer, coordinator, or tutor, is named and not denied."
       },
       "required_signals": [
         {
@@ -50,9 +50,9 @@
       "name": "Measurable constraint",
       "description": "States a numeric limit that shapes the solution, including counts, money, percents, or time spans.",
       "levels": {
-        "0": "No limit is stated, or the limit is negated.",
-        "2": "A limit is mentioned without a measurable size.",
-        "4": "A number, dollar amount, percent, or counted time span is stated and not negated."
+        "0": "Score 0 when no limit is stated, or the response says there is no limit.",
+        "2": "Score 2 when a limit such as a budget or a deadline is mentioned without a count, dollar amount, or duration.",
+        "4": "Score 4 when a count, dollar amount, percent, or time span is stated and not denied."
       },
       "required_signals": [
         {

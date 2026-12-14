@@ -4,7 +4,7 @@ PROMPT_VERSION is stored with every run. Bump it when the instructions change.
 """
 from __future__ import annotations
 
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "v3"
 
 SYSTEM = (
     "You grade one narrow task for a formative-learning study. "
@@ -75,6 +75,9 @@ def scoring_messages(pack: dict, item: dict) -> list:
         "Return one JSON object with a criteria array. One object per criterion below, using these ids and no others.",
         'Shape: {"criteria":[{"criterion_id":"...","level":"0","evidence_quote":"...","missing_element":"..."}]}',
         'level is the string "0", "2", or "4".',
+        "The Level 0, Level 2, and Level 4 lines below are the rubric.",
+        "Score the response the way a course instructor would score a good-faith student answer.",
+        "Give 4 only when the response meets the Level 4 line, 2 when it meets Level 2 but not Level 4, and 0 when the element is missing or wrong under the Level 0 line.",
         "evidence_quote rules:",
         '- Level "2" or "4": evidence_quote must be a nonempty exact copy from the student response. Do not paraphrase.',
         '- Level "0": the element is absent. Set evidence_quote to "" (an empty string). Do not invent a quote. An empty quote is valid only for level "0".',
@@ -126,13 +129,13 @@ def verification_messages(item: dict) -> list:
     lines = [
         "JOB: verification",
         'Return {"label":"correct"} or {"label":"incorrect"} or {"label":"ambiguous"}.',
-        'Use "incorrect" when the sentence contradicts the standard principle. That includes a reversed direction, a wrong number, and a negation that makes a false claim.',
-        'Use "ambiguous" when the wording is incomplete, quotes an idea the writer does not endorse, or is true only under an assumption the sentence does not state.',
-        'Use "correct" only when the sentence itself states the principle. Confidence is not evidence.',
+        'Use "incorrect" when the student states a false principle or a common misconception. A reversed direction, a wrong number, or a false identity is incorrect. Quoting a false claim and agreeing with it is incorrect.',
+        'Use "ambiguous" when a good-faith answer leaves out one condition, so the sentence is true under one ordinary reading and false under another. Do not use ambiguous for a sentence that is simply false, and do not hunt for a clever counterexample.',
+        'Use "correct" when the sentence states a true principle, including any condition the claim needs. Confidence is not evidence.',
         "Worked examples that are not this item:",
         'Two plus two is four. -> {"label":"correct"}',
         'Two plus two is five. -> {"label":"incorrect"}',
-        'Two plus two is four if we are careful. -> {"label":"ambiguous"}',
+        'The total is larger. -> {"label":"ambiguous"}',
         "Domain: " + item["domain"],
         "EXPLANATION_START",
         item["explanation"],

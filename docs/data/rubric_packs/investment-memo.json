@@ -13,9 +13,9 @@
       "name": "Recommendation",
       "description": "States a stance and the instrument this scenario is actually about.",
       "levels": {
-        "0": "No recommendation or instrument is stated.",
-        "2": "A stance or an instrument is present, but not both.",
-        "4": "A clear stance and the scenario instrument are both stated."
+        "0": "Score 0 when the response takes no stance and does not name the scenario instrument.",
+        "2": "Score 2 when the response has a stance or names the scenario instrument, but not both.",
+        "4": "Score 4 when the response states a stance, such as recommend or avoid, and names the scenario instrument."
       },
       "required_signals": [
         {
@@ -43,9 +43,9 @@
       "name": "Quantified risk",
       "description": "Ties a risk, yield, or valuation idea to a number and a unit. Guaranteed-return language fails the criterion.",
       "levels": {
-        "0": "No risk idea is present, or the memo promises a guaranteed result.",
-        "2": "A risk or yield idea is named without a measured unit.",
-        "4": "A risk or yield idea is paired with a percent, basis-point, or similar measured unit."
+        "0": "Score 0 when no risk, yield, or valuation idea is present, or the response says the result is guaranteed or that there is no risk.",
+        "2": "Score 2 when a risk, yield, or valuation idea is named and no measured unit, such as a percent, is attached.",
+        "4": "Score 4 when that idea is paired with a measured unit, such as a percent or basis points, and the response does not claim a guarantee or no risk."
       },
       "required_signals": [
         {
@@ -87,9 +87,9 @@
       "name": "Falsifiable assumption",
       "description": "Names a condition and what would change the recommendation if that condition failed.",
       "levels": {
-        "0": "No assumption or consequence is stated.",
-        "2": "A condition or a consequence is present, but not both.",
-        "4": "A condition and a change to the recommendation are both stated."
+        "0": "Score 0 when the response states no condition and no change to the recommendation.",
+        "2": "Score 2 when a condition or a change to the recommendation is stated, but not both.",
+        "4": "Score 4 when the response states a condition and what it would change, switch, exit, or revisit."
       },
       "required_signals": [
         {
@@ -116,9 +116,9 @@
       "name": "Figure check",
       "description": "Shows that one figure was checked against a named source.",
       "levels": {
-        "0": "No check and no source are stated.",
-        "2": "A check or a source is mentioned, but not both.",
-        "4": "A check verb and a named source or as-of point are both present."
+        "0": "Score 0 when the response names neither a check of a figure nor a source.",
+        "2": "Score 2 when a check or a source is mentioned, but not both.",
+        "4": "Score 4 when the response says a figure was checked and names the source or the as-of date."
       },
       "required_signals": [
         {
