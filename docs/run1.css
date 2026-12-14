@@ -1,0 +1,41 @@
+.run-lead{margin:0 0 18px}
+.run-kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0a5c68}
+.run-lead h2{margin:6px 0 8px;font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;line-height:1.15;color:#16344c}
+.run-lead p{margin:0;max-width:42rem;color:#3e556b;font-size:18px;line-height:1.45}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.stat-card{background:#fff;border:1px solid #d5e0ea;border-radius:14px;padding:16px 16px 14px;min-width:0}
+.stat-kicker{margin:0;font-size:12px;font-weight:750;color:#3e556b}
+.stat-value{margin:6px 0;font-size:clamp(32px,4vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1;color:#0a3f4c}
+.stat-caption{margin:0;font-size:14px;line-height:1.4;color:#3e556b}
+.compare{min-width:720px}
+.compare caption{text-align:left;font-weight:750;color:#16344c;padding:0 0 8px}
+.compare th,.compare td{font-size:14px}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 18px}
+.chart-grid figure{margin:0;background:#fff;border:1px solid #d5e0ea;border-radius:14px;padding:14px}
+.chart-grid figcaption{font-weight:750;margin-bottom:10px;color:#16344c}
+.bar-row{display:grid;grid-template-columns:7.5rem 1fr 2.5rem;gap:8px;align-items:center;margin:8px 0;font-size:13px}
+.bar-track{display:block;height:14px;background:#e6eef4;border-radius:7px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:#0a6b78;border-radius:7px}
+.bar-fill.kappa{background:#1d6b4f}
+.file-links{display:flex;flex-wrap:wrap;gap:10px 16px;padding:0;margin:0 0 8px;list-style:none}
+.file-links a{font-weight:750}
+#runLimits ul{margin:8px 0 0;padding-left:18px}
+#runLimits li{margin:8px 0;line-height:1.45}
+@media(max-width:900px){
+  .stat-grid,.chart-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .stat-grid,.chart-grid{grid-template-columns:1fr}
+  .run-lead p{font-size:16px}
+  .bar-row{grid-template-columns:6.2rem 1fr 2.2rem}
+}
+@media(prefers-color-scheme:dark){
+  .run-kicker{color:#9ee0d4}
+  .run-lead h2,.compare caption,.chart-grid figcaption{color:#e9f4fb}
+  .run-lead p,.stat-kicker,.stat-caption{color:#d5e4ef}
+  .stat-card,.chart-grid figure{background:#1c2e40;border-color:#4a6278}
+  .stat-value{color:#d8fff6}
+  .bar-track{background:#314556}
+  .bar-fill{background:#7ee0d6}
+  .bar-fill.kappa{background:#8ddec0}
+}

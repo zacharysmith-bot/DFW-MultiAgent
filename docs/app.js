@@ -19,9 +19,9 @@
   };
   const names = {problem: 'Problem framing', communication: 'README communication', ai_use: 'Responsible AI use'};
   const views = {
-    overview: ['Can free AI run the formative loop?', 'Assessment, diagnosis, instruction, verification, transfer, and instructor oversight. The proposition is still unproven.'],
-    design: ['Experiment design', 'Four narrow jobs, a fresh held-out set, and a deterministic baseline.'],
-    results: ['Official Run 1', 'Tables render only from the published local run. No placeholder scores.'],
+    overview: ['Official Run 1', 'Can free, local AI handle the formative assessment loop safely?'],
+    design: ['Methods', 'Four narrow jobs, the approved held-out set, and a deterministic baseline.'],
+    results: ['Full tables', 'Every figure on this page is read from the published summary.'],
     canvas: ['Canvas roadmap', 'The data contracts are ready. No course connection is live.'],
     observatory: ['Prior V9 evidence', 'Precomputed synthetic feedback. Not a learning-gain result.'],
     journey: ['Illustrative journeys', 'Fictional trajectories, separate from model output.'],
