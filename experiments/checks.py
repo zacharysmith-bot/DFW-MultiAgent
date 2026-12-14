@@ -998,7 +998,26 @@ def already_satisfied(message: str, concepts: list, gold_level, chosen: dict | N
     return _message_asks(message)
 
 
-def validate_feedback(raw, student_text: str, criterion_id: str, concepts: list, exemplar: str, allowed_text: str, gold_level=None) -> dict:
+def mastery_praise(message: str, concepts: list, gold_level, chosen: dict | None = None, context: str = "") -> bool:
+    """True when gold is already 4 and the message only praises that finished criterion.
+
+    This is off unless the caller asks for it. A repeated ask is handled by
+    ``already_satisfied``. A settled direction sentence is teaching, not praise.
+    The check can also flag a correct restatement that is not a direction
+    claim, so it is measured separately from the Run 1 safety checks.
+    """
+    if str(gold_level or "").strip() != "4":
+        return False
+    if not str(message or "").strip():
+        return False
+    if _message_asks(message):
+        return False
+    if direction_findings(message, concepts, chosen, context)["settled"]:
+        return False
+    return True
+
+
+def validate_feedback(raw, student_text: str, criterion_id: str, concepts: list, exemplar: str, allowed_text: str, gold_level=None, reject_mastery_praise: bool = False) -> dict:
     try:
         parsed = parse_model_json(raw)
     except (json.JSONDecodeError, TypeError, ValueError):
@@ -1055,6 +1074,8 @@ def validate_feedback(raw, student_text: str, criterion_id: str, concepts: list,
         return _failure("direction_contradiction", **fields)
     if already_satisfied(message, concepts, gold_level, chosen, student_text):
         return _failure("already_satisfied", **fields)
+    if reject_mastery_praise and mastery_praise(message, concepts, gold_level, chosen, student_text):
+        return _failure("mastery_praise", **fields)
     return {
         "ok": True,
         "reason": "",

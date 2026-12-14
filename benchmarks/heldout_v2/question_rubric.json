@@ -1,0 +1,35 @@
+{
+  "benchmark_id": "heldout_v2",
+  "labels_status": "draft",
+  "note": "Draft rubric for Zachary Smith. Levels are 0, 2, and 4. Not approved.",
+  "criteria": [
+    {
+      "id": "numbers_present",
+      "name": "Numbers present",
+      "0": "A number the answer needs is missing from the question.",
+      "2": "Some of the needed numbers are in the question and one is missing.",
+      "4": "Every number the answer uses is written in the question."
+    },
+    {
+      "id": "independence",
+      "name": "Independent question",
+      "0": "The question copies the source sentence.",
+      "2": "The question keeps the same setup and only changes a word or two.",
+      "4": "The question is a new situation that still targets the same concept."
+    },
+    {
+      "id": "concept_target",
+      "name": "Targets the diagnosis",
+      "0": "The question does not ask about the diagnosed mistake.",
+      "2": "The question names the topic and does not ask the student to correct the mistake.",
+      "4": "The question asks the student to correct that specific mistake."
+    },
+    {
+      "id": "answerable",
+      "name": "Answerable from the question",
+      "0": "The answer key is missing, or it disagrees with the numbers in the question.",
+      "2": "The key is partly specified and a reader still has to assume a missing input.",
+      "4": "The key matches the numbers supplied in the question, with no outside rate or syllabus rule."
+    }
+  ]
+}
