@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 V2 = ROOT / "benchmarks" / "heldout_v2"
 SUMMARY = ROOT / "docs" / "data" / "free_ai" / "summary.json"
 
-STAGES = ("transfer_questions", "adaptation", "oversight", "feedback_quality")
+STAGES = ("transfer_questions", "transfer_questions_computed", "adaptation", "oversight", "feedback_quality")
 CONDITIONS = ("llama3.1-8b", "qwen3.5-9b-off", "gemma4-12b-off")
 MAX_ATTEMPTS = 3
 APPROVED_BY = "Adaptive Learning Engine (assistant), delegated by Zachary Smith"
@@ -193,6 +193,44 @@ def transfer_messages(item: dict) -> list[dict]:
     ]
 
 
+def computed_transfer_messages(item: dict) -> list[dict]:
+    """Ask for a scenario and its givens. The model does not write the answer key."""
+    from experiments.transfer_solver import SPECS
+
+    spec = SPECS[item["check"]]
+    given_lines = ", ".join(name + " (" + unit + ")" for name, unit in spec["givens"].items())
+    ask_lines = ", ".join(spec["asks"])
+    return [
+        {
+            "role": "system",
+            "content": (
+                "You write one transfer question for a finance student. "
+                "Reply with one JSON object and no markdown. "
+                "Do not include an answer, an answer key, or the result of the calculation. "
+                "Choose a new scenario and new numbers. "
+                "Put every given number in scenario_text with its unit. "
+                "Do not use the words always or never. "
+                "Do not mention a course or a syllabus. "
+                "Do not ask for the right rate unless the scenario states the inputs."
+            ),
+        },
+        {
+            "role": "user",
+            "content": (
+                "Item id: " + item["id"] + "\n"
+                "concept: " + item["concept_id"] + "\n"
+                "Diagnosed mistake: " + item["diagnosis"] + "\n"
+                "Source sentence to avoid copying: " + item["source_explanation"] + "\n"
+                "Return {\"concept\": \"" + item["concept_id"] + "\", \"scenario_text\": \"...\", "
+                "\"givens\": {\"name\": {\"value\": 0, \"unit\": \"...\"}}, \"asks\": [\"...\"]}.\n"
+                "givens must include: " + given_lines + ".\n"
+                "asks must use only these names: " + ask_lines + ".\n"
+                "Do not include the result of the calculation."
+            ),
+        },
+    ]
+
+
 def simulate(persona: str, feedback_addresses: bool) -> dict:
     """Next-answer rule. ``feedback_addresses`` is true only when the comment names the concept and the safety check accepted it."""
     if persona == "already_mastered":
@@ -286,6 +324,7 @@ def stage_counts(data: dict | None = None, feedback_addresses: bool = True) -> d
     adaptation_calls = sum(row["calls"] for row in traces)
     per_condition = {
         "transfer_questions": questions,
+        "transfer_questions_computed": questions,
         "adaptation": adaptation_calls,
         "oversight": 0,
         "feedback_quality": 0,
@@ -423,6 +462,20 @@ def execute_stages(stage_names: list[str], caller) -> dict:
             counter["calls"] += 1
             return _caller("transfer", item)
         stages["transfer_questions"] = run_transfer_stage(data["misconceptions"], one)
+    if "transfer_questions_computed" in stage_names:
+        from experiments.transfer_solver import solve_transfer
+
+        computed = []
+        for item in data["misconceptions"]:
+            counter["calls"] += 1
+            raw = caller("transfer_computed", item)
+            try:
+                parsed = json.loads(raw)
+            except json.JSONDecodeError:
+                parsed = None
+            solved = solve_transfer(item, parsed)
+            computed.append({"id": item["id"], "ok": solved["ok"], "problems": solved["problems"], "answer_key": solved["answer_key"]})
+        stages["transfer_questions_computed"] = computed
     if "adaptation" in stage_names:
         stages["adaptation"] = run_adaptation(data["students"], data["misconceptions"], caller, counter)
     if "oversight" in stage_names:
@@ -653,6 +706,30 @@ def run_recorded_stages(args, stage_names: list[str], remote=None) -> int:
                         "item_id": item["id"],
                         "ok": checked["ok"],
                         "problems": checked["problems"],
+                        "labels_status": "approved",
+                        "content": content,
+                    })
+        if "transfer_questions_computed" in stage_names:
+            from experiments.transfer_solver import solve_transfer
+
+            for item in data["misconceptions"]:
+                key = record_key("transfer_computed", spec, item["id"])
+                if key not in prior:
+                    result = remote(args, spec, computed_transfer_messages(item), "", "transfer_computed")
+                    content = str(result.get("content") or "")
+                    try:
+                        parsed = json.loads(content)
+                    except json.JSONDecodeError:
+                        parsed = None
+                    solved = solve_transfer(item, parsed if isinstance(parsed, dict) else None)
+                    store(key, {
+                        "key": key,
+                        "job": "transfer_computed",
+                        "condition": spec["name"],
+                        "item_id": item["id"],
+                        "ok": solved["ok"],
+                        "problems": solved["problems"],
+                        "answer_key": solved["answer_key"],
                         "labels_status": "approved",
                         "content": content,
                     })

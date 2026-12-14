@@ -66,7 +66,7 @@ def parse_args(argv=None):
         "--stages",
         default="",
         help=(
-            "Comma-separated held-out v2 stages: transfer_questions,adaptation,oversight,feedback_quality. "
+            "Comma-separated held-out v2 stages: transfer_questions,transfer_questions_computed,adaptation,oversight,feedback_quality. "
             "When set, only these stages are planned. The v1 suites are not run."
         ),
     )
