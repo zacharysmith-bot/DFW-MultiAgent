@@ -1,7 +1,9 @@
 {
   "benchmark_id": "heldout_v1",
-  "labels_status": "draft - pending instructor spot-check",
-  "note": "Draft explanations for instructor review. Labels are not approved. Most items are ordinary correct or incorrect student claims. Ambiguous items are underspecified answers, not puzzles.",
+  "labels_status": "approved",
+  "approved_by": "Zachary Smith",
+  "approved_on": "2026-12-13",
+  "note": "Labels approved by Zachary Smith on 2026-12-13. Most items are ordinary correct or incorrect student claims. Ambiguous items are underspecified answers, not puzzles.",
   "items": [
     {
       "id": "dcf-c1",

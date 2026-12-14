@@ -7,7 +7,9 @@ from experiments.freeze_heldout import content_digest, differences
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 HELDOUT = ROOT / "benchmarks" / "heldout_v1"
-STATUS = "draft - pending instructor spot-check"
+STATUS = "approved"
+APPROVED_BY = "Zachary Smith"
+APPROVED_ON = "2026-12-13"
 
 
 class HeldoutFreezeTest(unittest.TestCase):
@@ -26,6 +28,19 @@ class HeldoutFreezeTest(unittest.TestCase):
         students = json.loads((HELDOUT / "loop_students.json").read_text(encoding="utf-8"))
         self.assertEqual(responses["labels_status"], STATUS)
         self.assertEqual(explanations["labels_status"], STATUS)
+        self.assertEqual(responses["approved_by"], APPROVED_BY)
+        self.assertEqual(explanations["approved_by"], APPROVED_BY)
+        self.assertEqual(responses["approved_on"], APPROVED_ON)
+        self.assertEqual(explanations["approved_on"], APPROVED_ON)
+        manifest = json.loads((HELDOUT / "MANIFEST.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["labels_status"], STATUS)
+        self.assertEqual(manifest["approved_by"], APPROVED_BY)
+        self.assertEqual(manifest["approved_on"], APPROVED_ON)
+        for name in ("loop_students.json", "concept_bank.json"):
+            payload = json.loads((HELDOUT / name).read_text(encoding="utf-8"))
+            self.assertEqual(payload["labels_status"], STATUS)
+            self.assertEqual(payload["approved_by"], APPROVED_BY)
+            self.assertEqual(payload["approved_on"], APPROVED_ON)
         self.assertGreaterEqual(len(responses["items"]), 40)
         self.assertGreaterEqual(len(explanations["items"]), 60)
         packs = {item["pack_id"] for item in responses["items"]}

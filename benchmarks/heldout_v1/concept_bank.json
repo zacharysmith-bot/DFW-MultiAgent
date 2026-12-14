@@ -1,6 +1,8 @@
 {
   "benchmark_id": "heldout_v1",
-  "labels_status": "draft - pending instructor spot-check",
+  "labels_status": "approved",
+  "approved_by": "Zachary Smith",
+  "approved_on": "2026-12-13",
   "note": "Instructor-approved concepts. Feedback may quote these ideas and must not add a new requirement. correct_direction, when present, is the driver-to-outcome relation the checker enforces. higher says which way the outcome moves when the driver rises. when selects that polarity if the sentence names one of its terms. sign on a when entry is the cash-flow sign of those terms, positive or negative, and is how magnitude and closer-to-zero wording is read.",
   "criteria": {
     "investment-memo": {

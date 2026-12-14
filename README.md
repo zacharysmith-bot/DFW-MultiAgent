@@ -10,7 +10,7 @@ Local inference is possible. Safe automatic teaching is not demonstrated.
 
 Earlier experiments ran a small Qwen model on CPU inside GitHub Actions. On a 75-explanation set that was reused during development, version 4.7 falsely accepted 13 of 30 incorrect explanations. Version 4.8 (a separate NLI classifier) had zero false accepts and abstained on most items. That set is `benchmarks/regression/challenge_75.json`. It is a regression file, not an unseen test.
 
-The next measurement is `benchmarks/heldout_v1/`. Its labels are **draft - pending instructor spot-check**. No scores from that run are published yet. The site says so instead of inventing numbers.
+The next measurement is `benchmarks/heldout_v1/`. Zachary Smith approved those labels on 2026-12-13. No scores from that run are published yet. The site says so instead of inventing numbers.
 
 ## Architecture
 

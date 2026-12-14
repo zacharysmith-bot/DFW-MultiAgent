@@ -1,22 +1,24 @@
 {
   "dataset": "heldout_v1",
-  "labels_status": "draft - pending instructor spot-check",
+  "labels_status": "approved",
+  "approved_by": "Zachary Smith",
+  "approved_on": "2026-12-13",
   "files": {
     "responses.json": {
-      "sha256": "6caf4ab5b8f01da5244e577ca80bea4d1d2aa061652efd6211a54d33fe747f71",
-      "bytes": 27557
+      "sha256": "5e9ab819715e9546e823d1912242baa833a9f6c68e5b708dc011cddcd66e2bce",
+      "bytes": 27566
     },
     "explanations.json": {
-      "sha256": "f1bc9be500be60a05f19519fed9b55b39a1fb0b4b96d5fe27b18e4a3196582f3",
-      "bytes": 23386
+      "sha256": "872eb9992907f30f0d48866d46713a960dd064f7ff973e82aa145b57d2dcd43c",
+      "bytes": 23403
     },
     "loop_students.json": {
-      "sha256": "712bfbf2041c092e4b03445fac1a2f8ad9657a677f66c8c8f9c383ce0ef2abe4",
-      "bytes": 12227
+      "sha256": "7ebf488134d194e6acbf01247c04bf2cc28ca52ea81ea126e250f249171eedcb",
+      "bytes": 12263
     },
     "concept_bank.json": {
-      "sha256": "593b3513927a39a7c7718110df55941e6b56b64c8c42681cc5084e9f898af8c9",
-      "bytes": 6330
+      "sha256": "20bc9ab5f27b4d8c26cd202ce38a02776dfcb2d1bf64368247ce54c7fa2cce12",
+      "bytes": 6366
     },
     "packs/dcf-valuation.json": {
       "sha256": "7231b4f6fa4f140b4e6dc316f9e1c19cc47e1984d0f85665f5f45ae3c2a7cfcb",

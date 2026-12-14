@@ -1,6 +1,6 @@
 # Held-out v1
 
-Fresh instructor-authored labels for the free-AI study. Status: **draft - pending instructor spot-check**.
+Fresh instructor-authored labels for the free-AI study. Status: **approved** by Zachary Smith on 2026-12-13.
 
 This is not the 75-explanation file. That file was reused while versions 4.6–4.8 were built and now lives in `benchmarks/regression/`.
 
@@ -21,7 +21,7 @@ The items are written as ordinary course work. Most explanations are clearly cor
 1. Explanation labels and the one-line rationale. For an ambiguous item, the rationale names the missing condition.
 2. Response gold levels against the 0 / 2 / 4 descriptors in each pack. `dc-07` and `dc-10` misread the clinic receipt as an outflow.
 3. Loop texts are a different wording from the 40 scoring responses.
-4. The rationale is the drafter's note, not evidence. Status stays **draft** until the instructor approves the labels.
+4. The rationale is the drafter's note, not evidence. Zachary Smith approved the labels on 2026-12-13. The frozen manifest is the official set.
 
 Editing `review.md` does not change what the runner scores. Change `responses.json` or `explanations.json`, then run:
 
@@ -29,4 +29,4 @@ Editing `review.md` does not change what the runner scores. Change `responses.js
 python experiments/freeze_heldout.py
 ```
 
-That command refreshes the hash manifest. It does not mark the labels approved. Do not treat an unfrozen edit as the official set.
+That command refreshes the hash manifest after an intentional edit. The current manifest records the approval. Do not treat an unfrozen edit as the official set.

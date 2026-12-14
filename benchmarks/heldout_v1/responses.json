@@ -1,7 +1,9 @@
 {
   "benchmark_id": "heldout_v1",
-  "labels_status": "draft - pending instructor spot-check",
-  "note": "Draft student answers for instructor review. Gold levels are not approved. Most answers are ordinary good-faith work; a few are brief or off the prompt.",
+  "labels_status": "approved",
+  "approved_by": "Zachary Smith",
+  "approved_on": "2026-12-13",
+  "note": "Labels approved by Zachary Smith on 2026-12-13. Most answers are ordinary good-faith work; a few are brief or off the prompt.",
   "items": [
     {
       "id": "im-01",

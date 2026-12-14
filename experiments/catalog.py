@@ -44,6 +44,8 @@ def load_heldout() -> dict:
         "students": students["items"],
         "concepts": bank["criteria"],
         "labels_status": responses.get("labels_status"),
+        "approved_by": responses.get("approved_by"),
+        "approved_on": responses.get("approved_on"),
     }
 
 

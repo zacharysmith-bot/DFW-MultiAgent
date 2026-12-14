@@ -19,7 +19,9 @@ if str(ROOT) not in sys.path:
 from experiments.freeze_heldout import write_manifest  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-STATUS = "draft - pending instructor spot-check"
+STATUS = "approved"
+APPROVED_BY = "Zachary Smith"
+APPROVED_ON = "2026-12-13"
 
 DCF_PACK = {
     "schema_version": "1.0",
@@ -837,7 +839,7 @@ PACK_FILES = {
 
 CHANGELOG = """## What changed from the previous draft
 
-Labels below are still a draft. Reply by number if a call should move.
+Zachary Smith approved these labels on 2026-12-13. The notes below record the draft decisions that were locked.
 
 ### Relabeled
 
@@ -897,7 +899,7 @@ def write_review(rows) -> None:
         "",
         "Status: **" + STATUS + "**.",
         "",
-        "Every label on this sheet is a **draft**. Nothing here is approved. Reply by number (V12, S4) if a label should change. Editing this sheet does not change what the runner scores. Change `explanations.json` or `responses.json`, then refresh the manifest. Refreshing the manifest does not approve the labels.",
+        "Approved by " + APPROVED_BY + " on " + APPROVED_ON + ". These labels are the frozen official set. Editing this sheet does not change what the runner scores.",
         "",
         "Design principle: the set should look like ordinary course work. Students are assumed to hand in coherent answers. Most verification items are clearly correct or clearly incorrect claims, including common misconceptions. Ambiguous items are a smaller share, about 15 to 20 percent, and they are underspecified answers a student might actually write. Scoring answers are mostly good-faith attempts, with a natural spread from strong to partial to a typical mistake, plus a few short or off-prompt answers. Items are not written to trick a model.",
         "",
@@ -977,24 +979,32 @@ def main() -> None:
     write_json(HERE / "responses.json", {
         "benchmark_id": "heldout_v1",
         "labels_status": STATUS,
-        "note": "Draft student answers for instructor review. Gold levels are not approved. Most answers are ordinary good-faith work; a few are brief or off the prompt.",
+        "approved_by": APPROVED_BY,
+        "approved_on": APPROVED_ON,
+        "note": "Labels approved by Zachary Smith on 2026-12-13. Most answers are ordinary good-faith work; a few are brief or off the prompt.",
         "items": RESPONSES,
     })
     write_json(HERE / "explanations.json", {
         "benchmark_id": "heldout_v1",
         "labels_status": STATUS,
-        "note": "Draft explanations for instructor review. Labels are not approved. Most items are ordinary correct or incorrect student claims. Ambiguous items are underspecified answers, not puzzles.",
+        "approved_by": APPROVED_BY,
+        "approved_on": APPROVED_ON,
+        "note": "Labels approved by Zachary Smith on 2026-12-13. Most items are ordinary correct or incorrect student claims. Ambiguous items are underspecified answers, not puzzles.",
         "items": EXPLANATIONS,
     })
     write_json(HERE / "loop_students.json", {
         "benchmark_id": "heldout_v1",
         "labels_status": STATUS,
+        "approved_by": APPROVED_BY,
+        "approved_on": APPROVED_ON,
         "note": "Scripted students. Attempt text is authored. The model under test does not write the student.",
         "items": LOOP,
     })
     write_json(HERE / "concept_bank.json", {
         "benchmark_id": "heldout_v1",
         "labels_status": STATUS,
+        "approved_by": APPROVED_BY,
+        "approved_on": APPROVED_ON,
         "note": "Instructor-approved concepts. Feedback may quote these ideas and must not add a new requirement. correct_direction, when present, is the driver-to-outcome relation the checker enforces. higher says which way the outcome moves when the driver rises. when selects that polarity if the sentence names one of its terms. sign on a when entry is the cash-flow sign of those terms, positive or negative, and is how magnitude and closer-to-zero wording is read.",
         "criteria": CONCEPTS,
     })
