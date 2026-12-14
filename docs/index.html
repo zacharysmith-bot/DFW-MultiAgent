@@ -35,7 +35,7 @@
         <p>Can free, local AI automate a formative loop — assessment, evidence-based diagnosis, personalized instruction, content verification, a different transfer task, adaptation, and instructor oversight — without teaching something false?</p>
         <div class="start-grid">
           <button type="button" class="start-card" data-entry="design"><span class="start-kicker">Design</span><strong>How the test is split</strong><span>Four narrow jobs, not one open-ended essay the model grades itself.</span></button>
-          <button type="button" class="start-card" data-entry="results"><span class="start-kicker">Results</span><strong>What was measured</strong><span>Empty until a local Ollama run is published. No placeholder scores.</span></button>
+          <button type="button" class="start-card" data-entry="results"><span class="start-kicker">Results</span><strong>Official Run 1</strong><span>The published local Ollama run. Tables read that file. No placeholder scores.</span></button>
           <button type="button" class="start-card" data-entry="practice"><span class="start-kicker">Practice</span><strong>Student Practice</strong><span>Open the adaptive Rubric Pack lab.</span></button>
           <button type="button" class="start-card" data-entry="instructor"><span class="start-kicker">Review</span><strong>Instructor Review</strong><span>Rate prior synthetic feedback. Ratings stay in this browser.</span></button>
         </div>
@@ -52,8 +52,9 @@
       </ol>
       <article class="panel">
         <h2>Honest status</h2>
-        <p>Earlier runs used a small Qwen model on CPU inside GitHub Actions. They showed that local inference is possible. They did not show that free AI produces feedback safe to teach. On a 75-explanation set that was reused during development, version 4.7 falsely accepted 13 of 30 incorrect explanations. Version 4.8, a separate NLI classifier, had zero false accepts and abstained on most items. That set is now a regression file, not an unseen test.</p>
-        <p>The next measurement is a fresh held-out set, run on a local machine with Ollama. Those numbers are not on this page yet.</p>
+        <p>Official Run 1 is the published measurement. Zachary Smith approved the held-out labels on 2026-12-13. Three free local models, about 8B to 12B, ran on his PC through local Ollama. The Results page reads those figures from the published summary. It does not invent a score.</p>
+        <p>The strengths are real. On the incorrect explanations, gemma4 12B missed one and recalled every correct explanation. The three-model ensemble accepted none of the incorrect explanations. No feedback that reversed the discount-rate direction reached a student. A call took a few seconds on that machine.</p>
+        <p>The limits are real too. No single model abstained, so abstention in this run comes from ensemble disagreement. Some accepted feedback is weak or applies the wrong concept. The harness inserts the quoted student span, and rejected feedback is replaced by fallback text. The loop uses scripted students, so the same mastery rate is not a model comparison. The set is small and author-written, with one instructor's labels. Version 4.7 falsely accepted 13 of 30 incorrect explanations on a 75-item set that was reused during development. Version 4.8 had zero false accepts and abstained on most of that same set. Those baselines, and an earlier pilot on a superseded draft, are not comparable to Official Run 1 and are not published here as results.</p>
       </article>
     </section>
     <section id="design" class="view">
@@ -66,13 +67,13 @@
       </div>
       <article class="panel">
         <h2>Held-out set</h2>
-        <p>Labels are <strong>draft - pending instructor spot-check</strong>. Forty responses across problem framing, README communication, the investment memo, and a discounted-cash-flow pack. Sixty explanations on DCF, WACC, VaR, and externalities, balanced correct / incorrect / ambiguous, with negation, quoted misconceptions, numeric cases, and discipline qualifiers. The older 75-item file stays in <code>benchmarks/regression/</code> because it was reused while the verifiers were built.</p>
+        <p>Zachary Smith approved the labels on 2026-12-13. Forty responses across problem framing, README communication, the investment memo, and a discounted-cash-flow pack. Sixty explanations on DCF, WACC, VaR, and externalities: 24 correct, 24 incorrect, and 12 ambiguous. The older 75-item file stays in <code>benchmarks/regression/</code> because it was reused while the verifiers were built. Official Run 1 is the published result. It is not a comparison with that older file.</p>
         <p>A full run of the seven named conditions in <code>experiments/recommended-16gb.json</code> is 1,372 model calls. Thinking-off and thinking-on are separate conditions. <code>--limit 6</code> is a seeded sample that includes correct, incorrect, and ambiguous explanations. The commands are in <code>experiments/README.md</code>.</p>
         <pre class="command">python experiments/run.py --base-url http://localhost:11434/v1 --config experiments/recommended-16gb.json --suite scoring,feedback,verification --limit 6</pre>
       </article>
     </section>
     <section id="results" class="view">
-      <div class="viewintro"><span class="chip blue">Published summaries only</span><p>This view reads <code>docs/data/free_ai/summary.json</code>. It does not estimate a score when that file says the run is still pending.</p></div>
+      <div class="viewintro"><span class="chip blue">Official Run 1</span><p>This view reads <code>docs/data/free_ai/summary.json</code>. Counts in the reading below are taken from that file. It does not estimate a score when that file says the run is still pending.</p></div>
       <p id="fixtureBanner" class="sample-disclosure" hidden>TEST FIXTURE — not a real run. These numbers were written for a layout check. They are not model output and they are not on the public results file.</p>
       <p id="resultsEmpty" class="empty-state" role="status">No results yet - run pending</p>
       <p id="resultsWarning" class="muted"></p>

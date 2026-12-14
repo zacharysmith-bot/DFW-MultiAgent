@@ -21,7 +21,7 @@
   const views = {
     overview: ['Can free AI run the formative loop?', 'Assessment, diagnosis, instruction, verification, transfer, and instructor oversight. The proposition is still unproven.'],
     design: ['Experiment design', 'Four narrow jobs, a fresh held-out set, and a deterministic baseline.'],
-    results: ['Results', 'Tables render only from a published local run. Until then, this page stays empty on purpose.'],
+    results: ['Official Run 1', 'Tables render only from the published local run. No placeholder scores.'],
     canvas: ['Canvas roadmap', 'The data contracts are ready. No course connection is live.'],
     observatory: ['Prior V9 evidence', 'Precomputed synthetic feedback. Not a learning-gain result.'],
     journey: ['Illustrative journeys', 'Fictional trajectories, separate from model output.'],

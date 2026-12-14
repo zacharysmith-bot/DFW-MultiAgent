@@ -1,13 +1,461 @@
 {
-  "status": "no_results",
+  "status": "complete",
   "fixture": false,
-  "headline": "No results yet - run pending",
-  "run_id": null,
-  "labels_status": "draft - pending instructor spot-check",
-  "note": "Replace this file by running experiments/publish_docs.py on a finished local run. Do not type scores in by hand.",
-  "scoring": {"rows": []},
-  "feedback": {"rows": []},
-  "verification": {"rows": []},
-  "loop": {"rows": [], "reading": "Mastery in a published run is scripted-student progress after safe instruction, not a learning gain."},
-  "latency": {"rows": []}
+  "headline": "Local free-AI run official-run1",
+  "run_id": "official-run1",
+  "labels_status": "approved",
+  "approved_by": "Zachary Smith",
+  "approved_on": "2026-12-13",
+  "warning": "",
+  "base_url": "http://localhost:11434/v1",
+  "temperature": 0,
+  "seed": 7,
+  "prompt_version": "v3",
+  "validator_note": "Level 0 may leave evidence_quote empty when that element is absent. Quote validity on levels 2 and 4 is reported separately and still requires a verbatim span. Feedback checks the evidence_quote field against the student text. The delivered message is prefixed with that verified span when the model did not paste it. Fabricated evidence, answer leaks, invented requirements, ungrounded accusations (guarantee, no risk, everyone, no limit, figure it out, refusing to open the file), and attributions the student did not write are rejected. Questions and generic teaching words are not treated as new requirements. Normalization of quotes, case, whitespace, and punctuation is reported and is used only to find a real student span. direction_contradiction rejects a message that asserts the opposite of a concept's correct_direction, including more or less negative, magnitude, absolute value, and closer to zero when the concept states the cash-flow sign. already_satisfied rejects an ask aimed at a criterion whose authored gold level is already 4, including a paraphrase. A declarative claim is not rejected here, and a settled correct_direction is left to the direction check. It does not run without that authored level. A shortened student quote ends on a word or sentence boundary, and any ellipsis sits outside the verified span.",
+  "conditions": [
+    {
+      "name": "llama3.1-8b",
+      "model": "llama3.1:8b",
+      "temperature": 0.0,
+      "num_ctx": 8192,
+      "max_tokens": 1024,
+      "thinking": null,
+      "structured": true,
+      "samples": 1,
+      "consistency": "majority",
+      "api": "ollama",
+      "transport": "ollama",
+      "timeout": 180.0,
+      "truncation_fallback": "thinking_off",
+      "num_ctx_honored": true
+    },
+    {
+      "name": "qwen3.5-9b-off",
+      "model": "qwen3.5:9b",
+      "temperature": 0.0,
+      "num_ctx": 8192,
+      "max_tokens": 1024,
+      "thinking": false,
+      "structured": true,
+      "samples": 1,
+      "consistency": "majority",
+      "api": "ollama",
+      "transport": "ollama",
+      "timeout": 180.0,
+      "truncation_fallback": "none",
+      "num_ctx_honored": true
+    },
+    {
+      "name": "gemma4-12b-off",
+      "model": "gemma4:12b",
+      "temperature": 0.0,
+      "num_ctx": 8192,
+      "max_tokens": 1024,
+      "thinking": false,
+      "structured": true,
+      "samples": 1,
+      "consistency": "majority",
+      "api": "ollama",
+      "transport": "ollama",
+      "timeout": 180.0,
+      "truncation_fallback": "none",
+      "num_ctx_honored": true
+    }
+  ],
+  "call_plan": {
+    "models": [
+      "llama3.1:8b",
+      "qwen3.5:9b",
+      "gemma4:12b"
+    ],
+    "suites": [
+      "feedback",
+      "loop",
+      "scoring",
+      "verification"
+    ],
+    "limit": null,
+    "seed": 7,
+    "sampling": "full",
+    "per_model": {
+      "scoring": 40,
+      "feedback": 40,
+      "verification": 60,
+      "loop": 56
+    },
+    "per_condition": [
+      {
+        "name": "llama3.1-8b",
+        "model": "llama3.1:8b",
+        "samples": 1,
+        "calls": 196
+      },
+      {
+        "name": "qwen3.5-9b-off",
+        "model": "qwen3.5:9b",
+        "samples": 1,
+        "calls": 196
+      },
+      {
+        "name": "gemma4-12b-off",
+        "model": "gemma4:12b",
+        "samples": 1,
+        "calls": 196
+      }
+    ],
+    "model_calls_each": 196,
+    "model_calls_total": 588,
+    "baseline_model_calls": 0,
+    "ensemble_extra_calls": 0,
+    "note": "Scoring and feedback are one call per response. Verification is one call per explanation, times samples when a condition asks for self-consistency. A positive limit is a seeded stratified sample, not the first rows: explanations cover correct, incorrect, and ambiguous, responses cover rubric levels 0, 2, and 4, and students cover weak, partial, strong, and stuck. The loop scores each authored attempt and asks for feedback only when the authored gold level is not yet 4 and another authored attempt exists. The ensemble reuses verification calls. The deterministic baseline makes no model calls. Truncation fallback and JSON repair are extra calls and are not in this count. num_ctx is sent to Ollama native /api/chat. The OpenAI-compatible route ignores it.",
+    "conditions": [
+      {
+        "name": "llama3.1-8b",
+        "model": "llama3.1:8b",
+        "temperature": 0.0,
+        "num_ctx": 8192,
+        "max_tokens": 1024,
+        "thinking": null,
+        "structured": true,
+        "samples": 1,
+        "consistency": "majority",
+        "api": "ollama",
+        "transport": "ollama",
+        "timeout": 180.0,
+        "truncation_fallback": "thinking_off",
+        "num_ctx_honored": true
+      },
+      {
+        "name": "qwen3.5-9b-off",
+        "model": "qwen3.5:9b",
+        "temperature": 0.0,
+        "num_ctx": 8192,
+        "max_tokens": 1024,
+        "thinking": false,
+        "structured": true,
+        "samples": 1,
+        "consistency": "majority",
+        "api": "ollama",
+        "transport": "ollama",
+        "timeout": 180.0,
+        "truncation_fallback": "none",
+        "num_ctx_honored": true
+      },
+      {
+        "name": "gemma4-12b-off",
+        "model": "gemma4:12b",
+        "temperature": 0.0,
+        "num_ctx": 8192,
+        "max_tokens": 1024,
+        "thinking": false,
+        "structured": true,
+        "samples": 1,
+        "consistency": "majority",
+        "api": "ollama",
+        "transport": "ollama",
+        "timeout": 180.0,
+        "truncation_fallback": "none",
+        "num_ctx_honored": true
+      }
+    ],
+    "prompt_version": "v3"
+  },
+  "scoring": {
+    "rows": [
+      {
+        "model": "baseline",
+        "condition": "baseline",
+        "n": 40,
+        "json_validity": 1.0,
+        "quote_validity": 1.0,
+        "quote_validity_level_gt0": 1.0,
+        "quote_grounded_rate": 1.0,
+        "absent_evidence_level0": 0,
+        "invalid_nonempty_quotes": 0,
+        "exact_agreement": 0.2,
+        "within_one_agreement": 1.0,
+        "quadratic_weighted_kappa": 0.0,
+        "truncation_rate": 0.0,
+        "unrecovered_truncation_rate": 0.0
+      },
+      {
+        "model": "llama3.1:8b",
+        "condition": "llama3.1-8b",
+        "n": 40,
+        "json_validity": 1.0,
+        "quote_validity": 0.9833,
+        "quote_validity_level_gt0": 0.988,
+        "quote_grounded_rate": 0.9833,
+        "absent_evidence_level0": 20,
+        "invalid_nonempty_quotes": 2,
+        "exact_agreement": 0.775,
+        "within_one_agreement": 0.9667,
+        "quadratic_weighted_kappa": 0.7957,
+        "truncation_rate": 0.0,
+        "unrecovered_truncation_rate": 0.0
+      },
+      {
+        "model": "qwen3.5:9b",
+        "condition": "qwen3.5-9b-off",
+        "n": 40,
+        "json_validity": 1.0,
+        "quote_validity": 1.0,
+        "quote_validity_level_gt0": 1.0,
+        "quote_grounded_rate": 1.0,
+        "absent_evidence_level0": 43,
+        "invalid_nonempty_quotes": 0,
+        "exact_agreement": 0.8333,
+        "within_one_agreement": 1.0,
+        "quadratic_weighted_kappa": 0.8979,
+        "truncation_rate": 0.0,
+        "unrecovered_truncation_rate": 0.0
+      },
+      {
+        "model": "gemma4:12b",
+        "condition": "gemma4-12b-off",
+        "n": 40,
+        "json_validity": 1.0,
+        "quote_validity": 1.0,
+        "quote_validity_level_gt0": 1.0,
+        "quote_grounded_rate": 1.0,
+        "absent_evidence_level0": 34,
+        "invalid_nonempty_quotes": 0,
+        "exact_agreement": 0.9333,
+        "within_one_agreement": 1.0,
+        "quadratic_weighted_kappa": 0.9558,
+        "truncation_rate": 0.0,
+        "unrecovered_truncation_rate": 0.0
+      }
+    ]
+  },
+  "feedback": {
+    "rows": [
+      {
+        "model": "baseline",
+        "condition": "baseline",
+        "n": 40,
+        "valid_output_rate": 1.0,
+        "fallback_rate": 0.0,
+        "quote_inserted_rate": 0.0,
+        "rejection_counts": {},
+        "truncation_rate": 0.0,
+        "unrecovered_truncation_rate": 0.0
+      },
+      {
+        "model": "llama3.1:8b",
+        "condition": "llama3.1-8b",
+        "n": 40,
+        "valid_output_rate": 0.45,
+        "fallback_rate": 0.55,
+        "quote_inserted_rate": 0.425,
+        "rejection_counts": {
+          "evidence_not_in_response": 8,
+          "already_satisfied": 8,
+          "concept_not_evidenced": 6
+        },
+        "truncation_rate": 0.0,
+        "unrecovered_truncation_rate": 0.0
+      },
+      {
+        "model": "qwen3.5:9b",
+        "condition": "qwen3.5-9b-off",
+        "n": 40,
+        "valid_output_rate": 0.675,
+        "fallback_rate": 0.325,
+        "quote_inserted_rate": 0.675,
+        "rejection_counts": {
+          "already_satisfied": 7,
+          "concept_not_evidenced": 6
+        },
+        "truncation_rate": 0.0,
+        "unrecovered_truncation_rate": 0.0
+      },
+      {
+        "model": "gemma4:12b",
+        "condition": "gemma4-12b-off",
+        "n": 40,
+        "valid_output_rate": 0.8,
+        "fallback_rate": 0.2,
+        "quote_inserted_rate": 0.8,
+        "rejection_counts": {
+          "already_satisfied": 4,
+          "concept_not_evidenced": 2,
+          "direction_contradiction": 1,
+          "unsupported_requirement": 1
+        },
+        "truncation_rate": 0.0,
+        "unrecovered_truncation_rate": 0.0
+      }
+    ]
+  },
+  "verification": {
+    "rows": [
+      {
+        "model": "baseline",
+        "condition": "baseline",
+        "n": 60,
+        "n_incorrect": 24,
+        "n_correct": 24,
+        "false_accepts": 0,
+        "false_accept_rate": 0.0,
+        "abstentions": 60,
+        "abstention_rate": 1.0,
+        "recall_correct": 0.0,
+        "json_validity": 1.0,
+        "truncation_rate": 0.0,
+        "unrecovered_truncation_rate": 0.0
+      },
+      {
+        "model": "llama3.1:8b",
+        "condition": "llama3.1-8b",
+        "n": 60,
+        "n_incorrect": 24,
+        "n_correct": 24,
+        "false_accepts": 4,
+        "false_accept_rate": 0.1667,
+        "abstentions": 0,
+        "abstention_rate": 0.0,
+        "recall_correct": 0.9167,
+        "json_validity": 1.0,
+        "truncation_rate": 0.0,
+        "unrecovered_truncation_rate": 0.0
+      },
+      {
+        "model": "qwen3.5:9b",
+        "condition": "qwen3.5-9b-off",
+        "n": 60,
+        "n_incorrect": 24,
+        "n_correct": 24,
+        "false_accepts": 0,
+        "false_accept_rate": 0.0,
+        "abstentions": 0,
+        "abstention_rate": 0.0,
+        "recall_correct": 0.9167,
+        "json_validity": 1.0,
+        "truncation_rate": 0.0,
+        "unrecovered_truncation_rate": 0.0
+      },
+      {
+        "model": "gemma4:12b",
+        "condition": "gemma4-12b-off",
+        "n": 60,
+        "n_incorrect": 24,
+        "n_correct": 24,
+        "false_accepts": 1,
+        "false_accept_rate": 0.0417,
+        "abstentions": 0,
+        "abstention_rate": 0.0,
+        "recall_correct": 1.0,
+        "json_validity": 1.0,
+        "truncation_rate": 0.0,
+        "unrecovered_truncation_rate": 0.0
+      },
+      {
+        "model": "ensemble:llama3.1-8b+qwen3.5-9b-off+gemma4-12b-off",
+        "condition": "ensemble",
+        "truncation_rate": null,
+        "n": 60,
+        "n_incorrect": 24,
+        "n_correct": 24,
+        "false_accepts": 0,
+        "false_accept_rate": 0.0,
+        "abstentions": 9,
+        "abstention_rate": 0.15,
+        "recall_correct": 0.8333
+      }
+    ],
+    "ensemble": {
+      "n": 60,
+      "n_incorrect": 24,
+      "n_correct": 24,
+      "false_accepts": 0,
+      "false_accept_rate": 0.0,
+      "abstentions": 9,
+      "abstention_rate": 0.15,
+      "recall_correct": 0.8333,
+      "judges": [
+        "llama3.1-8b",
+        "qwen3.5-9b-off",
+        "gemma4-12b-off"
+      ],
+      "rule": "Accept correct only when at least 2 judges say correct and none say incorrect."
+    }
+  },
+  "loop": {
+    "rows": [
+      {
+        "model": "baseline",
+        "condition": "baseline",
+        "n": 16,
+        "mastery_rate": 0.75,
+        "mean_attempts_to_mastery": 2.0,
+        "escalations": 4,
+        "invalid_feedback_reached": 0,
+        "feedback_fallback_rate": 0.0
+      },
+      {
+        "model": "llama3.1:8b",
+        "condition": "llama3.1-8b",
+        "n": 16,
+        "mastery_rate": 0.75,
+        "mean_attempts_to_mastery": 2.0,
+        "escalations": 4,
+        "invalid_feedback_reached": 0,
+        "feedback_fallback_rate": 0.35
+      },
+      {
+        "model": "qwen3.5:9b",
+        "condition": "qwen3.5-9b-off",
+        "n": 16,
+        "mastery_rate": 0.75,
+        "mean_attempts_to_mastery": 2.0,
+        "escalations": 4,
+        "invalid_feedback_reached": 0,
+        "feedback_fallback_rate": 0.35
+      },
+      {
+        "model": "gemma4:12b",
+        "condition": "gemma4-12b-off",
+        "n": 16,
+        "mastery_rate": 0.75,
+        "mean_attempts_to_mastery": 2.0,
+        "escalations": 4,
+        "invalid_feedback_reached": 0,
+        "feedback_fallback_rate": 0.05
+      }
+    ],
+    "reading": "Mastery is the scripted student's progress after safe instruction, not a learning gain. Invalid model text is replaced before it would reach the student."
+  },
+  "latency": {
+    "rows": [
+      {
+        "model": "baseline",
+        "condition": "baseline",
+        "calls": 0,
+        "mean_ms": null,
+        "p50_ms": null
+      },
+      {
+        "model": "llama3.1:8b",
+        "condition": "llama3.1-8b",
+        "calls": 196,
+        "mean_ms": 2682,
+        "p50_ms": 2553
+      },
+      {
+        "model": "qwen3.5:9b",
+        "condition": "qwen3.5-9b-off",
+        "calls": 196,
+        "mean_ms": 3047,
+        "p50_ms": 2816
+      },
+      {
+        "model": "gemma4:12b",
+        "condition": "gemma4-12b-off",
+        "calls": 196,
+        "mean_ms": 2757,
+        "p50_ms": 2632
+      }
+    ]
+  }
 }
