@@ -1,0 +1,14 @@
+{
+  "labels_status": "approved",
+  "by_condition": {
+    "gemma4-12b-off": {
+      "students": 20,
+      "escalations": 7,
+      "warranted_escalations": 7,
+      "precision": 1.0,
+      "missed_escalations": 0,
+      "queue_items": 7,
+      "items_per_student": 0.35
+    }
+  }
+}

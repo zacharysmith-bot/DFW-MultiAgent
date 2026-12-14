@@ -1,0 +1,14 @@
+{
+  "labels_status": "approved",
+  "by_condition": {
+    "llama3.1-8b": {
+      "students": 20,
+      "escalations": 9,
+      "warranted_escalations": 9,
+      "precision": 1.0,
+      "missed_escalations": 0,
+      "queue_items": 9,
+      "items_per_student": 0.45
+    }
+  }
+}

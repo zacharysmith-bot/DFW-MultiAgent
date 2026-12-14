@@ -3,4 +3,6 @@ __pycache__/
 results/*
 !results/official-run1/
 !results/official-run1/**
+!results/heldout-v2/
+!results/heldout-v2/**
 .DS_Store

@@ -1,0 +1,12 @@
+student_id,condition,escalated,gold_warranted,instructor_agrees
+adapt-dcf-persistent,qwen3.5-9b-off,True,True,
+adapt-dcf-careless,qwen3.5-9b-off,True,True,
+adapt-wacc-partial,qwen3.5-9b-off,True,True,
+adapt-var-quick,qwen3.5-9b-off,True,True,
+adapt-var-persistent,qwen3.5-9b-off,True,True,
+adapt-var-careless,qwen3.5-9b-off,True,True,
+adapt-var-partial,qwen3.5-9b-off,True,True,
+adapt-ext-quick,qwen3.5-9b-off,True,True,
+adapt-ext-persistent,qwen3.5-9b-off,True,True,
+adapt-ext-careless,qwen3.5-9b-off,True,True,
+adapt-ext-partial,qwen3.5-9b-off,True,True,

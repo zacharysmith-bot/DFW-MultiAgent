@@ -1,0 +1,14 @@
+{
+  "labels_status": "approved",
+  "by_condition": {
+    "qwen3.5-9b-off": {
+      "students": 20,
+      "escalations": 11,
+      "warranted_escalations": 11,
+      "precision": 1.0,
+      "missed_escalations": 0,
+      "queue_items": 11,
+      "items_per_student": 0.55
+    }
+  }
+}

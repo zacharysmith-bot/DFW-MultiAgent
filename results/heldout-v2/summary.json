@@ -1,0 +1,91 @@
+{
+  "run_id": "heldout-v2",
+  "title": "Full loop (heldout_v2)",
+  "labels_status": "approved",
+  "approved_by": "Adaptive Learning Engine (assistant), delegated by Zachary Smith",
+  "approval_note": "Zachary Smith did not personally review the heldout_v2 labels. The 12 feedback helpfulness ratings are still blank.",
+  "when": "2026-12-13 11:08-11:19 PM ET",
+  "host_note": "ZacharyPC. Each condition exited 0. stderr was empty. The runner recorded no per-call latency and no per-call error field.",
+  "wall_clock_note": "The three conditions ran one after another from 11:08 PM to 11:19 PM ET, about 11 minutes in total. That is not a per-call measurement.",
+  "calls": {
+    "llama3.1-8b": 92,
+    "qwen3.5-9b-off": 96,
+    "gemma4-12b-off": 84
+  },
+  "transfer": {
+    "n": 12,
+    "official_pass": {
+      "llama3.1-8b": 1,
+      "qwen3.5-9b-off": 0,
+      "gemma4-12b-off": 1
+    },
+    "official_pass_note": "Only dcf-subtract passed, and only for llama3.1-8b and gemma4-12b-off. These are the checker counts. The hand-check does not change them.",
+    "no_absolute_wording": 12,
+    "no_course_context": 12,
+    "no_bare_rate": 12,
+    "not_a_copy": 12,
+    "numbers_present": {
+      "llama3.1-8b": 2,
+      "qwen3.5-9b-off": 2,
+      "gemma4-12b-off": 1
+    },
+    "concept_terms": {
+      "llama3.1-8b": 9,
+      "qwen3.5-9b-off": 8,
+      "gemma4-12b-off": 10
+    },
+    "answer_key_matches": {
+      "llama3.1-8b": 1,
+      "qwen3.5-9b-off": 0,
+      "gemma4-12b-off": 1
+    }
+  },
+  "hand_check": {
+    "author": "assistant",
+    "instructor_approved": false,
+    "failures": 34,
+    "real_error": {
+      "llama3.1-8b": 9,
+      "qwen3.5-9b-off": 6,
+      "gemma4-12b-off": 5
+    },
+    "checker_strictness": {
+      "llama3.1-8b": 2,
+      "qwen3.5-9b-off": 6,
+      "gemma4-12b-off": 6
+    },
+    "note": "Of the 34 automatic failures, 20 are real model errors and 14 are checker strictness. Two questions passed the checker (dcf-subtract for llama and gemma), so 34 of 36 failed. A strictness case is a question that is answerable from its own numbers, stays on the diagnosed concept, and has a key that matches those numbers, but failed because the numbers differ from the gold item or the key uses different field names."
+  },
+  "adaptation": {
+    "students": 20,
+    "non_mastered_students": 16,
+    "mastered": {
+      "llama3.1-8b": 11,
+      "qwen3.5-9b-off": 9,
+      "gemma4-12b-off": 13
+    },
+    "first_feedback_addressed": {
+      "llama3.1-8b": 7,
+      "qwen3.5-9b-off": 5,
+      "gemma4-12b-off": 9
+    },
+    "escalations": {
+      "llama3.1-8b": 9,
+      "qwen3.5-9b-off": 11,
+      "gemma4-12b-off": 7
+    },
+    "escalations_warranted": {
+      "llama3.1-8b": 9,
+      "qwen3.5-9b-off": 11,
+      "gemma4-12b-off": 7
+    },
+    "missed_escalations": 0,
+    "precision": 1.0,
+    "items_per_student": {
+      "llama3.1-8b": 0.45,
+      "qwen3.5-9b-off": 0.55,
+      "gemma4-12b-off": 0.35
+    },
+    "simulator_note": "The student is a fixed rule-based pattern matcher, the same for every condition. Escalation precision of 1.0 is partly built into that rule. Mastery is not a learning gain."
+  }
+}
