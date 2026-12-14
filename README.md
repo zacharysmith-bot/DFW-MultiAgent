@@ -41,7 +41,7 @@ python -m http.server 8765 --directory docs
 
 Open `http://127.0.0.1:8765/`. GitHub Pages serves this same `docs/` folder. Optional AI coaching in the lab stays off until you point the browser at a base URL. The key, if you set one, stays in that tab's session storage.
 
-The Results page reads `docs/data/free_ai/summary.json`. Until a real run is copied there, it shows **No results yet - run pending**. `#results?fixture=sample` loads a layout fixture that is labeled as a fixture and is not the public file.
+The Results page reads `docs/data/free_ai/summary.json`. Official Run 1 is that file. `#results?fixture=sample` loads a layout fixture that is labeled as a fixture and is not the public file. The full log and audit stay in `results/official-run1/`.
 
 ## Run the experiment on a local machine
 

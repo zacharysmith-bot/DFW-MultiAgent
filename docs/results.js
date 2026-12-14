@@ -37,6 +37,107 @@
     return bar;
   }
 
+  function findRow(rows, condition) {
+    var list = rows || [];
+    for (var i = 0; i < list.length; i += 1) {
+      if (list[i].condition === condition) return list[i];
+    }
+    return null;
+  }
+
+  function countOf(rate, total) {
+    var value = Number(rate) * Number(total);
+    if (!Number.isFinite(value)) return '—';
+    return String(Math.round(value));
+  }
+
+  function seconds(ms) {
+    var value = Number(ms) / 1000;
+    if (!Number.isFinite(value)) return '—';
+    return (Math.round(value * 100) / 100).toFixed(2);
+  }
+
+  function fraction(row, numeratorKey, denominatorKey) {
+    if (!row || row[numeratorKey] === undefined || row[denominatorKey] === undefined) return '—';
+    return row[numeratorKey] + ' of ' + row[denominatorKey];
+  }
+
+  function link(href, text) {
+    var anchor = node('a', '', text);
+    anchor.href = href;
+    return anchor;
+  }
+
+  function reading(summary) {
+    var panel = node('article', 'result-card');
+    var verification = (summary.verification && summary.verification.rows) || [];
+    var scoring = (summary.scoring && summary.scoring.rows) || [];
+    var feedback = (summary.feedback && summary.feedback.rows) || [];
+    var latency = (summary.latency && summary.latency.rows) || [];
+    var loop = (summary.loop && summary.loop.rows) || [];
+    var llamaV = findRow(verification, 'llama3.1-8b');
+    var qwenV = findRow(verification, 'qwen3.5-9b-off');
+    var gemmaV = findRow(verification, 'gemma4-12b-off');
+    var ensemble = findRow(verification, 'ensemble');
+    var llamaS = findRow(scoring, 'llama3.1-8b');
+    var qwenS = findRow(scoring, 'qwen3.5-9b-off');
+    var gemmaS = findRow(scoring, 'gemma4-12b-off');
+    var llamaF = findRow(feedback, 'llama3.1-8b');
+    var qwenF = findRow(feedback, 'qwen3.5-9b-off');
+    var gemmaF = findRow(feedback, 'gemma4-12b-off');
+    var llamaL = findRow(latency, 'llama3.1:8b');
+    var qwenL = findRow(latency, 'qwen3.5:9b');
+    var gemmaL = findRow(latency, 'gemma4:12b');
+    var title = summary.run_id === 'official-run1' ? 'Official Run 1' : (summary.headline || 'Published run');
+    panel.append(node('h2', '', title));
+    if (summary.approved_by || summary.approved_on) {
+      panel.append(node('p', '', 'Labels: ' + textValue(summary.labels_status) + '. Approved by ' + textValue(summary.approved_by) + ' on ' + textValue(summary.approved_on) + '.'));
+    }
+    panel.append(node('p', '', 'Local Ollama. Prompt version ' + textValue(summary.prompt_version) + '. Each remote condition planned ' + textValue(summary.call_plan && summary.call_plan.model_calls_each) + ' model calls. Truncation rates in this summary are 0.'));
+    panel.append(node('h3', '', 'What held up'));
+    if (gemmaV && gemmaS) {
+      var caught = Number(gemmaV.n_incorrect) - Number(gemmaV.false_accepts);
+      panel.append(node('p', '', 'gemma4 12B marked ' + caught + ' of ' + gemmaV.n_incorrect + ' incorrect explanations as not correct, recalled ' + countOf(gemmaV.recall_correct, gemmaV.n_correct) + ' of ' + gemmaV.n_correct + ' correct explanations, and scored rubric agreement at kappa ' + textValue(gemmaS.quadratic_weighted_kappa) + '.'));
+    }
+    if (ensemble) {
+      panel.append(node('p', '', 'The three-model ensemble accepted ' + ensemble.false_accepts + ' of ' + ensemble.n_incorrect + ' incorrect explanations. It abstained on ' + ensemble.abstentions + ' of ' + ensemble.n + ' explanations and recalled ' + countOf(ensemble.recall_correct, ensemble.n_correct) + ' of ' + ensemble.n_correct + ' correct explanations.'));
+    }
+    if (gemmaF && gemmaF.rejection_counts) {
+      panel.append(node('p', '', 'Feedback that reversed the discount-rate direction was not delivered. gemma4 12B has ' + textValue(gemmaF.rejection_counts.direction_contradiction) + ' direction rejection in this summary, and the loop reports 0 invalid feedback items that reached a student.'));
+    }
+    if (llamaL && qwenL && gemmaL) {
+      panel.append(node('p', '', 'Mean time per call was ' + seconds(llamaL.mean_ms) + ' s, ' + seconds(qwenL.mean_ms) + ' s, and ' + seconds(gemmaL.mean_ms) + ' s.'));
+    }
+    panel.append(node('h3', '', 'What this run does not show'));
+    if (llamaV && qwenV && gemmaV) {
+      panel.append(node('p', '', 'No single model abstained: abstentions are ' + llamaV.abstentions + ', ' + qwenV.abstentions + ', and ' + gemmaV.abstentions + ' out of ' + llamaV.n + ' explanations. False accepts were ' + fraction(llamaV, 'false_accepts', 'n_incorrect') + ', ' + fraction(qwenV, 'false_accepts', 'n_incorrect') + ', and ' + fraction(gemmaV, 'false_accepts', 'n_incorrect') + '. Correct recall was ' + countOf(llamaV.recall_correct, llamaV.n_correct) + '/' + llamaV.n_correct + ', ' + countOf(qwenV.recall_correct, qwenV.n_correct) + '/' + qwenV.n_correct + ', and ' + countOf(gemmaV.recall_correct, gemmaV.n_correct) + '/' + gemmaV.n_correct + '. Abstention in the ensemble comes from disagreement, not from a model choosing ambiguous.'));
+    }
+    if (llamaF && qwenF && gemmaF) {
+      var weak = 'Accepted feedback was ' + countOf(llamaF.valid_output_rate, llamaF.n) + ' of ' + llamaF.n + ', ' + countOf(qwenF.valid_output_rate, qwenF.n) + ' of ' + qwenF.n + ', and ' + countOf(gemmaF.valid_output_rate, gemmaF.n) + ' of ' + gemmaF.n + '. Some of that accepted text is weak. The check that blocks a repeated ask does not block a declarative comment on a criterion the gold label already scored 4.';
+      if (summary.run_id === 'official-run1') {
+        weak += ' In this log that is 1, 3, and 5 accepted comments. The same log accepts a negated-instruction concept on rd-02, an unchecked-number concept from llama on im-08, and file coaching on rd-06 that does not match the mistake.';
+      }
+      panel.append(node('p', '', weak));
+      panel.append(node('p', '', 'The harness inserted the student quote on ' + countOf(llamaF.quote_inserted_rate, llamaF.n) + ', ' + countOf(qwenF.quote_inserted_rate, qwenF.n) + ', and ' + countOf(gemmaF.quote_inserted_rate, gemmaF.n) + ' feedback items. Fallback text replaced rejected feedback on ' + countOf(llamaF.fallback_rate, llamaF.n) + ', ' + countOf(qwenF.fallback_rate, qwenF.n) + ', and ' + countOf(gemmaF.fallback_rate, gemmaF.n) + ' items. Those are system help, not model work.'));
+    }
+    if (loop.length) {
+      var rates = loop.map(function (row) { return row.mastery_rate; });
+      var same = rates.every(function (rate) { return rate === rates[0]; });
+      panel.append(node('p', '', 'The loop uses scripted students. Scripted mastery is ' + percent(rates[0]) + (same ? ' for every condition in this summary, including the baseline' : ' and is not the same in every row') + '. That figure is not a comparison of the models and it is not a learning gain.'));
+    }
+    panel.append(node('p', '', 'The set is the approved held-out file: the verification rows cover ' + textValue(llamaV && llamaV.n) + ' explanations, with ' + textValue(llamaV && llamaV.n_correct) + ' correct and ' + textValue(llamaV && llamaV.n_incorrect) + ' incorrect. One instructor approved the labels. Version 4.7 and version 4.8 used the older 75-item regression file and are not directly comparable. An earlier pilot on a superseded draft is not published as a result.'));
+    var files = node('p', '');
+    files.append(document.createTextNode('Full log and audit, unchanged from the run: '));
+    files.append(link('https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/official-run1/raw.jsonl', 'raw.jsonl'));
+    files.append(document.createTextNode(', '));
+    files.append(link('https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/official-run1/audit.md', 'audit.md'));
+    files.append(document.createTextNode(', '));
+    files.append(link('https://github.com/zacharysmith-bot/Learning-Intervention-Lab/blob/main/results/official-run1/audit.csv', 'audit.csv'));
+    files.append(document.createTextNode('.'));
+    panel.append(files);
+    return panel;
+  }
+
   function card(title, rows, fields) {
     var panel = node('article', 'result-card');
     panel.append(node('h2', '', title));
@@ -89,6 +190,7 @@
       if (summary.validator_note) protocol.append(node('p', '', summary.validator_note));
       body.append(protocol);
     }
+    if (!fixture && summary.status === 'complete' && summary.run_id) body.append(reading(summary));
     var grid = node('div', 'result-grid');
     grid.append(card('Scoring agreement', (summary.scoring && summary.scoring.rows) || [], [
       {key: 'exact_agreement', label: 'Exact agreement', format: percent, bar: true},

@@ -1,4 +1,6 @@
 __pycache__/
 *.pyc
-results/
+results/*
+!results/official-run1/
+!results/official-run1/**
 .DS_Store
